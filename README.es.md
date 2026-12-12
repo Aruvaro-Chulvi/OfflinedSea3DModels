@@ -1,6 +1,6 @@
 # Offlined Sea 3D Models
 
-*[Read in English](README.md)*
+[English](README.md) · **Español**
 
 ![Offlined Sea 3D Models: pecios, arrecifes y fuentes hidrotermales a escala real — el Titanic, el Bismarck, el Prestige, el Lusitania, el Andrea Doria y el Yamato](docs/social-preview.png)
 
@@ -88,3 +88,18 @@ después, una versión publicada: Offlined no descarga nada que no se haya publi
 Detalles, fuentes y cómo citar: [NOTICE.md](NOTICE.md).
 
 Datos: [Wikidata](https://www.wikidata.org) (CC0) · [GEBCO Grid](https://www.gebco.net) (GEBCO Compilation Group).
+
+## Parte del ecosistema Offlined
+
+Offlined es una app de escritorio que se nutre de varios repositorios abiertos; la [página del ecosistema](https://www.offlined.org/es/ecosistema/) muestra cómo encajan.
+
+- [Offlined](https://github.com/Aruvaro-Chulvi/OFFLINED) — la propia app de escritorio (README y avisos de problemas).
+- [Offlined Addons](https://github.com/Aruvaro-Chulvi/OfflinedAddons) — addons y su SDK, para el menú **Addons** de la app.
+- [Offlined Guided Tours](https://github.com/Aruvaro-Chulvi/OfflinedTours) — tours guiados para **Wiki Flight**.
+- [Offlined Landmarks 3D](https://github.com/Aruvaro-Chulvi/OfflinedLandmarks3D) — monumentos en 3D para **Wiki Flight**.
+- [Offlined Sea 3D Models](https://github.com/Aruvaro-Chulvi/OfflinedSea3DModels) (este repositorio) — pecios y arrecifes en 3D para **Wiki Submarino**.
+- [Offlined Sea Charts](https://github.com/Aruvaro-Chulvi/OfflinedSeaCharts) — faros, boyas y balizas de OpenStreetMap para **Mares y Océanos**.
+- [Offlined Seafloor](https://github.com/Aruvaro-Chulvi/OfflinedSeafloor) — relieve del fondo marino de GEBCO para **Mares y Océanos**.
+- [WikiClassroom](https://github.com/Aruvaro-Chulvi/OfflinedWikiClassroom) — cursos escolares interactivos para **WikiAula**.
+- [WikiTrees](https://github.com/Aruvaro-Chulvi/OfflinedWikiTrees) — árboles de temas de Wikipedia para **WikiÁrboles**.
+- [offlined.org](https://www.offlined.org/) — la web: descargas, guías y novedades.
