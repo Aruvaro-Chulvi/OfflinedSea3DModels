@@ -117,21 +117,57 @@ out, so they do not flicker), following its curve: a flat disc on a curved wing 
 [`tools/geomcheck.py`](../tools/geomcheck.py) checks both (it needs numpy: `pip install numpy`) and runs on every
 pull request. It fails a model with a piece more than 5 cm from everything (not on the seabed), or a decal more than
 2 cm off its surface. If something really hangs free (a cable to the surface…), add it to
-`tools/geomcheck_allow.json` with the reason.
+`tools/geomcheck_allow.json` with the reason. [`tools/seat.py`](../tools/seat.py) (`python tools/seat.py Q…`) moves
+what was left a few centimetres off onto what it nearly touches, in the model already written.
 
 Models built by code here get this for free: [`tools/fixkit.py`](../tools/fixkit.py) runs inside
 `scenekit.write_model()` and lays decals on their surfaces and settles loose pieces on what is under them.
 
-## 6. Good practice
+## 6. Going inside
+
+In Offlined you can swim into a wreck. If the real one is open — a hatch without its cover, a hull torn in two, a hangar —
+its model can be too:
+
+- Give the hull its thickness and an inner side; do not leave a black hole or a wall painted like an opening.
+- Openings wide enough for a diver (about 0.7 m) and a way through: hatch, hold, passage. Say in the pull request where one
+  goes in.
+- Model what is known to be inside, and only as much as can be seen from the way. An invented layout is said in `notes`.
+- Do not open what is closed in the real wreck, and leave closed the war graves that must not be entered.
+
+## 7. Names of the nodes
+
+Offlined recognises some parts by the name of their top node:
+
+| Name | What Offlined does with it |
+|---|---|
+| `sediment`, `sediment_…` | Sand or mud against the wreck: takes the colour of the seabed there. |
+| `stones`, `debris_field` | Lies around the wreck: does not count for its size or for the camera. |
+| `bow_section`, `mid_section`, `stern_section`, `fore_section`, `aft_section`, `nose_section`, `tail_section` | Big separate pieces: each gets its own "Go to" button. |
+| `hull`, `main` | The main piece. |
+| `interior…`, `cargo_…` | What is inside: drawn only when the camera is near. |
+| `fittings_…`, `loose_…`, `rusticles` | Repeated things, as instances. |
+
+Any other name is allowed.
+
+## 8. What is not exact
+
+People will take the model for the truth, so say what is not:
+
+- **Position** not published, or only roughly: `position` with the best known point, its `source`, and in `notes` that it is
+  approximate. If it is kept secret (looting, graves), **do not publish it**: give a wide approximate point.
+- **Heading, present state, colours, interior** you could not confirm: in `notes`, one short sentence each.
+- If nothing is known of how the wreck looks today, say it, and model it with restraint.
+
+## 9. Good practice
 
 - Model what can be **seen today**: the wreck, not the ship. If you also want the ship as built, add
   `model_built.glb`.
-- Use real plans and survey data, and cite them. Do not guess the heading — say so in `notes` if unknown
-  (then leave it as the catalog's, or 0).
-- Make it worth a close look: in Offlined you can zoom to a couple of metres from any part of the wreck. Rust,
-  rusticles, the animals that really live there (only those: below ~1,000 m there is no light, so no reefs or
-  colourful fish) and recognisable objects in the debris field make a wreck interesting —
-  [`tools/abyss.py`](../tools/abyss.py) has them. Many wrecks are graves: never human remains.
+- Use real plans and survey data, and cite them.
+- Make it worth a close look: in Offlined you can come within a couple of metres of any part of the wreck. Rust,
+  rusticles and recognisable objects in the debris field make a wreck interesting.
+- **No marine life**: no fish, corals, anemones or weed. Offlined adds what lives in each sea and at each depth, and takes
+  away what a model brings. Only places that *are* life (a coral reef, a vent field) carry their own.
+- Many wrecks are graves: never human remains. Leave out Nazi emblems, also on the ship as built.
 - Do **not** copy models from other websites unless their licence is CC-BY-4.0 or CC0-1.0 and you name the
   author in `based_on`. Many sites (Sketchfab included) host models under *NonCommercial* or custom licences:
   those cannot come here.

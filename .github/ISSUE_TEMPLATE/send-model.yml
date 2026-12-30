@@ -1,0 +1,61 @@
+name: "📦 Send a model / Enviar un modelo"
+description: "You have made a model and do not use git: attach it here. / Has hecho un modelo y no usas git: adjúntalo aquí."
+title: "[New model] "
+labels: ["new model"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you! The rules are in docs/MODEL_SPEC.md. We run the checks, write what is missing in `meta.json` and credit you.
+        ¡Gracias! Las reglas están en docs/MODEL_SPEC.es.md. Nosotros pasamos las comprobaciones, completamos el `meta.json` y te citamos.
+  - type: input
+    id: qid
+    attributes:
+      label: "Wikidata id or name / Id de Wikidata o nombre"
+      placeholder: "Q25173 — RMS Titanic"
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: "The model / El modelo"
+      description: "Drag a .zip here (25 MB at most) with model.glb and, if you have them, model_built.glb, preview.jpg and meta.json. / Arrastra aquí un .zip (25 MB como mucho) con model.glb y, si los tienes, model_built.glb, preview.jpg y meta.json."
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: "Sources / Fuentes"
+      description: "Plans, photos, surveys, videos you worked from (links). / Planos, fotos, estudios o vídeos que has usado (enlaces)."
+    validations:
+      required: true
+  - type: textarea
+    id: unsure
+    attributes:
+      label: "What is not exact / Qué no es exacto"
+      description: "Position, heading, colours, present state, interior… whatever you had to guess. / Posición, rumbo, colores, estado actual, interior… lo que hayas tenido que suponer."
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: "Name to credit / Nombre con el que citarte"
+      description: "It will be public. A nickname is fine. / Será público. Vale un apodo."
+    validations:
+      required: true
+  - type: dropdown
+    id: licence
+    attributes:
+      label: "Licence / Licencia"
+      options:
+        - "CC BY 4.0"
+        - "CC0 1.0"
+    validations:
+      required: true
+  - type: checkboxes
+    id: own
+    attributes:
+      label: "Authorship / Autoría"
+      options:
+        - label: "It is my own work, or based only on CC BY 4.0 / CC0 works that I name above. / Es trabajo mío, o basado solo en obras CC BY 4.0 / CC0 que nombro arriba."
+          required: true

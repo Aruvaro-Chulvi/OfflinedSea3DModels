@@ -35,9 +35,10 @@ Cada carpeta lleva:
 
 - **glTF 2.0 binario** (`.glb`), un único archivo con todo dentro (sin `.bin` ni texturas aparte).
 - Extensiones permitidas: `KHR_mesh_quantization`, `KHR_texture_transform`, `EXT_mesh_gpu_instancing`,
-  `KHR_materials_emissive_strength`, `EXT_texture_webp`. **No se admiten** las compresiones Draco, meshopt ni
-  KTX2/Basis (necesitan decodificadores que Offlined no incluye). Cada versión publica además cada modelo comprimido
-  con gzip (`.glb.gz`): Offlined descarga y guarda ese.
+  `KHR_materials_emissive_strength`, `EXT_texture_webp`. **No se admiten en el repositorio** las compresiones Draco,
+  meshopt ni KTX2/Basis (los modelos que se aportan se quedan sencillos y fáciles de abrir). Cada versión publica además
+  cada modelo con gzip (`.glb.gz`) y una copia meshopt (`.mo.glb.gz`), que hace `tools/build_release.py` sin perder nada y
+  pesa cerca de un tercio menos: es la que descarga Offlined 4.x.
 - **Que pese poco**: posiciones y coordenadas de textura de 16 bits y normales de 8 bits (`KHR_mesh_quantization`),
   e **instancias** (`EXT_mesh_gpu_instancing`) para todo lo que se repite —carámbanos de óxido, anémonas, platos,
   remaches…—: la forma se guarda una vez, más dónde va cada copia. [`tools/scenekit.py`](../tools/scenekit.py)
@@ -117,21 +118,60 @@ curvos.
 [`tools/geomcheck.py`](../tools/geomcheck.py) comprueba las dos cosas (necesita numpy: `pip install numpy`) y se
 ejecuta en cada *pull request*. Suspende un modelo con una pieza a más de 5 cm de todo (y que no esté en el fondo)
 o una calcomanía a más de 2 cm de su superficie. Si algo cuelga libre de verdad (un cable hacia la superficie…),
-añádelo a `tools/geomcheck_allow.json` con el motivo.
+añádelo a `tools/geomcheck_allow.json` con el motivo. [`tools/seat.py`](../tools/seat.py)
+(`python tools/seat.py Q…`) lleva lo que quedó a unos centímetros hasta aquello que casi toca, en el modelo ya escrito.
 
 Los modelos hechos por código aquí lo tienen gratis: [`tools/fixkit.py`](../tools/fixkit.py) se ejecuta dentro de
 `scenekit.write_model()`, pega las calcomanías a su superficie y asienta las piezas sueltas sobre lo que tienen
 debajo.
 
-## 6. Buenas prácticas
+## 6. Entrar dentro
+
+En Offlined se puede nadar hacia el interior de un pecio. Si el de verdad está abierto —una escotilla sin tapa, un casco
+partido en dos, un hangar—, su modelo también puede estarlo:
+
+- Da al casco su grosor y una cara interior; no dejes un hueco negro ni una pared pintada como si fuera una abertura.
+- Aberturas por las que quepa un buzo (unos 0,7 m) y un camino: escotilla, bodega, pasillo. Di en el *pull request* por
+  dónde se entra.
+- Modela lo que se sabe que hay dentro, y solo lo que se vea desde el camino. Si la distribución es inventada, dilo en
+  `notes`.
+- No abras lo que en el pecio real está cerrado, y deja cerradas las tumbas de guerra en las que no se debe entrar.
+
+## 7. Nombres de los nodos
+
+Offlined reconoce algunas partes por el nombre de su nodo superior:
+
+| Nombre | Qué hace Offlined con él |
+|---|---|
+| `sediment`, `sediment_…` | Arena o fango contra el pecio: toma el color del fondo de ese sitio. |
+| `stones`, `debris_field` | Está alrededor del pecio: no cuenta para su tamaño ni para la cámara. |
+| `bow_section`, `mid_section`, `stern_section`, `fore_section`, `aft_section`, `nose_section`, `tail_section` | Trozos grandes separados: cada uno tiene su botón «Ir a». |
+| `hull`, `main` | La pieza principal. |
+| `interior…`, `cargo_…` | Lo de dentro: solo se dibuja con la cámara cerca. |
+| `fittings_…`, `loose_…`, `rusticles` | Cosas repetidas, como instancias. |
+
+Se admite cualquier otro nombre.
+
+## 8. Lo que no es exacto
+
+La gente tomará el modelo por la verdad, así que di lo que no lo es:
+
+- **Posición** sin publicar, o solo a grandes rasgos: `position` con el mejor punto conocido, su `source`, y en `notes` que es
+  aproximada. Si se mantiene en secreto (expolio, tumbas), **no la publiques**: da un punto aproximado amplio.
+- **Rumbo, estado actual, colores o interior** que no hayas podido confirmar: en `notes`, una frase corta para cada uno.
+- Si no se sabe nada de cómo está hoy el pecio, dilo y modélalo con prudencia.
+
+## 9. Buenas prácticas
 
 - Modela lo que **se ve hoy**: el pecio, no el barco. Si además quieres el barco como era, añade
   `model_built.glb`.
-- Usa planos y estudios reales, y cítalos. No adivines el rumbo: si no se sabe, dilo en `notes`.
+- Usa planos y estudios reales, y cítalos.
 - Que merezca verse de cerca: en Offlined puedes acercarte a un par de metros de cualquier parte del pecio. El
-  óxido, los carámbanos, los animales que viven allí de verdad (solo esos: por debajo de unos 1.000 m no hay luz,
-  así que ni arrecifes ni peces de colores) y objetos reconocibles en el campo de restos hacen interesante un
-  pecio; [`tools/abyss.py`](../tools/abyss.py) los tiene. Muchos pecios son tumbas: nunca restos humanos.
+  óxido, los carámbanos y los objetos reconocibles en el campo de restos hacen interesante un pecio.
+- **Sin vida marina**: ni peces, ni corales, ni anémonas, ni algas. Offlined pone la que vive en cada mar y a cada
+  profundidad, y quita la que traiga el modelo. Solo llevan la suya los lugares que *son* vida (un arrecife de coral, un
+  campo de fuentes hidrotermales).
+- Muchos pecios son tumbas: nunca restos humanos. Deja fuera los emblemas nazis, también en el barco como era.
 - **No copies** modelos de otras webs salvo que su licencia sea CC-BY-4.0 o CC0-1.0 y nombres al autor en
   `based_on`. Muchas webs (Sketchfab incluida) tienen modelos con licencias *NoComercial* o propias: esos no
   pueden venir aquí.

@@ -2369,5 +2369,25 @@
    ],
    "why": "the underside of a car, or her pillar beside it (false positive)"
   }
+ ],
+ "Q627265/model_built.glb": [
+  {
+   "center": [
+    -4.33,
+    7.52,
+    11.21
+   ],
+   "kind": "decal",
+   "why": "a letter of the name on the bulwark, which is itself a thin plate (false positive)"
+  },
+  {
+   "center": [
+    4.31,
+    7.55,
+    11.42
+   ],
+   "kind": "decal",
+   "why": "a letter of the name on the bulwark, which is itself a thin plate (false positive)"
+  }
  ]
 }

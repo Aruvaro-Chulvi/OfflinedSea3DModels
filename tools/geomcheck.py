@@ -9,7 +9,8 @@ A model fails when it has
   - a piece that touches nothing and does not rest on the seabed (more than 5 cm from everything), or
   - a decal (a thin flat piece lying along a surface: window, porthole, painted marking, letters) standing more
     than 2 cm off it as a whole, or tilted off it by more than 6 cm on average (a drip of rust is a bump on its
-    wall: its own relief is not a gap).
+    wall: its own relief is not a gap). A thin sheet that touches what is round it is a wall, a floor, a shield or a
+    rope, not a decal, when it is big (25 m² or more) or stands well off (8 cm or more) and is not paint.
 Exceptions that are right as they are (a cable that really hangs free…) go in tools/geomcheck_allow.json:
     {"Q123/model.glb": [{"center": [x, y, z], "why": "…"}]}   (matched within 1 m)
 
@@ -34,6 +35,7 @@ NC = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT4": 16}
 NORM = {np.int8: 127.0, np.uint8: 255.0, np.int16: 32767.0, np.uint16: 65535.0}
 GROUND = ("sediment", "mud", "stones", "reef", "rock", "seabed", "floor", "sand", "ground")
 FLOAT_GAP, DECAL_GAP, DECAL_TILT, MASS_INSTANCES = 0.05, 0.02, 0.06, 500
+SHEET_AREA, SHEET_GAP = 25.0, 0.08
 
 
 def _read(p):
@@ -74,9 +76,11 @@ def _trs(n):
     return M
 
 
-def load(path):
+def load(path, sources=None):
     """-> list of frames; each frame = (V, F, ground mask per face). Pieces placed apart (top nodes with a transform
-    of their own, meta.json 'pieces') are their own frame: Offlined puts them on their own seabed."""
+    of their own, meta.json 'pieces') are their own frame: Offlined puts them on their own seabed.
+    sources: a list to be filled, frame by frame, with [(material, node, accessor of its positions, instance, matrix,
+    vertices, faces)] in the order of V and F."""
     g, binc = _read(path)
     frames = []
 
@@ -104,9 +108,10 @@ def load(path):
                 mat = g["materials"][pr["material"]].get("name", "") if "material" in pr else ""
                 p = _acc(g, binc, pr["attributes"]["POSITION"])
                 f = _acc(g, binc, pr["indices"]).astype(np.int64).reshape(-1, 3) if "indices" in pr else np.arange(len(p)).reshape(-1, 3)
-                for m in mats:
+                for k, m in enumerate(mats):
                     W = Mi @ m
-                    acc.append((p @ W[:3, :3].T + W[:3, 3], f, gi or mat in ("sediment", "rock")))
+                    acc.append((p @ W[:3, :3].T + W[:3, 3], f, gi or mat in ("sediment", "rock"),
+                                (mat, i, pr["attributes"]["POSITION"], k if ext else None, W, len(p), len(f))))
         for c in n.get("children", []):
             walk(c, Mi, ground, acc)
 
@@ -129,14 +134,33 @@ def load(path):
         F = np.vstack([a[1] + offs[k] for k, a in enumerate(acc)])
         G = np.concatenate([np.full(len(a[1]), a[2]) for a in acc])
         out.append((V, F, G))
+        if sources is not None:
+            sources.append([a[3] for a in acc])
     return out
 
 
-def check(path, built=False):
-    """-> list of problems: {"kind": "floating"|"decal", "center", "size", "gap"}"""
+def touches(V, F, T, cid, c, fl, lim=DECAL_GAP):
+    """Does piece c come within lim of any other piece, thin ones too?"""
+    P = V[np.unique(F[fl])]
+    lo, hi = P.min(0) - lim, P.max(0) + lim
+    cand = np.nonzero(np.all((T.max(1) >= lo) & (T.min(1) <= hi), axis=1) & (cid != c))[0]
+    for s in range(0, len(cand), 2000):
+        cc = cand[s:s + 2000]
+        if closest(P, T[cc, 0], T[cc, 1], T[cc, 2])[0].min() <= lim:
+            return True
+    Q = V[np.unique(F[cand])] if len(cand) else np.zeros((0, 3))
+    Q = Q[np.all((Q >= lo) & (Q <= hi), axis=1)]
+    return any(closest(Q[s:s + 1500], T[fl, 0], T[fl, 1], T[fl, 2])[0].min() <= lim for s in range(0, len(Q), 1500))
+
+
+def check(path, built=False, detail=None):
+    """-> list of problems: {"kind": "floating"|"decal", "center", "size", "gap"}
+    detail: a list to be filled with (frame, faces) of each problem (tools/seat.py)"""
     probs = []
     rng = np.random.default_rng(1)
-    for V, F, G in load(path):
+    src = []
+    for frame, (V, F, G) in enumerate(load(path, src)):
+        paint = np.concatenate([np.full(s[6], s[0] == "paint") for s in src[frame]])
         cid = components(V, F)
         cid[G] = -1
         T = V[F]
@@ -184,13 +208,18 @@ def check(path, built=False):
             if along:
                 df = d[np.isfinite(d)]
                 p10, p50 = float(np.percentile(df, 10)), float(np.median(df))
-                if p10 > DECAL_GAP or p50 > DECAL_TILT:          # lifted off as a whole, or tilted off its surface
+                sheet = area[fl].sum() >= SHEET_AREA or (p50 > SHEET_GAP and not paint[fl[0]])
+                if (p10 > DECAL_GAP or p50 > DECAL_TILT) and not (sheet and touches(V, F, T, cid, c, fl)):
+                    # lifted off as a whole, or tilted off its surface
                     probs.append({"kind": "decal", "gap": round(p50, 3), **box})
+                    detail is None or detail.append((frame, fl))
                     continue
             if gap > FLOAT_GAP and area[fl].sum() > 0.02 and not built:
                 probs.append({"kind": "floating", "gap": None if not math.isfinite(gap) else round(gap, 3), **box})
+                detail is None or detail.append((frame, fl))
             elif gap > 0.3 and area[fl].sum() > 0.02 and built:
                 probs.append({"kind": "floating", "gap": None if not math.isfinite(gap) else round(gap, 3), **box})
+                detail is None or detail.append((frame, fl))
     return probs
 
 
