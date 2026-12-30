@@ -169,6 +169,9 @@ def project_uv(m, nrm, mode, tile):
     uk, inv = np.unique(keys, return_inverse=True)
     vi, ax = uk // 3, uk % 3
     v, col, n = m.v[vi], m.c[vi], nrm[vi]
+    fn = np.cross(b - a, c - a); own = np.zeros((len(vi), 3))             # at a sharp edge (a box, a corner) each side keeps its own normal
+    for k in range(3): np.add.at(own, inv.reshape(-1, 3)[:, k], fn)
+    own /= np.maximum(np.linalg.norm(own, axis=1, keepdims=True), 1e-12); q = (own * n).sum(1); sharp = (q < 0.84) & (q > 0.2); n = np.where(sharp[:, None], own, n)
     uv = np.where((ax == 0)[:, None], v[:, [2, 1]], np.where((ax == 1)[:, None], v[:, [0, 2]], v[:, [0, 1]])) / tile
     return v, inv.reshape(-1, 3), col, n, uv
 
@@ -379,12 +382,14 @@ def fix_parts(parts):
         fix_meshes(objs, gnd, settle=True if gnd else "near", log=print)
 
 
-def write_model(path, parts, materials, instanced=(), generator="Offlined Sea 3D Models scenekit", fix=True):
+def write_model(path, parts, materials, instanced=(), generator="Offlined Sea 3D Models scenekit", fix=True, coarse=False):
     """parts: [(node name, Mesh, material key)] or [(node name, [(Mesh, material key), …])], optionally followed by
     {"translation", "rotation"} for a piece placed apart (an item can be (Mesh, key, child node name));
     instanced: [(node name, Mesh, material key, instances(...)[, parent part name])]; materials: {key: material(...)}.
     Each block of up to 65,535 vertices is a child node whose translation/scale undo the 16-bit positions,
-    so the named nodes carry no transform themselves (Offlined moves them as pieces)."""
+    so the named nodes carry no transform themselves (Offlined moves them as pieces).
+    coarse: a very big model: positions, normals and colours in steps four, four and three times wider (some mm, 2 degrees,
+    1 % of the light), which are not seen and compress better."""
     parts = [p for p in parts if isinstance(p[1], list) or p[2] not in DROP_KEYS]
     parts = [(p[0], [it for it in p[1] if it[1] not in DROP_KEYS]) + tuple(p[2:]) if isinstance(p[1], list) else p for p in parts]
     instanced = [e for e in instanced if e[2] not in DROP_KEYS]
@@ -416,7 +421,8 @@ def write_model(path, parts, materials, instanced=(), generator="Offlined Sea 3D
         m = {"name": key, "doubleSided": bool(md["double"]),
              "pbrMetallicRoughness": {"baseColorFactor": md["color"], "metallicFactor": md["metal"], "roughnessFactor": md["rough"]}}
         if md.get("tex"):
-            tt = {"KHR_texture_transform": {"scale": [1 / UV_Q, 1 / UV_Q]}}
+            q_ = md["tex"].get("uvq", UV_Q)                       # (an atlas needs finer steps than a repeated tile)
+            tt = {"KHR_texture_transform": {"scale": [1 / q_, 1 / q_]}}
             m["pbrMetallicRoughness"]["baseColorTexture"] = {"index": tex(md["tex"]["map"]), "extensions": tt}
             m["normalTexture"] = {"index": tex(md["tex"]["normal"]), "scale": md["normal_scale"], "extensions": tt}
             used_ext.add("KHR_texture_transform")
@@ -431,7 +437,7 @@ def write_model(path, parts, materials, instanced=(), generator="Offlined Sea 3D
             lo, hi = v.min(0), v.max(0)
             sc = np.maximum(hi - lo, 1e-6) / 65534.0
             mid = (lo + hi) / 2
-            q = np.round((v - mid) / sc).astype(np.int16)
+            kq = 4 if coarse else 1; q = np.clip(np.round((v - mid) / sc / kq) * kq, -32767, 32767).astype(np.int16)
             pos = np.hstack([q, np.zeros((len(q), 1), np.int16)])
             pa = {"bufferView": view(pos.tobytes(), 34962, 8), "componentType": 5122, "count": len(q), "type": "VEC3",
                   "min": q.min(0).tolist(), "max": q.max(0).tolist()}
@@ -439,9 +445,15 @@ def write_model(path, parts, materials, instanced=(), generator="Offlined Sea 3D
             pf = v.astype(np.float32)
             pa = {"bufferView": view(pf.tobytes(), 34962), "componentType": 5126, "count": len(pf), "type": "VEC3",
                   "min": pf.min(0).tolist(), "max": pf.max(0).tolist()}
-        col = np.round(_srgb_to_linear(c) * 255).astype(np.uint8)
+        col = np.round(_srgb_to_linear(c) * 255)
+        if coarse:
+            col = np.minimum(np.round(col / 3) * 3, 255)
+        col = col.astype(np.uint8)
         col = np.hstack([col, np.full((len(col), 1), 255, np.uint8)])
-        nq = np.round(np.clip(n, -1, 1) * 127).astype(np.int8)
+        nq = np.round(np.clip(n, -1, 1) * 127)
+        if coarse:
+            nq = np.clip(np.round(nq / 4) * 4, -127, 127)
+        nq = nq.astype(np.int8)
         nq = np.hstack([nq, np.zeros((len(nq), 1), np.int8)])
         a0 = len(accs)
         accs.extend([pa,
@@ -451,13 +463,15 @@ def write_model(path, parts, materials, instanced=(), generator="Offlined Sea 3D
         attrs = {"POSITION": a0, "NORMAL": a0 + 1, "COLOR_0": a0 + 2}
         if uv is not None:
             u = uv - np.floor(uv.mean(0))                                   # whole tiles can be dropped: same picture
-            uq = np.clip(np.round(u * UV_Q), -32767, 32767).astype(np.int16)
+            uq = np.clip(np.round(u * (materials[key]["tex"] or {}).get("uvq", UV_Q)), -32767, 32767).astype(np.int16)
             accs.append({"bufferView": view(uq.tobytes(), 34962), "componentType": 5122, "count": len(uq), "type": "VEC2"})
             attrs["TEXCOORD_0"] = len(accs) - 1
         return {"attributes": attrs, "indices": a0 + 3, "material": mat_idx[key]}, mid, sc
 
     def project(mesh, key):
         md = materials[key]
+        if getattr(mesh, "uv", None) is not None:                          # a prop with baked detail (tools/cargokit.py)
+            return mesh.v, mesh.f, mesh.c, mesh.n, mesh.uv
         nrm = normals(mesh)
         if md.get("tex"):
             return project_uv(mesh, nrm, *md["uv"])

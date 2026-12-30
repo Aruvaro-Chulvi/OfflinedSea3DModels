@@ -1,35 +1,51 @@
 {
-  "id": "Q504096",
-  "kind": "item",
-  "name": "RMS Carpathia",
-  "state": "intact",
-  "heading": 0,
-  "depth": -157,
-  "authors": [
-    {
-      "name": "Álvaro C. Chulvi",
-      "url": "https://github.com/Aruvaro-Chulvi"
-    }
-  ],
-  "license": "CC-BY-4.0",
-  "sources": [
-    {
-      "title": "Wikipedia — RMS Carpathia (sunk by U-55 on 17 July 1918; wreck found in 2000)",
-      "url": "https://en.wikipedia.org/wiki/RMS_Carpathia"
-    },
-    {
-      "title": "Encyclopaedia Britannica — Carpathia: the wreck found intact and upright at more than 500 feet (152 m)",
-      "url": "https://www.britannica.com/topic/Carpathia"
-    },
-    {
-      "title": "Marine Link — Carpathia's wreck confirmed (NUMA expedition, about 514 feet)",
-      "url": "https://www.marinelink.com/news/carpathias-confirmed319704"
-    },
-    {
-      "title": "MaritimeQuest — Wreck of the Carpathia, Titanic's rescuer, found",
-      "url": "https://maritimequest.com/liners/carpathia_found.htm"
-    }
-  ],
-  "triangles": 50211,
-  "notes": "Built by code (model_sources/Q504096_carpathia.py, tools/meshkit.py, tools/dresskit.py) with AI assistance. Upright on the bottom at about 150-160 m, some 120 miles west of Fastnet: the black hull whole, the forecastle and poop, the well decks with their hatches, the midship houses fallen in, the masts down to stumps (two lie beside her), the funnel fallen to port, the torpedo holes in her port side. The amount of collapse, the damage and the heading (not published here: 0) are approximate. model_built.glb: the liner as she was in 1912. No marine life in the model: Offlined draws the living things itself."
+ "id": "Q504096",
+ "kind": "item",
+ "name": "RMS Carpathia",
+ "state": "intact",
+ "heading": 0,
+ "depth": -157,
+ "authors": [
+  {
+   "name": "Álvaro C. Chulvi",
+   "url": "https://github.com/Aruvaro-Chulvi"
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "sources": [
+  {
+   "title": "Wikipedia — RMS Carpathia: Cunard, 1903; seven single-ended boilers, two quadruple-expansion engines; torpedoed by U-55 on 17 July 1918, five dead; the wreck found in 2000",
+   "url": "https://en.wikipedia.org/wiki/RMS_Carpathia"
+  },
+  {
+   "title": "Wikimedia Commons — photograph of the ship",
+   "url": "https://commons.wikimedia.org/wiki/File:RMS_Carpathia.jpg"
+  },
+  {
+   "title": "ShipwreckWorld — RMS Carpathia: upright, the bow bent down and largely buried, the stern on an even keel; masts and funnel gone, plating loose, many ports whole, nets, both propellers and the rudder in view",
+   "url": "https://www.shipwreckworld.com/maps/rms-carpathia"
+  },
+  {
+   "title": "The Great Ocean Liners — Carpathia",
+   "url": "https://thegreatoceanliners.com/?p=608"
+  },
+  {
+   "title": "MaritimeQuest — Wreck of the Carpathia, Titanic's rescuer, found",
+   "url": "https://maritimequest.com/liners/carpathia_found.htm"
+  },
+  {
+   "title": "Marine Link — Carpathia's wreck confirmed",
+   "url": "https://www.marinelink.com/news/carpathias-confirmed319704"
+  },
+  {
+   "title": "Advanced Diver Magazine — Carpathia",
+   "url": "https://advanceddivermagazine.com/carpathia.html"
+  },
+  {
+   "title": "Encyclopaedia Britannica — Carpathia: intact and upright at more than 500 feet (152 m)",
+   "url": "https://www.britannica.com/topic/Carpathia"
+  }
+ ],
+ "triangles": 136873,
+ "notes": "Built by code (model_sources/Q504096_carpathia.py and Q504096_ship.py, tools/yardkit.py, tools/hullkit.py, tools/dresskit.py) with AI assistance. Upright, the stern on an even keel with both screws and the rudder in view, the bow bent down into the sand; the houses fallen in, the funnel and the four masts on the seabed, winches, nets, the three torpedo wounds in the port side. Holds, dining saloon, cabins, boiler and engine rooms can be reached. Five of her crew died: nothing of theirs is shown. The sources give between 150 and 170 m; here 157 m. Reconstruction, not a survey: the size and exact place of the wounds, how far the bow is buried, the degree of collapse, the plan of the rooms and machinery, the place of everything loose, the heading (not published: 0), the colours. model_built.glb: the liner in 1912. No marine life in the model: Offlined draws the living things itself."
 }

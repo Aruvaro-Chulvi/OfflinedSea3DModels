@@ -169,7 +169,7 @@ def check(path, built=False):
             cand = cand[cid[cand] != c]
             if thin[c]:
                 cand = cand[~thin_f[cand]]
-            gap, d = piece_gap(V, F, T, fl, cand, rng)
+            gap, d = piece_gap(V, F, T, fl, cand, rng, quick=not thin[c])
             along = False
             if thin[c] and np.isfinite(d).mean() > 0.8 and len(cand):
                 # a decal lies along its surface; a plate leaning on the hull edgewise is not one

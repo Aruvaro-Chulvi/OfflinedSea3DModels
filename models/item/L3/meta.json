@@ -1,0 +1,27 @@
+{
+ "id": "L3",
+ "kind": "item",
+ "name": "Jake seaplane, Palau",
+ "state": "broken",
+ "heading": 0,
+ "depth": -14,
+ "authors": [
+  {
+   "name": "Álvaro C. Chulvi",
+   "url": "https://github.com/Aruvaro-Chulvi"
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "sources": [
+  {
+   "title": "Pacific Wrecks — E13A Jake, Koror",
+   "url": "https://pacificwrecks.com/aircraft/e13a/koror.html"
+  },
+  {
+   "title": "Fish 'n Fins — Jake Seaplane",
+   "url": "https://fishnfins.com/index.php/dive-palau/dive-sites-palau/wreck-dives/147-jake-seaplane"
+  }
+ ],
+ "triangles": 47198,
+ "notes": "Built by code (model_sources/L3_jake.py, model_sources/L3_ship.py, model_sources/aero_ships.py, tools/yardkit.py, tools/dresskit.py) with AI assistance. An Aichi E13A1 on a coral head at 12-15 m, one wing bent, the engine fallen, the tail and one float a few metres away. The pin is moved about 1 km to where the relief has that depth. Accounts disagree on the tail. The openings and holes, the exact place of each piece, the heading (0) and everything inside not named here are approximate or a reconstruction. model_built.glb: the seaplane whole. No marine life in the model: Offlined draws the living things itself."
+}

@@ -1,35 +1,35 @@
 {
-  "id": "Q1043906",
-  "kind": "item",
-  "name": "SS Carnatic",
-  "state": "broken",
-  "heading": 0,
-  "depth": -24,
-  "authors": [
-    {
-      "name": "Álvaro C. Chulvi",
-      "url": "https://github.com/Aruvaro-Chulvi"
-    }
-  ],
-  "license": "CC-BY-4.0",
-  "sources": [
-    {
-      "title": "SS Carnatic — P&O steamer of 1862 (iron frames, wooden planking, compound engine and sails), lost on Sha'ab Abu Nuhas in September 1869; broke in two, the halves settled almost back together",
-      "url": "https://en.wikipedia.org/wiki/SS_Carnatic"
-    },
-    {
-      "title": "The SS Thistlegorm site — other wrecks: the Carnatic",
-      "url": "https://ssthistlegorm.com/other-wrecks/carnatic"
-    },
-    {
-      "title": "Yachtway — SS Carnatic: 18-27 m, exposed ribs, wine bottles in the debris",
-      "url": "https://yachtway.com/places-to-go/ss-carnatic/"
-    },
-    {
-      "title": "Yumping — Carnatic shipwreck",
-      "url": "https://www.yumping.com/en/adventure-sports-news/carnatic-shipwreck--c437"
-    }
-  ],
-  "triangles": 43374,
-  "notes": "Built by code (model_sources/Q1043906_carnatic.py, tools/meshkit.py, tools/dresskit.py) with AI assistance. On her port side, broken in two with the halves almost together; the wooden decks gone, the iron deck beams and frames open like a ribcage, a few planks left; the deckhouse crumpled, funnel and masts gone (the masts lying on the sand); wine and soda-water bottles about the stern. The real wreck lies in 18-27 m; on Offlined's flat seabed she lies at the mean depth. Heading (not published: 0), the place of the break and the rig are approximate. model_built.glb: the steamer as she sailed in 1869. No marine life in the model: Offlined draws the living things itself."
+ "id": "Q1043906",
+ "kind": "item",
+ "name": "SS Carnatic",
+ "state": "broken",
+ "heading": 0,
+ "depth": -26,
+ "authors": [
+  {
+   "name": "Álvaro C. Chulvi",
+   "url": "https://github.com/Aruvaro-Chulvi"
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "sources": [
+  {
+   "title": "CDWS — Carnatic: on her port side, bows to the east, 25-27 m; the ring of the bowsprit, davits on both sides, the engine room a heap, square stern windows, rudder and propeller on the sand",
+   "url": "https://cdws.travel/wreck-diving/carnatic"
+  },
+  {
+   "title": "Wikipedia — SS Carnatic: 89.4 x 11.6 m, 1,776 GRT, 1862, iron frames and wooden planking, brig rig, compound engine; lost on Sha'ab Abu Nuhas in September 1869",
+   "url": "https://en.wikipedia.org/wiki/SS_Carnatic"
+  },
+  {
+   "title": "Scuba News — The Carnatic: open ribs, three-bladed propeller",
+   "url": "https://thescubanews.com/?p=32507"
+  },
+  {
+   "title": "Grafas Diving — SS Carnatic",
+   "url": "https://grafasdiving.gr/en/shipwrecks/ss-carnatic"
+  }
+ ],
+ "triangles": 90385,
+ "notes": "Built by code (model_sources/Q1043906_carnatic.py and Q1043906_ship.py, tools/yardkit.py, tools/hullkit.py, tools/dresskit.py) with AI assistance. On her port side: bow and stern stand as open cages of iron frames, the planking gone, joined by the collapsed engine room; davits, bowsprit ring, rudder and three-bladed propeller; bottles near the stern. The inside can be explored. Reconstruction, not a survey: the boilers and the engine, the place of the funnel and masts, where she parted, the decks and everything loose. Heading (not published: 0) and colours are approximate. model_built.glb: the steamer under sail in 1869. No visible marine life of its own: Offlined draws the living things."
 }

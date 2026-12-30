@@ -146,7 +146,7 @@ def slim(g, binb, max_px=1024, q=90, merge=True):
     tex_map, images, textures = {}, [], []
     img_done = {}
 
-    def texture(ti, normal):
+    def texture(ti, normal, max_px=max_px, q=q):
         if (ti, normal) in tex_map:
             return tex_map[(ti, normal)]
         t = g["textures"][ti]
@@ -165,14 +165,15 @@ def slim(g, binb, max_px=1024, q=90, merge=True):
     for old in used:
         m = dict(mats[old])
         pbr = dict(m.get("pbrMetallicRoughness", {}))
+        big = {"max_px": 2048, "q": 78} if m.get("name") == "cargo" else {}     # an atlas of many props, not a repeated tile
         if "baseColorTexture" in pbr:
-            pbr["baseColorTexture"] = dict(pbr["baseColorTexture"], index=texture(pbr["baseColorTexture"]["index"], False))
+            pbr["baseColorTexture"] = dict(pbr["baseColorTexture"], index=texture(pbr["baseColorTexture"]["index"], False, **big))
         for k in ("metallicRoughnessTexture",):
             if k in pbr:
                 pbr[k] = dict(pbr[k], index=texture(pbr[k]["index"], False))
         m["pbrMetallicRoughness"] = pbr
         if "normalTexture" in m:
-            m["normalTexture"] = dict(m["normalTexture"], index=texture(m["normalTexture"]["index"], True))
+            m["normalTexture"] = dict(m["normalTexture"], index=texture(m["normalTexture"]["index"], True, **big))
         for k in ("occlusionTexture", "emissiveTexture"):
             if k in m:
                 m[k] = dict(m[k], index=texture(m[k]["index"], False))

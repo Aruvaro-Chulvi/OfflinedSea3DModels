@@ -1,35 +1,43 @@
 {
-  "id": "Q155430",
-  "kind": "item",
-  "name": "Prinz Eugen",
-  "state": "capsized",
-  "heading": 0,
-  "depth": -35,
-  "authors": [
-    {
-      "name": "Álvaro C. Chulvi",
-      "url": "https://github.com/Aruvaro-Chulvi"
-    }
-  ],
-  "license": "CC-BY-4.0",
-  "sources": [
-    {
-      "title": "Wikipedia — German cruiser Prinz Eugen (capsized at Kwajalein, 22 December 1946)",
-      "url": "https://en.wikipedia.org/wiki/German_cruiser_Prinz_Eugen"
-    },
-    {
-      "title": "Pacific Wrecks — Prinz Eugen (capsized with the bottom of the hull and propellers above the surface)",
-      "url": "https://img.pacificwrecks.com/ship/german/prinz_eugen.html"
-    },
-    {
-      "title": "US Pacific Fleet — US Navy divers recover oil from wrecked WWII ship Prinz Eugen (2018)",
-      "url": "https://www.cpf.navy.mil/Newsroom/News/Article/2665477/us-navy-divers-recover-oil-from-wrecked-wwii-ship-prinz-eugen"
-    },
-    {
-      "title": "DAN Alert Diver — Kwajalein's shipwrecks",
-      "url": "https://world.dan.org/alert-diver/article/kwajaleins-shipwrecks/"
-    }
-  ],
-  "triangles": 38884,
-  "notes": "Built by code (model_sources/Q155430_prinz_eugen.py, tools/meshkit.py, tools/dresskit.py) with AI assistance. Upside down off Enubuj, Kwajalein Atoll: the stern up on the reef with the bottom of the hull and two of her three screws out of the water (the port one was removed and stands at Laboe), the bow deeper at about 35 m, the turrets and upperworks crushed under her. The model carries a rough slope of reef rock under the stern: the slope of the reef, the angle and the heading (not published here: 0) are approximate. model_built.glb: the cruiser as she was in 1945. No marine life in the model: Offlined draws the living things itself."
+ "id": "Q155430",
+ "kind": "item",
+ "name": "Prinz Eugen",
+ "state": "capsized",
+ "heading": 0,
+ "depth": -35,
+ "authors": [
+  {
+   "name": "Álvaro C. Chulvi",
+   "url": "https://github.com/Aruvaro-Chulvi"
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "sources": [
+  {
+   "title": "Wikipedia — German cruiser Prinz Eugen (capsized at Kwajalein, 22 December 1946)",
+   "url": "https://en.wikipedia.org/wiki/German_cruiser_Prinz_Eugen"
+  },
+  {
+   "title": "Pacific Wrecks — Prinz Eugen (capsized with the bottom of the hull and propellers above the surface)",
+   "url": "https://img.pacificwrecks.com/ship/german/prinz_eugen.html"
+  },
+  {
+   "title": "US Pacific Fleet — US Navy divers recover oil from wrecked WWII ship Prinz Eugen (2018)",
+   "url": "https://www.cpf.navy.mil/Newsroom/News/Article/2665477/us-navy-divers-recover-oil-from-wrecked-wwii-ship-prinz-eugen"
+  },
+  {
+   "title": "DAN Alert Diver — Kwajalein's shipwrecks",
+   "url": "https://world.dan.org/alert-diver/article/kwajaleins-shipwrecks/"
+  },
+  {
+   "title": "Master Liveaboards — Bikini wrecks: Prinz Eugen",
+   "url": "https://masterliveaboards.com/bikini-wrecks-prinz-eugen/"
+  },
+  {
+   "title": "Dirty Dozen Expeditions — Prinz Eugen, a wreck in depth",
+   "url": "https://thedirtydozenexpeditions.com/blog/prinz-eugen-a-wreck-in-depth"
+  }
+ ],
+ "triangles": 129415,
+ "notes": "Built by code (model_sources/Q155430_prinz_eugen.py, model_sources/Q155430_ship.py, tools/carrierkit.py, tools/warkit.py, tools/yardkit.py, tools/dresskit.py) with AI assistance. Upside down on the reef slope off Enubuj, Kwajalein Atoll: the stern, the rudder and the centre screw out of the water, the port screw missing (it stands at Laboe), the bow at about 35 m, the superstructure pressed into the reef and looking out to port with torpedo tubes, tower, funnel and crane; turret A without its guns (removed in 1946). The slope of rock is part of the model and approximate. The openings and holes, the exact place of each piece, the heading (0) and everything inside not named here are approximate or a reconstruction. model_built.glb: the cruiser as in May 1941. No marine life in the model: Offlined draws the living things itself."
 }

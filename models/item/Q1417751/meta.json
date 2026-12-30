@@ -1,35 +1,43 @@
 {
-  "id": "Q1417751",
-  "kind": "item",
-  "name": "MV Salem Express",
-  "state": "capsized",
-  "heading": 0,
-  "depth": -30,
-  "authors": [
-    {
-      "name": "Álvaro C. Chulvi",
-      "url": "https://github.com/Aruvaro-Chulvi"
-    }
-  ],
-  "license": "CC-BY-4.0",
-  "sources": [
-    {
-      "title": "Wikipedia — MV Salem Express (sank off Safaga on 17 December 1991)",
-      "url": "https://en.wikipedia.org/wiki/MV_Salem_Express"
-    },
-    {
-      "title": "Divernet — Salem Express: dive into maritime tragedy",
-      "url": "https://divernet.com/world-dives/salem-express-dive-into-maritime-tragedy/"
-    },
-    {
-      "title": "Scuba.com — Salem Express: Egypt's most controversial wreck dive (on her starboard side, divers not allowed inside)",
-      "url": "https://www.scuba.com/blog/egypts-controversial-wreck-dive-salem-express/"
-    },
-    {
-      "title": "Duikersgids — Salem Express (30 m, bow and screws intact)",
-      "url": "https://www.duikersgids.nl/en/dive-spots/salem-express"
-    }
-  ],
-  "triangles": 39267,
-  "notes": "Built by code (model_sources/Q1417751_salem_express.py, tools/meshkit.py, tools/dresskit.py) with AI assistance. On her starboard side in about 30-32 m off Safaga, largely intact: the white hull and tall superstructure, the bow visor shut, the two funnels side by side with their big S, lifeboats on the sand beside her. A grave (officially 470 died): divers are asked not to enter her. The heading (not published here: 0) is approximate. model_built.glb: the ferry as she was in 1991. No marine life in the model: Offlined draws the living things itself."
+ "id": "Q1417751",
+ "kind": "item",
+ "name": "MV Salem Express",
+ "state": "capsized",
+ "heading": 0,
+ "depth": -30,
+ "authors": [
+  {
+   "name": "Álvaro C. Chulvi",
+   "url": "https://github.com/Aruvaro-Chulvi"
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "sources": [
+  {
+   "title": "Wikipedia — MV Salem Express: sank on the night of 14-15 December 1991; on her starboard side, about 32 m",
+   "url": "https://en.wikipedia.org/wiki/MV_Salem_Express"
+  },
+  {
+   "title": "Wikipédia — Fred Scamaroni (ferry): building, layout, the bow visor lifted by the blow, the parts of the wreck that can be visited",
+   "url": "https://fr.wikipedia.org/wiki/Fred_Scamaroni_(ferry)"
+  },
+  {
+   "title": "Fakta om Fartyg — M/S Fred Scamaroni (1965): 114.99 x 17.84 x 4.92 m; photographs of the ship under her earlier names",
+   "url": "https://www.faktaomfartyg.se/fred_scamaroni_1965.htm"
+  },
+  {
+   "title": "CDWS — Salem Express: twin funnels, bridge windows, screws, rudder, the sheets of the awning on the seabed",
+   "url": "https://cdws.travel/wreck-diving/salem-express"
+  },
+  {
+   "title": "Divernet — Salem Express: dive into maritime tragedy (bridge, restaurant, vehicle deck, lifeboats; photographs)",
+   "url": "https://divernet.com/world-dives/salem-express-dive-into-maritime-tragedy/"
+  },
+  {
+   "title": "Dive The World — Salem Express: a maritime tomb, entry forbidden except the cargo area",
+   "url": "https://dive-the-world.com/diving-sites-egypt-salem-express.php"
+  }
+ ],
+ "triangles": 104867,
+ "notes": "Built by code (model_sources/Q1417751_salem_express.py, Q1417751_wreck.py and Q1417751_sailing.py, tools/hullkit.py, tools/dresskit.py) with AI assistance; fittings and vehicles with their detail baked in Blender for the Zenobia (tools/blender/zenobia_props.py). A grave: officially 470 people died (other sources give 464, and the true number may be far higher); divers are asked not to enter her. The model shows no human remains, luggage or personal belongings, on purpose, and the windows of the cabins are plated over. Whole on her starboard side in about 30-32 m, her port side 10-12 m under the surface: the bow visor forced a little open, the hole in the starboard bow, the curved bridge front with its rows of windows, the two slim funnels side by side with their S, screws and rudder, the promenade, three lifeboats and the corrugated sheets of the awning on the sand. The car deck, the self-service restaurant and the bridge can be explored. After published photographs and descriptions. Reconstruction, not a survey: the heights of the decks, the plan of the rooms, the vehicles and their number, the size and exact place of the hole, the place of the boats and of everything loose. Heading (not published: 0) and her last colours are approximate. model_built.glb: the ferry as she sailed. No visible marine life of its own: Offlined draws the living things."
 }

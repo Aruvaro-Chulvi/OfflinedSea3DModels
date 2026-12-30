@@ -1,35 +1,35 @@
 {
-  "id": "Q2136142",
-  "kind": "item",
-  "name": "Redbird Reef",
-  "state": "scattered",
-  "heading": 0,
-  "depth": -24,
-  "authors": [
-    {
-      "name": "Álvaro C. Chulvi",
-      "url": "https://github.com/Aruvaro-Chulvi"
-    }
-  ],
-  "license": "CC-BY-4.0",
-  "sources": [
-    {
-      "title": "Delaware DNREC — Artificial reefs: reef site 11, the Redbird Reef, largely 997 retired New York City 'Redbird' subway cars",
-      "url": "https://dnrec.delaware.gov/fish-wildlife/fishing/artificial-reefs"
-    },
-    {
-      "title": "Redbird Reef — 16 miles off Delaware, about 80 ft, 1.3 square miles; subway cars, 86 tanks, tugboats, barges, a trawler and a cruise ship",
-      "url": "https://en.wikipedia.org/wiki/Redbird_Reef"
-    },
-    {
-      "title": "CBC — Why artificial reefs made of old subway cars are great for fish",
-      "url": "https://www.cbc.ca/lite/story/1.5110634"
-    },
-    {
-      "title": "Delaware News (2024) — DNREC sinks two vintage vessels on reef site 11, the Redbird Reef",
-      "url": "https://news.delaware.gov/2024/07/22/dnrec-sinks-two-vintage-vessels-on-delaware-reef-site-11-the-redbird-reef-to-enhance-recreational-opportunities"
-    }
-  ],
-  "triangles": 99266,
-  "notes": "Built by code (model_sources/Q2136142_redbird_reef.py, tools/meshkit.py, tools/dresskit.py) with AI assistance. A patch about 400 m across of the reef at about 24 m: 110 Redbird subway cars (a sample of the 997), stripped of wheels, doors and windows, lying in loose rows where they were dropped, some on their sides; eight Army tanks and a tug. The layout is approximate. No marine life in the model: Offlined draws the living things itself. Rebuilt 2026-11: the cars are hollow, their window and door openings open (you see into them), with the arched roof, end walls and floor; the M60 tanks with their road wheels, turret and gun; the tug with its bulwark, fenders, wheelhouse windows, mast and towing bitts."
+ "id": "Q2136142",
+ "kind": "item",
+ "name": "Redbird Reef",
+ "state": "scattered",
+ "heading": 0,
+ "depth": -24,
+ "authors": [
+  {
+   "name": "Álvaro C. Chulvi",
+   "url": "https://github.com/Aruvaro-Chulvi"
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "sources": [
+  {
+   "title": "Delaware DNREC — Artificial reefs: reef site 11, the Redbird Reef, largely 997 retired New York City 'Redbird' subway cars",
+   "url": "https://dnrec.delaware.gov/fish-wildlife/fishing/artificial-reefs"
+  },
+  {
+   "title": "Redbird Reef — 16 miles off Delaware, about 80 ft, 1.3 square miles; subway cars, 86 tanks, tugboats, barges, a trawler and a cruise ship",
+   "url": "https://en.wikipedia.org/wiki/Redbird_Reef"
+  },
+  {
+   "title": "CBC — Why artificial reefs made of old subway cars are great for fish",
+   "url": "https://www.cbc.ca/lite/story/1.5110634"
+  },
+  {
+   "title": "Delaware News (2024) — DNREC sinks two vintage vessels on reef site 11, the Redbird Reef",
+   "url": "https://news.delaware.gov/2024/07/22/dnrec-sinks-two-vintage-vessels-on-delaware-reef-site-11-the-redbird-reef-to-enhance-recreational-opportunities"
+  }
+ ],
+ "triangles": 697503,
+ "notes": "Built by code (model_sources/Q2136142_redbird_reef.py, tools/stonekit.py, tools/hollowkit.py, tools/meshkit.py) with AI assistance. A corner of the reef: some eighty hollow subway cars, stripped, in three states of decay, M60 tanks, troop carriers and a harbour tug that can be entered. The types of the army vehicles are a guess. The pin was moved to where the sources and the sea-floor relief put it. The layout, the sizes, the heading (0) and the exact place of each piece are approximate or a reconstruction. No model_built.glb. No marine life in the model: Offlined draws the living things itself."
 }

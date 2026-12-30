@@ -16,6 +16,7 @@ Headings are approximate (bow roughly north).
 from __future__ import annotations
 
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -27,14 +28,16 @@ from meshkit import Mesh, merge, box, cyl, lathe, grid, quad, tube, crumple, wea
 from shipkit import install  # noqa: E402
 
 rng = np.random.default_rng(1912)
+SAILING = None         # while the ship as she sailed is being fitted out (Q25173_sailing.py)
 RUN_STYLE = "quad"       # rust runs under the portholes: "quad" (this model) or "drip" (the diorama sets it)
 
 # ── The ship ─────────────────────────────────────────────────────────────────
 L, B = 269.1, 28.2
 H = 19.6                 # keel to shelter (C) deck
 HB = 22.3                # keel to bridge (B) deck
-HA = 25.4                # top of the A-deck house = boat deck
-HT = 28.3                # top of the boat-deck houses
+HP = 25.0                # keel to promenade (A) deck
+HA = 27.9                # keel to boat deck = top of the A-deck house
+HT = 30.5                # top of the boat-deck houses
 WL = 10.5                # waterline (draught)
 BLACK, RED, WHITE = (0.07, 0.07, 0.08), (0.42, 0.11, 0.07), (0.6, 0.55, 0.47)      # white paint, stained after a century
 DECK, DARK, BUFF, RUST = (0.33, 0.28, 0.23), (0.025, 0.025, 0.03), (0.66, 0.5, 0.28), (0.4, 0.19, 0.08)
@@ -101,8 +104,9 @@ def hull(d0, d1, NP=28):
     return hl
 
 
-def band(d0, d1, y_extra, color=BLACK, top=DECK):
+def band(d0, d1, y_extra, color=BLACK, top=None):
     """A raised hull band (forecastle, bridge deck, poop): vertical sides on the hull, deck on top, closed ends."""
+    top = DECK if top is None else top                         # (the ship as she sailed has another one)
     ns = max(2, int(math.ceil((d1 - d0) / 1.5)))
     parts = []
     zs = [zd(d1) + (zd(d0) - zd(d1)) * i / ns for i in range(ns + 1)]
@@ -153,6 +157,13 @@ def ship_part(d0, d1, built=False):
                 pts = [(s * (B / 2 * w_of(t_of(zd(d)))) + s * 0.04, top_y(d) - 0.5, zd(d)) for d in np.arange(a2 + 0.3, b2, 2.0)]
                 if len(pts) > 1:
                     P.append(tube(pts, 0.09, GOLD, seg=4))
+    # B deck: flush with the sides, a row of windows
+    a2, b2 = max(58, d0), min(207, d1)
+    if b2 - a2 > 1:
+        P.append(at(box(B * 0.985, HP - HB, b2 - a2, WHITE), (a2 + b2) / 2, y=HB))
+        for d in np.arange(a2 + 1.5, b2 - 1, 2.1):
+            for s in (-1, 1):
+                P.append(quad(s * B * 0.4925, HB + 1.4, zd(d), 1.0, 1.1, "+x" if s > 0 else "-x", DARK))
     # A deck: closed forward (windows), open promenade aft (columns), deck slab on top = the boat deck
     a2, b2 = max(60, d0), min(205, d1)
     if b2 - a2 > 1:
@@ -160,16 +171,16 @@ def ship_part(d0, d1, built=False):
         P.append(at(box(B * 0.94, 0.03, b2 - a2, DECK), (a2 + b2) / 2, y=HA))
         c1 = min(b2, max(a2, 110))
         if c1 - a2 > 1:                                            # closed part
-            P.append(at(box(B * 0.94, HA - HB - 0.45, c1 - a2, WHITE), (a2 + c1) / 2, y=HB))
+            P.append(at(box(B * 0.94, HA - HP - 0.45, c1 - a2, WHITE), (a2 + c1) / 2, y=HP))
             for d in np.arange(a2 + 1.5, c1 - 1, 2.6):
                 for s in (-1, 1):
-                    P.append(quad(s * B * 0.47, HB + 1.6, zd(d), 1.2, 1.1, "+x" if s > 0 else "-x", DARK))
+                    P.append(quad(s * B * 0.47, HP + 1.6, zd(d), 1.2, 1.1, "+x" if s > 0 else "-x", DARK))
         if b2 - c1 > 1:                                            # open promenade: inner wall and columns
-            P.append(at(box(B * 0.78, HA - HB - 0.45, b2 - c1, WHITE), (c1 + b2) / 2, y=HB))
+            P.append(at(box(B * 0.78, HA - HP - 0.45, b2 - c1, WHITE), (c1 + b2) / 2, y=HP))
             for d in np.arange(c1 + 1, b2, 3.0):
                 for s in (-1, 1):
-                    P.append(at(box(0.32, HA - HB - 0.45, 0.32, WHITE), d, x=s * B * 0.455, y=HB))
-                    P.append(quad(s * B * 0.39, HB + 1.5, zd(d + 1.5), 1.2, 1.1, "+x" if s > 0 else "-x", DARK))
+                    P.append(at(box(0.32, HA - HP - 0.45, 0.32, WHITE), d, x=s * B * 0.455, y=HP))
+                    P.append(quad(s * B * 0.39, HP + 1.5, zd(d + 1.5), 1.2, 1.1, "+x" if s > 0 else "-x", DARK))
     # Boat-deck houses (officers' quarters, entrances, lounges) between the funnels, with their windows
     for a, b, wf in ((60, 80, 0.62), (83, 99, 0.5), (107, 125, 0.5), (133, 151, 0.5), (159, 178, 0.5), (182, 200, 0.55)):
         a2, b2 = max(a, d0), min(b, d1)
@@ -179,7 +190,7 @@ def ship_part(d0, d1, built=False):
                 for s in (-1, 1):
                     P.append(quad(s * B * wf / 2, HA + 1.6, zd(d), 0.8, 0.9, "+x" if s > 0 else "-x", DARK))
     # Boat-deck railing
-    for a, b in ((60, 205),):
+    for a, b in ((60, 205),) if not SAILING else ():
         a2, b2 = max(a, d0), min(b, d1)
         if b2 - a2 > 2:
             for s in (-1, 1):
@@ -192,7 +203,12 @@ def ship_part(d0, d1, built=False):
     for d in (77, 103, 129, 155):
         if not inr(d, 4):
             continue
-        if built:
+        if SAILING:                                            # one body, so that its rings, pipes and stays run all along
+            hgt = 53.3 - HA
+            f = cyl(3.65, 3.5, hgt, BUFF, seg=24, sx=0.79)
+            up = np.unique(f.f[f.v[f.f][:, :, 1].min(1) > hgt - 4.4]); up = up[np.abs(f.c[up] - BUFF).sum(1) < 0.01]; f.c[up] = BLACK
+            P.append(at(cyl(3.6, 3.575, 4.3, BLACK, seg=40, caps=False, sx=0.79).T(0, hgt - 4.35, 0).R(-rake, 0, 0), d, y=HA)); P.append(at(f.R(-rake, 0, 0), d, y=HA))
+        elif built:
             hgt = 53.3 - HA
             f = cyl(3.65, 3.55, hgt - 4.4, BUFF, seg=24, sx=0.79).R(-rake, 0, 0)
             top = cyl(3.55, 3.5, 4.4, BLACK, seg=24, sx=0.79).T(0, hgt - 4.4, 0).R(-rake, 0, 0)
@@ -203,7 +219,9 @@ def ship_part(d0, d1, built=False):
             P += [at(stub, d, y=HT - 0.3), at(cyl(3.2, 3.2, 0.05, DARK, seg=24, sx=0.79), d, y=HT + 0.4)]
     # Grand staircase: the glass dome (as built) / a dark hole (wreck)
     if inr(91):
-        if built:
+        if SAILING:
+            pass
+        elif built:
             P.append(at(lathe([(4.2, 0), (4.0, 0.6), (3.2, 1.6), (1.8, 2.3), (0.01, 2.6)], (0.62, 0.72, 0.74), seg=20), 91, y=HT))
         else:
             P.append(quad(0, HT, zd(91), 6.5, 8.5, "+y", DARK, eps=0.03))
@@ -219,7 +237,7 @@ def ship_part(d0, d1, built=False):
     # Lifeboat davits and, as built, the boats
     davits = list(np.arange(60, 82, 5.2)) + list(np.arange(176, 202, 6.2))
     for d in davits:
-        if inr(d):
+        if inr(d) and not SAILING:
             for s in (-1, 1):
                 x = s * B * 0.46
                 P.append(tube([(x, HA, zd(d)), (x, HA + 3.2, zd(d)), (x + s * 0.9, HA + 4.0, zd(d)), (x + s * 1.7, HA + 3.6, zd(d))], 0.17, WHITE, seg=6))
@@ -230,7 +248,7 @@ def ship_part(d0, d1, built=False):
                     P.append(boat.T(x - s * 0.6, HA + 1.4, zd(d + 2.6)))
     # Ventilator cowls on the boat deck
     for d, x in ((86, 9), (96, 9), (111, 9.5), (122, 9.5), (138, 9), (148, 9), (186, 8.5), (196, 8.5)):
-        if inr(d):
+        if inr(d) and not SAILING:
             for s in (-1, 1):
                 P.append(at(cyl(0.55, 0.55, 2.2, WHITE, seg=10), d, x=s * x, y=HA))
                 P.append(at(box(1.3, 1.1, 1.2, WHITE), d + 0.4, x=s * x, y=HA + 2.0))
@@ -253,12 +271,12 @@ def ship_part(d0, d1, built=False):
                     P.append(run)
     # Hatches (open on the wreck)
     for d, wd in ((26, 6), (49, 7), (217, 7), (240, 6)):
-        if inr(d, 3):
+        if inr(d, 3) and not SAILING:
             y = top_y(d) if (d < 39 or d > 227) else deck_y(d)
             P.append(at(box(wd, 0.7, 5.5, BLACK), d, y=y))
             P.append(at(box(wd - 0.6, 0.02, 4.9, (0.38, 0.34, 0.27) if built else DARK), d, y=y + 0.7))
     # Forecastle: railing at the bow, anchor crane, capstans and windlass, chains, the anchors on both sides
-    if d0 <= 1:
+    if d0 <= 1 and not SAILING:
         pts_r = [(hw(zd(d), HB + 2) - 0.25, top_y(d) + 1.15, zd(d)) for d in np.arange(0.6, 39, 1.5)]
         for s in (-1, 1):
             P.append(tube([(s * x, y, z) for x, y, z in pts_r], 0.07, WHITE, seg=5))
@@ -276,7 +294,7 @@ def ship_part(d0, d1, built=False):
             P.append(box(0.6, 0.7, 3.0, BLACK).T(x, 15.6, z))
     # Cargo cranes in the well decks and on the poop; the docking bridge at the stern
     for d, x in ((42, 4.5), (42, -4.5), (55, 4.5), (55, -4.5), (210, 4), (210, -4), (224, 4), (224, -4), (246, 4.5), (246, -4.5)):
-        if inr(d, 1):
+        if inr(d, 1) and not SAILING:
             y = top_y(d) if d > 227 else deck_y(d)
             P.append(at(cyl(0.9, 0.8, 2.2, WHITE, seg=10), d, x=x, y=y))
             P.append(tube([(x, y + 2.2, zd(d)), (x * 1.3, y + 8.5, zd(d) + (6 if d < 100 else -6))], 0.18, WHITE, seg=5))
@@ -289,10 +307,10 @@ def ship_part(d0, d1, built=False):
         for d, h in ((45, 62.0), (222, 58.0)):
             if inr(d):
                 P.append(at(cyl(0.45, 0.22, h - deck_y(d), (0.55, 0.42, 0.25), seg=10).R(-0.05, 0, 0), d, y=deck_y(d)))
-        if inr(45):
+        if inr(45) and not SAILING:
             P.append(at(cyl(1.1, 1.1, 1.7, (0.55, 0.42, 0.25), seg=12), 45.7, y=48.0))            # crow's nest
             P.append(tube([(0, 61.5, zd(46.5)), (0, top_y(1) + 1.2, zd(1.2))], 0.04, (0.2, 0.2, 0.2), seg=4))   # forestay
-        if d0 <= 45 and d1 >= 222:
+        if d0 <= 45 and d1 >= 222 and not SAILING:
             P.append(tube([(0, 61.0, zd(46.5)), (0, 57.0, zd(223.5))], 0.03, (0.2, 0.2, 0.2), seg=4))           # aerial
     return P
 
@@ -378,7 +396,7 @@ def build(bow_extra=None):
     def mud_h(X, Z):
         d = ztip - Z
         hwd = np.array([B / 2 * w_of(t_of(zd(max(0.0, min(L, dd))))) for dd in d.ravel()]).reshape(d.shape)
-        side = 3.4 * np.exp(-((np.abs(X) - hwd - 3.5) / 4.5) ** 2) * sstep(95, 25, d) * (d > -2)
+        side = 2.3 * np.exp(-((np.abs(X) - hwd - 3.5) / 4.5) ** 2) * sstep(95, 25, d) * (d > -2)
         front = 1.8 * np.exp(-(X / 7) ** 2) * np.exp(-((d + 4) / 5) ** 2)
         edge = sstep(42, 30, np.abs(X)) * sstep(-25, -15, -d + 0) * sstep(110, 95, d)
         ridge = np.maximum(side, front)
@@ -465,7 +483,10 @@ def build(bow_extra=None):
     weather(debris, rust=0.85, sediment=0.75, streaks=0.5, seed=61)
 
     # ── The ship as she sailed (model_built.glb): whole, clean, keel on y = 0, centred ──
-    ship = merge(ship_part(0, L, built=True) + [rudder_props()])
+    from cargokit import Baked, DECK as DECKP
+    from Q25173_sailing import sail
+    KD = Baked(ROOT / "model_sources" / "baked" / "deck")                  # made in Blender: tools/blender/deck_props.py
+    ship, FIT = sail(globals(), KD, L)
     ship.c = np.clip(ship.c * (0.94 + 0.06 * fbm(ship.v, 0.05, 3)[:, None]), 0, 1)          # a little life in the paint
 
     extra = None
@@ -476,7 +497,20 @@ def build(bow_extra=None):
         keep = np.ones(len(bow.f), bool); keep[ef0:ef1] = False
         remap = np.cumsum(~sel) - 1
         bow = Mesh(bow.v[~sel], remap[bow.f[keep]], bow.c[~sel])
-    return {"bow": bow, "mud": mud, "stern": stern, "debris": debris, "ship": ship, "bow_extra": extra, "boilers": boilers}
+    return {"bow": bow, "mud": mud, "stern": stern, "debris": debris, "ship": ship, "fit": FIT, "fit_tex": KD.textures({"cowl": (1, 1, 1)}, DECKP), "bow_extra": extra, "boilers": boilers}
+
+
+def icicles(seed):
+    """A cluster of rusticles 1 m long: a few thin, crooked drips of different lengths grown together at the top."""
+    q = np.random.default_rng(seed); P = []
+    for k in range(3):
+        ln = [1.0, 0.7, 0.45][k] * q.uniform(0.85, 1.0); a = q.uniform(0, 6.28); o = np.array([math.cos(a), 0, math.sin(a)]) * (0.0 if k == 0 else q.uniform(0.04, 0.11))
+        t = np.array([0, 0.45, 1.0]); sway = q.normal(0, 0.035, (3, 2)); sway[0] = 0
+        pts = [o + [s_[0], 0.04 - u * ln, s_[1]] for u, s_ in zip(t, sway)]; rad = np.array([0.055, 0.034, 0.004]) * q.uniform(0.8, 1.25) * (1 - 0.1 * k)
+        v = [p + [r_ * math.cos(b), 0, r_ * math.sin(b)] for p, r_ in zip(pts, rad) for b in (0.3, 2.4, 4.5)]
+        f = [w for i in range(2) for j in range(3) for w in ((i * 3 + j, i * 3 + (j + 1) % 3, i * 3 + 3 + j), (i * 3 + (j + 1) % 3, i * 3 + 3 + (j + 1) % 3, i * 3 + 3 + j))]
+        m = Mesh(v, f); u = np.repeat(t, 3); m.c = np.array([0.2, 0.085, 0.04]) * (1 - u[:, None]) + np.array([0.46, 0.22, 0.085]) * u[:, None]; P.append(m)
+    return merge(P)
 
 
 # ── Dressing: what makes the wreck worth a close look in Wiki Submarine ──────
@@ -490,20 +524,23 @@ def dress(seed=41912):
     r = np.random.default_rng(seed)
     abyss.seed(seed)
 
-    # Captain Smith's bathtub: the wall of his quarters has fallen and the tub is in plain view (starboard side)
-    tub = merge([box(0.78, 0.62, 1.72, (0.86, 0.84, 0.78)), box(0.62, 0.02, 1.52, (0.32, 0.2, 0.1)).T(0, 0.55, 0),
-                 tube([(0.2, 0.62, -0.86), (0.2, 0.95, -0.95), (0.2, 1.05, -0.8)], 0.025, (0.5, 0.35, 0.18), seg=5)])
-    crumple(tub, 0.03, 2.0, 5)
-    W = build(bow_extra=[tub.T(-10.7, HA, zd(69))])
-    bow, mud, stern, debris = merge([W["bow"], W["bow_extra"]]), W["mud"], W["stern"], W["debris"]
+    W = build()
+    mud, debris = W["mud"], W["debris"]
+    import Q25173_wreck as BOW                               # the bow as it lies, with the rooms round the grand staircase
+    from cargokit import Baked, LINER
+    from dresskit import _runs_on_wall, along_wall
+    worn, wood = (0.66, 0.5, 0.39), (0.62, 0.56, 0.52)      # a century on: the metal browner, the woodwork darker
+    AGED = {k: worn for k in ("boiler", "crane", "winch", "capstan", "bitts", "cowl", "anchor", "porthole")} | {k: wood for k in ("panel", "door", "chair", "fireplace")} | {"column": (0.72, 0.64, 0.54), "window": (0.75, 0.62, 0.5), "lamp": (0.8, 0.75, 0.66), "liner_bath": (0.85, 0.8, 0.72)}
+    K = Baked(ROOT / "model_sources" / "baked" / "liner")
+    bow, rooms, things = BOW.bow(); stern, things2 = BOW.stern()
     RUN_STYLE = "quad"
 
     # Up close the hull is a patchwork of rust: most of the black paint has turned brown
-    for m_, sd in ((bow, 201), (stern, 202), (debris, 203)):
+    for m_, sd in ((bow, 201), (stern, 202), (debris, 203), (rooms, 204)):
         lum = m_.c.mean(1)
         k = 0.5 * sstep(0.25, 0.05, lum)
         m_.c = m_.c * (1 - k[:, None]) + np.array([0.24, 0.12, 0.07]) * k[:, None]
-        weather(m_, rust=0.55, sediment=0.12, streaks=1.0, seed=sd, rust_col=(0.42, 0.17, 0.07))
+        weather(m_, rust=0.55 if m_ is not rooms else 0.35, sediment=0.12, streaks=1.0, seed=sd, rust_col=(0.42, 0.17, 0.07))
         m_.c = np.clip(m_.c * (0.85 + 0.3 * fbm(m_.v, 0.6, sd + 5, 2))[:, None], 0, 1)
 
 
@@ -512,7 +549,7 @@ def dress(seed=41912):
     # every piece of the debris field, and the ridges the bow ploughed up. It fades into the flat ground, so the wreck
     # does not end in a straight cut. Offlined paints it with the seabed's own colour (node "sediment"; the vertex
     # colours carry only its light: SED_BASE × ambient occlusion).
-    CELL = 1.0
+    CELL = 1.6
     allv = np.vstack([bow.v, stern.v, debris.v])
     gx0, gz0 = math.floor(allv[:, 0].min()) - 30, math.floor(allv[:, 2].min()) - 30
     gx1, gz1 = math.ceil(allv[:, 0].max()) + 30, math.ceil(allv[:, 2].max()) + 30
@@ -540,6 +577,8 @@ def dress(seed=41912):
     P3 = np.stack([X.ravel(), np.zeros(X.size), Z.ravel()], 1)
     nz_ = fbm(P3, 0.08, 71, 3).reshape(X.shape)
     hb = spread(src([bow, stern], 1.0), 2.6, 7.0) * (0.7 + 0.6 * nz_)
+    hb *= 1 - 0.8 * sstep(16, 12, np.abs(X)) * sstep(-46, -50, Z) * sstep(-92, -78, Z)      # scoured where she broke: the boilers show
+    hb *= 1 - 0.75 * sstep(18, 12, np.abs(X - 14)) * sstep(-572, -564, Z) * sstep(-535, -541, Z)        # and round the screws
     hd = spread(src([debris], 0.8), 0.7, 2.2) * (0.6 + 0.8 * fbm(P3, 0.3, 72, 2).reshape(X.shape))
     # the ridges the bow pushed up (the old "mud" height field, a regular grid)
     mg = mud.v.reshape(69, 43, 3)
@@ -640,14 +679,21 @@ def dress(seed=41912):
                 INS.append((f"{name}_{k}", base, mat, instances(pos[s], nrm[s], yaw[s], scale[s])))
 
     # ── rust: icicles under every edge, runs down the walls ──
-    ice = [abyss.rusticle(1.0, 0.1, 50 + k) for k in range(4)]
+    ice = [icicles(50 + k) for k in range(4)]
     flows = [abyss.rust_flow(1.0, 0.1, 60 + k) for k in range(4)]
-    for m_, n_i, n_f in ((bow, 2600, 2000), (stern, 1000, 800), (debris, 240, 160)):
+    p, ln = BOW.bow_ice(); rad = r.uniform(0.5, 1.0, len(p)) * (0.45 + ln / 3)          # the famous ones, from the rail and the edge of the bow
+    add("rusticles_bow", ice, "rust", p, scale=np.stack([rad, ln, rad], 1))
+    for m_, n_i, n_f in ((bow, 2600, 2400), (rooms, 700, 400), (stern, 1000, 1000), (debris, 240, 160)):
         p, _ = on(m_, n_i, lambda fn: fn[:, 1] < -0.35)
-        ln = r.uniform(0.3, 1.0, len(p)) ** 1.6 * 2.4 + 0.15
+        ln = r.uniform(0.3, 1.0, len(p)) ** 1.6 * (2.4 if m_ is not rooms else 0.9) + 0.15
         rad = r.uniform(0.5, 1.2, len(p)) * (0.6 + ln / 3)
         add("rusticles", ice, "rust", p, scale=np.stack([rad, ln, rad], 1))
         p, nn = on(m_, n_f, lambda fn: np.abs(fn[:, 1]) < 0.3)
+        if m_ is not debris:                       # only where the whole run stays on the plating
+            ln = r.uniform(0.3, 1.0, len(p)) ** 1.5 * (1.1 if m_ is rooms else 2.2) + 0.3; w = r.uniform(0.4, 1.1, len(p)) * (0.6 if m_ is rooms else 1)
+            ok = _runs_on_wall(m_, p, nn, ln); p, nn, ln, w = p[ok], nn[ok], ln[ok], w[ok]
+            INS.append((f"rust_runs_b{int(m_ is rooms) + 2 * int(m_ is stern)}", flows[int(m_ is rooms)], "rust", instances(p - nn * 0.03, rot=along_wall(nn), scale=np.stack([w, ln, w], 1))))
+            continue
         ln = r.uniform(0.3, 1.0, len(p)) ** 1.5 * 3.2 + 0.3
         w = r.uniform(0.4, 1.1, len(p))
         add("rust_runs", flows, "rust", p + nn * 0.02, yaw=np.arctan2(nn[:, 0], nn[:, 2]), scale=np.stack([w, ln, w], 1))
@@ -799,7 +845,7 @@ def dress(seed=41912):
 
     # ── light: ambient occlusion baked into the colours of the big pieces ──
     flat = lambda X, Z: np.zeros_like(X)
-    bake_ao([bow, stern, debris, sediment, stones], occluders=[bow, stern, debris, stones, sediment], ground=flat, cell=0.6, rays=24, reach=12)
+    bake_ao([bow, rooms, stern, debris, sediment, stones], occluders=[bow, rooms, stern, debris, stones, sediment], ground=flat, cell=0.6, rays=24, reach=12)
     # the sediment's light: open, flat sediment must be exactly as bright as the seabed around (the voxel ground darkens
     # it a little everywhere), so only the shade against the wreck stays
     lum = sediment.c.mean(1); ref = np.percentile(lum, 90)
@@ -815,38 +861,45 @@ def dress(seed=41912):
         "china": material(rough=0.18),
         "glass": material(rough=0.08),
         "artefact": material(rough=0.7, metal=0.1),
+        "cargo": material(rough=0.8, tex=dict(K.textures(AGED, LINER), uvq=16384), normal_scale=1.0),       # the fittings with baked detail (tools/cargokit.py)
     }
-    parts = [("bow_section", bow, "steel"), ("sediment", sediment, "sediment"), ("stern_section", stern, "steel"),
+    INS += [(n_, m_, "cargo", i_) for n_, m_, i_ in things.out(K) + [(n_ + "_s", m_, i_) for n_, m_, i_ in things2.out(K)]]
+    if os.environ.get("SEA3D_PICKLE"):                       # (to try other measures without building again)
+        import pickle
+        pickle.dump([bow, rooms, sediment, stern, debris], open(os.environ["SEA3D_PICKLE"], "wb"))
+    from simplify import simplify                              # flat steel does not need its small triangles
+    bow, rooms, stern, debris = (simplify(m_, 0.03, 0.4) for m_ in (bow, rooms, stern, debris)); sediment = simplify(sediment, 0.05, 0.4)
+    parts = [("bow_section", bow, "steel"), ("interior", rooms, "steel"), ("sediment", sediment, "sediment"), ("stern_section", stern, "steel"),
              ("debris_field", [(debris, "steel"), (singles, "artefact"), (stones, "rock")])]
 
     # ── the ship as built: planked decks, clean plating, and its own ambient occlusion ──
     ship = W["ship"]
-    deckc = np.array(DECK)
-    isdeck = (np.abs(ship.c - deckc).sum(1) < 0.02)
+    from Q25173_sailing import PLANK
+    deckc = np.array(PLANK)
+    isdeck = (np.abs(ship.c / np.maximum(ship.c.mean(1, keepdims=True), 1e-3) - deckc / deckc.mean()).max(1) < 0.02)
     fd = isdeck[ship.f].all(1)
-    rigging = []
-    for d, hgt, sx in ((45, 61.0, 1), (222, 57.0, 1)):         # shrouds from the mast heads to the sides
-        for s in (-1, 1):
-            for dd in (-3, 0, 3):
-                rigging.append(tube([(0, hgt - 2, zd(d)), (s * B * 0.48, yd_of(t_of(zd(d + dd))) + 0.5, zd(d + dd))], 0.03, (0.18, 0.17, 0.16), seg=3))
-    rig = merge(rigging)
     bake_ao([ship], occluders=[ship], ground=None, cell=0.5, rays=20, reach=10, strength=0.75)
     deck = Mesh(ship.v, ship.f[fd], ship.c)
     rest = Mesh(ship.v, ship.f[~fd], ship.c)
     bmats = {"paint": material(rough=0.6, metal=0.05, tex=steel_textures(1024, 7.2, 12, wear=0.15), uv=("tri", 7.2), normal_scale=0.6),
              "deck": material(rough=0.75, tex=planks_textures(), uv=("xz", 4.0)),
-             "rigging": material(rough=0.8)}
-    bparts = [("main", [(rest, "paint"), (deck, "deck"), (rig, "rigging")])]
-    return parts, INS, mats, bparts, bmats
+             "cargo": material(rough=0.7, tex=dict(W["fit_tex"], uvq=16384), normal_scale=1.0)}
+    bparts = [("main", [(rest, "paint"), (deck, "deck")])]
+    return parts, INS, mats, bparts, bmats, W["fit"]
 
 
 # ── Write ────────────────────────────────────────────────────────────────────
 if __name__ == "__main__":
     from scenekit import write_model
-    parts, ins, mats, bparts, bmats = dress()
+    parts, ins, mats, bparts, bmats, fit = dress()
     out = ROOT / "models" / "item" / "Q25173" / "model.glb"
     out.parent.mkdir(parents=True, exist_ok=True)
-    tris, size = write_model(out, parts, mats, instanced=ins)
+    only = os.environ.get("ONLY") == "built"
+    tris, size = (0, 0) if only else write_model(out, parts, mats, instanced=ins, coarse=True)
+    if os.environ.get("SEA3D_NO_FIX") != "1" and not only:
+        from cleankit import clean
+        clean(out, parts, lambda: write_model(out, parts, mats, instanced=ins, coarse=True, fix=False), instanced=ins)
+        size = out.stat().st_size
     print(f"{out}: {tris:,} triangles drawn ({len(ins)} instanced shapes), {size / 2**20:.2f} MB")
-    tris2, size2 = write_model(out.with_name("model_built.glb"), bparts, bmats)
+    tris2, size2 = write_model(out.with_name("model_built.glb"), bparts, bmats, instanced=fit)
     print(f"model_built.glb: {tris2:,} triangles, {size2 / 2**20:.2f} MB")

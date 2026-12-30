@@ -1,35 +1,39 @@
 {
-  "id": "Q654430",
-  "kind": "item",
-  "name": "SS Sirio",
-  "state": "broken",
-  "heading": 0,
-  "depth": -50,
-  "authors": [
-    {
-      "name": "Álvaro C. Chulvi",
-      "url": "https://github.com/Aruvaro-Chulvi"
-    }
-  ],
-  "license": "CC-BY-4.0",
-  "sources": [
-    {
-      "title": "Wikipedia — SS Sirio (wrecked on the Bajo de Fuera, Cabo de Palos, 4 August 1906)",
-      "url": "https://en.wikipedia.org/wiki/SS_Sirio"
-    },
-    {
-      "title": "Navegación e historia de la ciencia — El naufragio del Sirio",
-      "url": "https://investiga.upo.es/documentos/60482415301d210dbc375ac0?lang=eu"
-    },
-    {
-      "title": "Murcia Turística — Guía de buceo de Cabo de Palos (Bajo de Fuera: Sirio, Nord América, Minerva; 3-60 m)",
-      "url": "https://www.1001saboresrm.es/webs/murciaturistica/folletos/1/PTMDOC_1_2482016.pdf"
-    },
-    {
-      "title": "Billiken — Sirio, el «Titanic» italiano que naufragó en España",
-      "url": "https://billiken.lat/historia/sirio-el-titanic-italiano-que-naufrago-en-espana/"
-    }
-  ],
-  "triangles": 28397,
-  "notes": "Built by code (model_sources/Q654430_sirio.py, tools/meshkit.py, tools/dresskit.py) with AI assistance. On the flanks of the Bajo de Fuera off Cabo de Palos (marine reserve of Cabo de Palos-Islas Hormigas), between about 40 and 70 m: the iron hull broken in two and beaten through, the forefoot torn open on the rocks, the houses gone, boilers on the bottom. The model sets the halves on flat ground at about 50 m: the slope, the break and the heading (not published here: 0) are approximate. Between 150 and more than 500 died. model_built.glb: the liner as she was in 1906. No marine life in the model: Offlined draws the living things itself."
+ "id": "Q654430",
+ "kind": "item",
+ "name": "SS Sirio",
+ "state": "broken",
+ "heading": 0,
+ "depth": -50,
+ "authors": [
+  {
+   "name": "Álvaro C. Chulvi",
+   "url": "https://github.com/Aruvaro-Chulvi"
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "sources": [
+  {
+   "title": "Wikipedia — SS Sirio (wrecked on the Bajo de Fuera, Cabo de Palos, 4 August 1906)",
+   "url": "https://en.wikipedia.org/wiki/SS_Sirio"
+  },
+  {
+   "title": "Navegación e historia de la ciencia — El naufragio del Sirio",
+   "url": "https://investiga.upo.es/documentos/60482415301d210dbc375ac0?lang=eu"
+  },
+  {
+   "title": "Murcia Turística — Guía de buceo de Cabo de Palos (Bajo de Fuera: Sirio, Nord América, Minerva; 3-60 m)",
+   "url": "https://www.1001saboresrm.es/webs/murciaturistica/folletos/1/PTMDOC_1_2482016.pdf"
+  },
+  {
+   "title": "Billiken — Sirio, el «Titanic» italiano que naufragó en España",
+   "url": "https://billiken.lat/historia/sirio-el-titanic-italiano-que-naufrago-en-espana/"
+  },
+  {
+   "title": "Wikipedia (es) — Sirio (1883)",
+   "url": "https://es.wikipedia.org/wiki/Sirio_(1883)"
+  }
+ ],
+ "triangles": 47789,
+ "notes": "Built by code (model_sources/Q654430_sirio.py, model_sources/Q654430_ship.py, tools/merchantkit.py, tools/warkit.py, tools/yardkit.py, tools/dresskit.py) with AI assistance. In pieces: the bow on her side, the stern broken open above, four boilers and the engine between them. In the sea they lie on the slope of the shoal, the stern by the boilers at about 40 m and the bow at about 55 m; here all are on flat ground at one depth. The two funnels and three masts follow postcards of the ship, not drawings. Hundreds of people died; sources give from about 240 to 500. The openings and holes, the exact place of each piece, the heading (0) and everything inside not named here are approximate or a reconstruction. model_built.glb: the emigrant steamer in 1906 No marine life in the model: Offlined draws the living things itself."
 }

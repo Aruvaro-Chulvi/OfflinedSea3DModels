@@ -1,22 +1,9 @@
 """
-Osborne Reef (Q1272680) — the failed tyre reef off Fort Lauderdale, Florida, built by code.
-
-Author: Álvaro C. Chulvi (with AI assistance). Licence of the resulting model: CC BY 4.0.
-
-The place, after the published descriptions and photographs (Florida DEP, Nova Southeastern University, Wikipedia,
-Oceana): an artificial reef first built of concrete "jacks", then in 1972 enlarged with one to two million scrap tyres,
-tied in bundles and dropped about 1.3 miles off Fort Lauderdale in 60-70 ft (18-21 m). The bundles came apart as their
-fastenings corroded; the loose tyres, which corals cannot settle on, were moved about by currents and storms and lie
-heaped on one another, in places so thick that the sand is not seen, smothering the natural reef nearby. They cover
-more than 34 acres; clean-ups have removed several hundred thousand and some 700,000 remain. Here about 150 m of the
-field is drawn: wide heaps of loose tyres piled several deep, bundles still tied lying on their side, tyres strewn on
-the sand between the heaps and the old concrete jacks. Every tyre rests on the sand or on the tyres under it (they
-are dropped one by one on a height grid), none hangs in the water. The layout and the number of tyres (a sample of
-the real count) are approximate.
+Osborne Reef (Florida, 1972): the heart of the field of old tyres that was meant to be a reef. Bundles that still hold, bundles that
+have burst and thousands of loose tyres, each settled on the ones below, round the ring of concrete jacks. The place of each is approximate.
 
     python model_sources/Q1272680_osborne_reef.py   -> models/item/Q1272680/model.glb
 """
-from __future__ import annotations
 
 import math
 import sys
@@ -26,126 +13,44 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from meshkit import merge, box, lathe, crumple  # noqa: E402
-from scenekit import material, instances, write_model  # noqa: E402
+from stonekit import *  # noqa: E402,F403
+import hollowkit as H  # noqa: E402
 
-r = np.random.default_rng(1972)
-RUBBER = (0.075, 0.075, 0.08)
-T = 0.22                                     # thickness of a tyre lying flat (m)
-
-
-def tyre(R=0.33, t=0.11, seg=9):
-    prof = [(R + t * math.cos(a), t * 0.95 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 6)]
-    return lathe(prof, RUBBER, seg=seg)
-
-
-def jack():
-    """A concrete 'jack': three square bars crossed at right angles (resting on two of them)."""
-    c = (0.62, 0.6, 0.55)
-    m = merge([box(3.0, 0.4, 0.4, c, bottom=False), box(0.4, 3.0, 0.4, c, bottom=False), box(0.4, 0.4, 3.0, c, bottom=False)])
-    crumple(m, 0.04, 1.5, 3)
-    return m
-
-
-# ── the height grid: what lies on the sand so far ──
-CELL, HALF = 0.12, 90.0
-N = int(2 * HALF / CELL)
-H = np.zeros((N, N), np.float32)
-
-
-def ij(x, z):
-    return int((x + HALF) / CELL), int((z + HALF) / CELL)
-
-
-def disc(x, z, rad):
-    i0, j0 = ij(x - rad, z - rad); i1, j1 = ij(x + rad, z + rad)
-    i0, j0, i1, j1 = max(i0, 0), max(j0, 0), min(i1 + 1, N), min(j1 + 1, N)
-    I, J = np.mgrid[i0:i1, j0:j1]
-    X, Z = I * CELL - HALF + CELL / 2, J * CELL - HALF + CELL / 2
-    return (slice(i0, i1), slice(j0, j1)), (X - x) ** 2 + (Z - z) ** 2 <= rad * rad
-
-
-def h_at(x, z):
-    i, j = ij(x, z)
-    return float(H[min(max(i, 0), N - 1), min(max(j, 0), N - 1)])
-
-
-RIM = 0.38
-ANG = np.linspace(0, 2 * math.pi, 8, endpoint=False)
-
-
-def drop(x, z, kind):
-    """Drop a tyre at (x, z): it settles on what is under its rim, tilted with it. Returns (pos, up) and raises H."""
-    hr = np.array([h_at(x + RIM * math.cos(a), z + RIM * math.sin(a)) for a in ANG])
-    hc = h_at(x, z)
-    gx = (hr * np.cos(ANG)).sum() / (4 * RIM); gz = (hr * np.sin(ANG)).sum() / (4 * RIM)   # slope of what is under it
-    n = np.array([-gx, 1.0, -gz]); n /= np.linalg.norm(n)
-    if n[1] < 0.8:                                                       # never steeper than about 37°
-        hxz = math.hypot(n[0], n[2]); n = np.array([n[0] / hxz * 0.6, 0.8, n[2] / hxz * 0.6])
-    a = r.uniform(0, 6.283); jit = r.uniform(0, 0.12)                    # a little tossed
-    n = n + np.array([math.cos(a) * jit, 0, math.sin(a) * jit]); n /= np.linalg.norm(n)
-    base = max(0.7 * hr.max() + 0.3 * hr.mean(), hc - 0.05)              # it rests on the highest points under its rim
-    y = base + T / 2 * n[1]
-    sl, m = disc(x, z, RIM + 0.06)
-    H[sl][m] = np.maximum(H[sl][m], y + T / 2 - 0.03)
-    return (x, y, z), tuple(n)
-
-
-pos, ups, yaws, kinds = [], [], [], []
-
-# the concrete jacks at the heart of the reef (first: the tyres fall around and on them)
-JP = []
-for k in range(28):
-    x, z = r.normal(8, 14), r.normal(-4, 12)
-    JP.append((x, 0.2, z))
-    for dx, dz, rad in ((0, 0, 0.35), (-1.3, 0, 0.3), (1.3, 0, 0.3), (0, -1.3, 0.3), (0, 1.3, 0.3)):
-        sl, m = disc(x + dx, z + dz, rad); H[sl][m] = np.maximum(H[sl][m], 0.4)
-    sl, m = disc(x, z, 0.3); H[sl][m] = np.maximum(H[sl][m], 1.7)
-
-# bundles still tied: rows of 8-12 tyres standing on their tread, side by side like a roll of coins
-for b in range(70):
-    bx, bz = r.uniform(-60, 60), r.uniform(-60, 60)
-    if math.hypot(bx, bz) > 68:
-        continue
-    ax = r.uniform(0, math.pi); cx, cz = math.cos(ax), math.sin(ax)
-    nb = int(r.integers(8, 13))
-    under = max(h_at(bx + cx * (k - nb / 2) * T, bz + cz * (k - nb / 2) * T) for k in range(nb))
-    for k in range(nb):
-        x, z = bx + cx * (k - nb / 2 + 0.5) * T, bz + cz * (k - nb / 2 + 0.5) * T
-        pos.append((x, under + 0.44, z)); ups.append((cx, 0.0, cz)); yaws.append(0.0); kinds.append(1)
-        sl, m = disc(x, z, 0.3); H[sl][m] = np.maximum(H[sl][m], under + 0.86)
-
-# the loose tyres: heaps, thick in their middle, and a thinner scatter between them
-heaps = []
-while len(heaps) < 34:
-    x, z = r.uniform(-62, 62), r.uniform(-62, 62)
-    if math.hypot(x, z) < 64:
-        heaps.append((x, z, r.uniform(3, 8), r.uniform(0.5, 1.6)))
-w = np.array([h[3] * h[2] ** 2 for h in heaps]); w /= w.sum()
-NT = 17000
-for k in range(NT):
-    if r.random() < 0.06:                                                # strewn between the heaps
-        x, z = r.uniform(-70, 70), r.uniform(-70, 70)
-        if math.hypot(x, z) > 72 * (0.85 + 0.15 * math.sin(math.atan2(z, x) * 3)):
-            continue
-    else:
-        hx, hz, sg, _ = heaps[r.choice(len(heaps), p=w)]
-        x, z = hx + r.normal(0, sg) * 0.8, hz + r.normal(0, sg) * 0.6
-    p, n = drop(x, z, 0)
-    pos.append(p); ups.append(n); yaws.append(r.uniform(0, 6.283)); kinds.append(0)
-
-pos, ups, yaws = np.array(pos), np.array(ups), np.array(yaws)
-tyres = [tyre(0.30 + 0.035 * k) for k in range(3)]
-pick = r.integers(len(tyres), size=len(pos))
-INS = []
-for k, t in enumerate(tyres):
-    s = pick == k
-    INS.append((f"tyres_{k}", t, "rubber", instances(pos[s], ups[s], yaw=yaws[s])))
-JP = np.array(JP)
-INS.append(("concrete_jacks", jack(), "concrete", instances(JP, yaw=r.uniform(0, 6.28, len(JP)))))
-
-out = ROOT / "models" / "item" / "Q1272680" / "model.glb"
-out.parent.mkdir(parents=True, exist_ok=True)
-mats = {"rubber": material(rough=0.8), "concrete": material(rough=0.95)}
-tris, size = write_model(out, [], mats, instanced=INS)
-print(f"{out}: {tris:,} triangles, {size / 2**20:.2f} MB, {len(pos)} tyres, highest heap {H.max():.2f} m")
+S = Site(1972); r = S.r; T = 0.19
+def tyre(R, seg, full):
+    """A worn car tyre lying flat: rounded shoulders, the hollow inside and, close to, its grooves."""
+    k = [(R - 0.13, -T / 2 + 0.03), (R - 0.05, -T / 2), (R, -T / 2 + 0.045), (R, T / 2 - 0.045), (R - 0.05, T / 2), (R - 0.13, T / 2 - 0.03), (R - 0.115, T / 2 - 0.045), (R - 0.03, 0.0), (R - 0.115, -T / 2 + 0.045), (R - 0.13, -T / 2 + 0.03)] if full else [(R - 0.13, -T / 2 + 0.02), (R - 0.02, -T / 2), (R, 0.0), (R - 0.02, T / 2), (R - 0.13, T / 2 - 0.02), (R - 0.03, 0.0), (R - 0.13, -T / 2 + 0.02)]
+    P = [H.lathe(k, (0.12, 0.12, 0.115), seg=seg)]
+    if full: P += [box(0.045, T * 0.26, 0.04, (0.13, 0.13, 0.125), bottom=False).T(0, e * T * 0.16 - T * 0.13, R - 0.014).R(0, a + 0.09 * e, 0) for a in np.arange(26) * 0.24166 for e in (-1, 1)]
+    m = keep(P); m.v *= 1 + 0.05 * (fbm(m.v, 3, int(R * 100), 2)[:, None] - 0.5); return tint(m, 0.45, 5, int(R * 100))
+for i, R in enumerate((0.31, 0.34, 0.37)): S.shape(f"tyres_{i}", tyre(R, 20, True), "tyre"); S.shape(f"far_tyres_{i}", tyre(R, 11, False), "tyre")
+CELL, HALF = 0.12, 46.0; N = int(2 * HALF / CELL); G = np.zeros((N, N), np.float32); ANG = np.linspace(0, 6.283, 8, endpoint=False); RIM = 0.33
+at = lambda x, z: float(G[min(max(int((x + HALF) / CELL), 0), N - 1), min(max(int((z + HALF) / CELL), 0), N - 1)])
+def raise_(x, z, rad, y):
+    i0, j0 = (max(0, int((q + HALF - rad) / CELL)) for q in (x, z)); i1, j1 = (min(N, int((q + HALF + rad) / CELL) + 1) for q in (x, z)); I, J = np.mgrid[i0:i1, j0:j1]; m = ((I + 0.5) * CELL - HALF - x) ** 2 + ((J + 0.5) * CELL - HALF - z) ** 2 <= rad * rad; G[i0:i1, j0:j1][m] = np.maximum(G[i0:i1, j0:j1][m], min(y, 1.05))
+# the concrete jacks: three bars crossed, worn and chipped
+M = []
+for k in range(13):                                                   # they were set in a ring 15 m across
+    x, z = (0.5, -0.8) if not k else ((7.2 + r.normal(0, 0.5)) * math.cos(k * 0.5236 + r.normal(0, 0.07)), (7.2 + r.normal(0, 0.5)) * math.sin(k * 0.5236)); m = sculpt(worn(both(slab((0, 0, 0), (1.35, 0.2, 0.2), 0.04), both(slab((0, 0, 0), (0.2, 1.35, 0.2), 0.04), slab((0, 0, 0), (0.2, 0.2, 1.35), 0.04))), 0.07, 1.4, k), (-1.4,) * 3, (1.4,) * 3, 0.075, (0.52, 0.5, 0.44)); m = tint(m, 0.4, 1.5, k).R(0.785, 0, 0).R(0, 0, 0.6155 if k % 3 else 0.1).R(0, r.uniform(0, 6), 0); m.T(x, -0.12 - m.v[:, 1].min(), z); M.append(m); [raise_(*m.v[i][[0, 2]], 0.2, min(0.45, m.v[i][1])) for i in range(0, len(m.v), 25)]
+S.add("main", M, "concrete")
+def put(x, z, y, up, yaw=0.0):
+    up = np.array(up, float); up /= np.linalg.norm(up); near = math.hypot(x, z) < 13; a = math.atan2(up[0], up[2]); t = math.acos(np.clip(up[1], -1, 1)); S.put(("tyres_" if near else "far_tyres_") + str(r.integers(3)), x, z, y, a, t, 0.0)
+# bundles still tied: eight to eleven tyres side by side, held by a strap of steel; and burst ones, leaning like dominoes
+B = []
+for b in range(46):
+    x, z = (r.uniform(-34, 34) for _ in range(2)) if b > 4 else ((3.2, 2.4), (-2.6, 2.8), (-3.4, -2.6), (11, -4), (1.5, 11.5))[b]
+    if min(math.hypot(x - m.v[:, 0].mean(), z - m.v[:, 2].mean()) for m in M) < 2.6: continue
+    a = r.uniform(0, 3.14); u = np.array([math.cos(a), 0, math.sin(a)]); n = int(r.integers(8, 12)); y0 = max(at(x + u[0] * (k - n / 2) * T, z + u[2] * (k - n / 2) * T) for k in range(n)); burst = b % 3 == 2
+    for k in range(n): d = (k - n / 2 + 0.5) * T * (1.5 if burst else 1.03); q = (0.95 if burst else 0.0); p = (x + u[0] * d, z + u[2] * d); put(*p, y0 + (0.25 if burst else 0.33), u * math.cos(q) + np.array([0, math.sin(q), 0])); raise_(*p, 0.3, y0 + (0.42 if burst else 0.64))
+    if not burst: L = n * T / 2 + 0.03; B.append(tube([(x + s * u[0] * L, y0 + h, z + s * u[2] * L) for s, h in ((-1, 0.62), (1, 0.62), (1, 0.44), (-1, 0.44), (-1, 0.62))], 0.012, (0.25, 0.14, 0.08), seg=4))
+S.lay("straps", B, "metal")
+heaps = [(r.uniform(-32, 32), r.uniform(-32, 32), r.uniform(2, 5)) for _ in range(20)] + [(3, 2, 4.5), (-5, -2, 3.5), (1, -7, 3.0)]
+for k in range(3300):
+    if r.random() < 0.34: x, z = r.uniform(-42, 42), r.uniform(-42, 42)
+    else: hx, hz, s = heaps[r.integers(len(heaps))]; x, z = hx + r.normal(0, s) * 0.7, hz + r.normal(0, s) * 0.55
+    if math.hypot(x, z) > 42 * (0.85 + 0.12 * math.sin(3 * math.atan2(z, x))): continue
+    e = np.array([at(x + RIM * math.cos(a), z + RIM * math.sin(a)) for a in ANG]); n = np.array([-(e * np.cos(ANG)).sum() / (4 * RIM), 1.0, -(e * np.sin(ANG)).sum() / (4 * RIM)]); n /= np.linalg.norm(n)
+    if n[1] < 0.72: h = math.hypot(n[0], n[2]); n = np.array([n[0] / h * 0.69, 0.72, n[2] / h * 0.69])
+    n = n + r.normal(0, 0.05, 3); y = max(0.72 * e.max() + 0.28 * e.mean(), at(x, z) - 0.08) + T * 0.42; put(x, z, y - (0.05 if e.max() < 0.02 else 0), n); raise_(x, z, RIM, y + T * 0.42)
+from scenekit import material  # noqa: E402
+S.write(ROOT / "models" / "item" / "Q1272680" / "model.glb", -20, 0.12, mats={"tyre": material(rough=0.8), "concrete": material(rough=0.95)})

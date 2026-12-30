@@ -24,6 +24,7 @@ the place of the cargo, of the masts and of the boats are approximate.
 from __future__ import annotations
 
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -206,7 +207,7 @@ def superstructure(built):
             P += [davit(s * (B * 0.33 + 0.25), yC, zd(d + dd), s, bent=0.0 if built else rng.uniform(0.0, 0.5)) for dd in (-2.8, 2.8)]
     if built:
         fun = cyl(2.6, 2.5, 12.0, FUNNEL, seg=22, sx=0.74).R(-0.09, 0, 0)
-        P.append(fun.T(0, yC, zd(74.0)))
+        P.append(fun.T(0, yC, zd(63.0)))
     else:                                                                     # the funnel fell; a torn stump is left
         stump = cyl(2.6, 2.55, 1.0, FUNNEL, seg=22, sx=0.74, caps=False)
         crumple(stump, 0.35, 0.9, 41, sstep(0.2, 1.0, stump.v[:, 1]))
@@ -262,103 +263,31 @@ def ship_part(built):
 
 
 # ── The wreck: whole, lying on her port side ─────────────────────────────────
-LIST = math.radians(75)
-wreck = merge(ship_part(False) + hold_cargo(True))
-crumple(wreck, 0.15, 0.12, 11)                                              # dents all over
-up = wreck.v[:, 1] > D + FC + 0.5
-crumple(wreck, 0.35, 0.25, 12, up.astype(float))                            # the houses sagged a little
+import Q2478173_wreck as W  # noqa: E402  (the hull, open where she is open, and what is inside)
+from cargokit import Baked, UMBRIA  # noqa: E402
 
-
-def roll(m):
-    """The same move for the wreck and for points on it: roll onto the port side (+X) about the keel."""
-    return m.R(0, 0, -LIST)
-
-
-roll(wreck)
-LIFT = -np.percentile(wreck.v[:, 1], 0.4) - 1.2                             # bedded into the sand
-wreck.T(0, LIFT, 0)
-XC = -0.5 * (wreck.v[:, 0].min() + wreck.v[:, 0].max())
-wreck.T(XC, 0, 0)
-
-
-def onwreck(x, y, d):
-    """Where a point of the upright ship ends up on the wreck."""
-    p = roll(Mesh([(x, y, zd(d))], [])).v[0]
-    return p + np.array([XC, LIFT, 0.0])
-
-
-# the port anchor chain, out of its hawse and down to the sand ahead
-hp = onwreck(half(3.2) - 0.2, deck_y(3.2) - 0.6, 3.2)
-chain = tube([hp, hp + np.array([1.5, -hp[1] * 0.6, 4.0]), np.array([hp[0] + 2.5, 0.15, hp[2] + 14.0]), np.array([hp[0] + 1.0, 0.15, hp[2] + 24.0])], 0.14, BLACK, seg=5)
-
-# the funnel and the two masts lying on the sand, on the side the deck faces
-deck_side = onwreck(0, deck_y(74) + FC + 7.6, 74)[0]
-fun = cyl(2.6, 2.5, 11.0, FUNNEL, seg=22, sx=0.74, caps=False)
-crumple(fun, 0.5, 0.25, 51)
-fun.v[:, 0] *= 0.82
-fun.R(0, 0, -math.pi / 2).R(0, 0.25, 0).T(deck_side + 1.5, 1.6, zd(75.5))
-masts = []
-for k, (d, ln) in enumerate(((31.0, 21.0), (116.0, 19.0))):
-    base = onwreck(0, deck_y(d) + 4.7, d)
-    m = merge([cyl(0.42, 0.24, ln, GREY, seg=10, caps=False), box(3.4, 0.25, 0.4, GREY).T(0, ln * 0.6, 0)])
-    crumple(m, 0.12, 0.4, 60 + k)
-    masts.append(m.R(0, 0, -math.pi / 2 + 0.05).R(0, 0.2 * (1 - 2 * k), 0).T(base[0] + 2.0, 0.35, base[2]))
-boats = []
-for k, (d, dx, yaw) in enumerate(((122.0, 9.0, 0.5), (131.0, 14.0, -0.3))):  # two of her lifeboats, on the bottom near the stern
-    bt = lifeboat(); crumple(bt, 0.2, 0.6, 70 + k)
-    boats.append(bt.R(0, 0, 0.35 * (1 - 2 * k)).R(0, yaw, 0).T(deck_side + dx, 0.3, zd(d)))
-r = np.random.default_rng(71)
-spill = []                                                                    # bombs, crates and bottles fallen out of the open holds
-for k in range(40):
-    d = r.choice([22.0, 40.0, 106.0, 123.0, 135.0]) + r.normal(0, 3)
-    b = bomb()
-    spill.append(b.R(r.uniform(-0.2, 0.2), r.uniform(0, 6.28), r.uniform(0, 6.28)).T(deck_side + r.uniform(1.0, 9.0), 0.12, zd(d)))
-for k in range(14):
-    spill.append(crate(r.uniform(0.5, 1.2), r.uniform(0.3, 0.6), r.uniform(0.4, 0.9)).R(0, r.uniform(0, 6.28), r.uniform(-0.3, 0.3)).T(deck_side + r.uniform(1, 12), 0.0, zd(r.uniform(15, 145))))
-for k in range(16):
-    p = box(r.uniform(1.0, 3.5), 0.12, r.uniform(0.8, 2.5), GREY_L if r.random() < 0.5 else HULLC)
-    crumple(p, 0.3, 0.4, 80 + k)
-    spill.append(p.R(r.uniform(-0.4, 0.4), r.uniform(0, 6.28), r.uniform(-0.4, 0.4)).T(deck_side + r.uniform(0, 14), 0.2, zd(r.uniform(50, 100))))
-debris = merge(spill + [chain])
-bottles = []
-for k in range(36):
-    bt = abyss.bottle(False)
-    bottles.append(bt.R(math.pi / 2, r.uniform(0, 6.28), 0).T(deck_side + r.normal(5, 2), 0.05, zd(40.0 + r.normal(0, 2.5))))
-bottles = merge(bottles)
-
-# ── Coral: hard corals crust her, soft corals hang under every edge ─────────
-CORAL_COLS = [(0.55, 0.48, 0.32), (0.62, 0.56, 0.38), (0.5, 0.42, 0.5), (0.72, 0.5, 0.55), (0.45, 0.5, 0.33), (0.75, 0.68, 0.45)]
-
-
-def corals(m, n, seed):
-    rr = np.random.default_rng(seed)
-    out = []
-    for k, (p, nn) in enumerate(abyss.sample_surface(m, n, lambda fn: fn[:, 1] > -0.15, rr)):
-        rad = rr.uniform(0.15, 0.6) * (1.0 if nn[1] > 0.6 else 0.7)
-        c = abyss.blob(rad, CORAL_COLS[rr.integers(len(CORAL_COLS))], seed * 1000 + k, sub=1, amp=0.4)
-        c.v[:, 1] *= rr.uniform(0.35, 0.7)
-        c.c = np.clip(c.c * (0.8 + 0.4 * fbm(c.v * 6, 1.0, seed + k)[:, None]), 0, 1)
-        upv = np.array([0.0, 1.0, 0.0]); ax = np.cross(upv, nn); s_ = np.linalg.norm(ax); co = float(np.dot(upv, nn))
-        if s_ > 1e-6:
-            ax = ax / s_; K = np.array([[0, -ax[2], ax[1]], [ax[2], 0, -ax[0]], [-ax[1], ax[0], 0]])
-            c.v = c.v @ (np.eye(3) + s_ * K + (1 - co) * K @ K).T
-        out.append(c.T(*(p + nn * 0.05)))
-    return merge(out)
-
-
-coral = merge([corals(wreck, 520, 7), corals(fun, 18, 8)] + [corals(m, 8, 9 + k) for k, m in enumerate(masts)])
+hull_w, houses, inside, debris, TH, SPILL = W.wreck()
 
 # ── The ship as built ────────────────────────────────────────────────────────
-ship = merge(ship_part(True))
+from cargokit import DECK  # noqa: E402
+from outfitkit import Outfit  # noqa: E402  (boats, davits, winches, windows, railings… with baked detail)
+KD = Baked(ROOT / "model_sources" / "baked" / "deck")                   # made in Blender: tools/blender/deck_props.py
+PLANK = (0.66, 0.54, 0.37)
+O = Outfit(globals(), KD, white=(GREY_L,), deck=PLANK)
+WORN, WOOD, DECKC = (WOOD, DECKC), PLANK, PLANK
+ship, FIT = O.build(lambda: ship_part(True))
+WOOD, DECKC = WORN
+BUFF = {k: (1.0, 0.88, 0.66) for k in ("cowl", "winch", "block", "windlass")}
 ship.c = np.clip(ship.c * (0.94 + 0.06 * fbm(ship.v, 0.05, 3)[:, None]), 0, 1)
 
 # ── Write ────────────────────────────────────────────────────────────────────
 from dresskit import dress_wreck, dress_built  # noqa: E402
+K = Baked(ROOT / "model_sources" / "baked" / "umbria")                  # made in Blender: tools/blender/umbria_props.py, liner_props.py
+AGED = {k: (0.8, 0.72, 0.62) for k in ("winch", "anchor", "capstan", "bitts", "cowl", "boiler", "range", "oven", "door", "bed")} | {"cement": (0.72, 0.68, 0.6)}
 out = ROOT / "models" / "item" / "Q2478173" / "model.glb"
 out.parent.mkdir(parents=True, exist_ok=True)
-sites = [{"steel": [("hull_section", wreck), ("funnel", fun), ("masts", merge(masts), "loose"), ("debris_field", debris, "loose"),
-                    ("lifeboats", merge(boats), "loose")],
-          "mud": [],
-          "plain": [("bottles", bottles, "glass"), ("corals", coral, "life")]}]
-dress_wreck(out, sites, depth=-32, kind="cargo", seed=1940, life="tropical")
-dress_built(out.with_name("model_built.glb"), [("main", ship)], deck_colors=[WOOD])
+sites = [{"steel": [("hull_section", hull_w), ("houses", houses), ("interior", inside), ("debris_field", debris, "loose")],
+          "mud": [], "plain": [], "cargo": W.things(K, TH, SPILL)}]
+if os.environ.get("ONLY") != "built":
+    dress_wreck(out, sites, depth=-32, kind="cargo", seed=1940, life="tropical", atlas=K.textures(AGED, UMBRIA), lighten=0.015, rust=0.0)
+dress_built(out.with_name("model_built.glb"), [("main", ship)], deck_colors=[PLANK], instanced=FIT, atlas=KD.textures(BUFF, DECK))

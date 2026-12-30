@@ -17,7 +17,6 @@ approximate.
 
     python model_sources/Q3589083_mahdia_shipwreck.py   -> models/item/Q3589083/model.glb
 """
-from __future__ import annotations
 
 import math
 import sys
@@ -27,95 +26,37 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from meshkit import Mesh, merge, box, cyl, lathe, grid, crumple, fbm  # noqa: E402
+from stonekit import *  # noqa: E402,F403
 
-rng = np.random.default_rng(81)
-MARBLE = (0.72, 0.7, 0.64)
-TIMBER = (0.26, 0.2, 0.14)
-LEAD = (0.38, 0.38, 0.4)
-CLAY = (0.6, 0.42, 0.3)
-
-
-def column(ln, r):
-    """A column shaft lying on its side (along z), slightly tapered, with its fluting suggested by 16 facets."""
-    m = cyl(r, r * 0.88, ln, MARBLE, seg=16).R(math.pi / 2, 0, 0)
-    m.c = np.clip(m.c * (0.9 + 0.12 * fbm(m.v, 1.5, int(ln * 10), 2)[:, None]), 0, 1)
-    return m
+S = Site(81); r = S.r; marble, bronze, lead = (0.86, 0.85, 0.81), (0.27, 0.38, 0.31), (0.36, 0.37, 0.38)
+def sand(x, z):
+    """A low swell of sand over the hull, scoured along the columns."""
+    x, z = np.asarray(x, float), np.asarray(z, float); d = np.sqrt((x / 9.5) ** 2 + (z / 23.0) ** 2); p = np.stack([x.ravel(), 0 * x.ravel(), z.ravel()], 1); return (0.75 * sstep(1.0, 0.25, d) + 0.35 * (fbm(p, 0.3, 5, 3).reshape(x.shape) - 0.5) * sstep(1.1, 0.8, d) - 0.12 - 0.2 * sstep(1.0, 1.2, d))
 
 
-def capital():
-    """An Ionic capital: a square abacus over a cushion with two volutes."""
-    P = [box(1.1, 0.18, 1.1, MARBLE).T(0, 0.55, 0), cyl(0.36, 0.42, 0.4, MARBLE, seg=14).T(0, 0.15, 0)]
-    for s in (-1, 1):
-        P.append(cyl(0.26, 0.26, 0.95, MARBLE, seg=12).R(math.pi / 2, 0, 0).T(s * 0.48, 0.38, 0))
-    return merge(P)
-
-
-def base():
-    return lathe([(0.0, 0.0), (0.62, 0.0), (0.62, 0.12), (0.52, 0.2), (0.56, 0.3), (0.45, 0.38), (0.0, 0.38)], MARBLE, seg=18)
-
-
-def amphora():
-    prof = [(0.0, 0.0), (0.06, 0.02), (0.16, 0.25), (0.2, 0.55), (0.17, 0.8), (0.07, 0.95), (0.06, 1.15), (0.08, 1.18)]
-    return lathe(prof, CLAY, seg=10)
-
-
-# the low mound of the buried hull, its ballast and a few timbers showing at the edges
-def mound(X, Z):
-    d = np.sqrt((X / 6.0) ** 2 + (Z / 17.0) ** 2)
-    P3 = np.stack([X.ravel(), np.zeros(X.size), Z.ravel()], 1)
-    return np.maximum(0.0, 1.1 * (1 - d ** 2)) + 0.12 * (fbm(P3, 0.4, 3, 3).reshape(X.shape) - 0.5) - 0.05
-
-
-hull_mound = grid(-9, 9, -22, 22, 36, 88, mound, (0.6, 0.56, 0.47))
-hull_mound.f = hull_mound.f[hull_mound.v[hull_mound.f][:, :, 1].max(axis=1) > 0.02]
-T_ = []
-for s in (-1, 1):
-    for z in np.arange(-15, 15, 1.6):
-        if rng.random() < 0.45:
-            continue
-        x = s * 5.8 * math.sqrt(max(0.0, 1 - (z / 17) ** 2)) + rng.normal(0, 0.2)
-        t = box(0.25, 0.22, rng.uniform(0.6, 1.4), TIMBER).R(rng.uniform(-0.3, 0.3), 0, 0)
-        crumple(t, 0.04, 1.0, int(z * 10 + s * 100))
-        T_.append(t.T(x, 0.05, z))
-
-# the cargo: columns in rows across the mound, as they were stowed, a few slid off
-C = []
-for row in range(6):
-    xr = -3.6 + row * 1.45
-    z = -14.0 + rng.uniform(0, 2)
-    while z < 13.0:
-        ln = rng.uniform(3.2, 4.4); r = rng.uniform(0.26, 0.33)
-        zc = z + ln / 2
-        if rng.random() < 0.82:
-            y = max(0.0, 1.1 * (1 - (xr / 6.0) ** 2 - (zc / 17.0) ** 2)) + r - 0.12
-            c = column(ln, r).R(0, rng.uniform(-0.06, 0.06), 0)
-            C.append(c.T(xr + rng.normal(0, 0.12), y, zc))
-        z += ln + rng.uniform(0.15, 0.8)
-for k in range(9):                                                   # slid off the mound onto the sand
-    ln = rng.uniform(3.0, 4.2); r = rng.uniform(0.26, 0.32)
-    c = column(ln, r).R(0, rng.uniform(0, 6.28), 0)
-    C.append(c.T(rng.choice([-1, 1]) * rng.uniform(6.5, 11), r - 0.1, rng.uniform(-18, 18)))
-for k in range(7):
-    cp = capital(); cp.R(rng.uniform(-0.3, 0.3), rng.uniform(0, 6.28), rng.uniform(-0.4, 0.4))
-    C.append(cp.T(rng.normal(0, 5), 0.05 + max(0.0, rng.normal(0.3, 0.2)), rng.uniform(-16, 16)))
-for k in range(6):
-    b_ = base(); b_.R(rng.choice([0.0, math.pi / 2]), rng.uniform(0, 6.28), 0)
-    C.append(b_.T(rng.normal(0, 6), 0.3, rng.uniform(-18, 18)))
-marble = merge(C)
-O = []
-for k in range(4):                                                   # lead anchor stocks
-    O.append(box(0.18, 0.18, rng.uniform(1.6, 2.2), LEAD).R(0, rng.uniform(0, 6.28), 0).T(rng.normal(0, 4), 0.06, rng.uniform(18, 26)))
-for k in range(26):                                                  # amphorae, many broken
-    a = amphora(); a.R(math.pi / 2 + rng.uniform(-0.3, 0.3), rng.uniform(0, 6.28), 0)
-    fc = a.v[a.f].mean(1)
-    if k % 3 == 0:
-        a.f = a.f[fc[:, 1] < rng.uniform(0.0, 0.1)]                  # broken in half
-    O.append(a.T(rng.normal(0, 7), 0.16, rng.uniform(-20, 22)))
-others = merge(O + T_)
-
-from dresskit import dress_wreck  # noqa: E402
-out = ROOT / "models" / "item" / "Q3589083" / "model.glb"
-out.parent.mkdir(parents=True, exist_ok=True)
-dress_wreck(out, [{"steel": [("hull_mound", hull_mound), ("finds", others, "loose")], "mud": [], "plain": [("marble_cargo", marble, "artefact")]}],
-            depth=-38, kind="galleon", seed=81, wood=True, drift=0.3)
+# the buried hull: its timbers show where the sand has gone; over it the columns lie in the rows in which they were stowed
+hull = boat(40, 13.8, 7, left=0.62, deep=2.2).T(0, -1.95, 0); S.lay("hull", [hull], "wood")
+f = lambda x, z: 0.55 * np.clip(1 - (x / 6.4) ** 2 - (z / 18.0) ** 2, 0, 1) ** 0.6
+COL = []
+for layer in range(2):
+    for i in range(7 - layer):
+        x = -4.3 + 0.72 * layer + 1.43 * i; z = -14 + 2.0 * layer + r.uniform(0, 1.6)
+        while z < 11.5 - 3 * layer:
+            l = r.uniform(3.4, 5.2); q = r.uniform(0.31, 0.37); c = z + l / 2; z += l + r.uniform(0.15, 0.6)
+            if r.random() < (0.94 if not layer else 0.5): COL.append(shaft_(q, l, marble, int(1000 * r.random()), 0, 0.12, 0.93).R(P2 + r.normal(0, 0.015), 0, 0).R(0, r.normal(0, 0.035), 0).T(x + r.normal(0, 0.05), float(sand(x, c)) + q * 0.75 + 0.66 * layer, c - l / 2))
+for i in range(12): q = r.uniform(0.31, 0.37); COL.append(lie(shaft_(q, r.uniform(2.2, 5), marble, 50 + i, 0, 0.2), q, r.uniform(0, 6.28), (-1) ** i * r.uniform(8, 13), r.uniform(-18, 16)))
+S.add("main", COL)
+def ionic(s):
+    f = both(slab((0, 0.92 * s, 0), (1.12 * s, 0.13 * s, 1.12 * s), 0.03), limb((0, 0, 0), (0, 0.6 * s, 0), 0.98 * s, 1.02 * s), *[lambda p, e=e: np.maximum(np.hypot(p[:, 0] - e * 1.12 * s, p[:, 1] - 0.42 * s) - 0.44 * s + 0.05 * s * (np.sin(np.hypot(p[:, 0] - e * 1.12 * s, p[:, 1] - 0.42 * s) / s * 26 + e * np.arctan2(p[:, 1] - 0.42 * s, p[:, 0] - e * 1.12 * s)) > 0.3) * (np.abs(p[:, 2]) > 0.95 * s), np.abs(p[:, 2]) - 1.02 * s) for e in (-1, 1)], slab((0, 0.7 * s, 0), (1.1 * s, 0.17 * s, 1.0 * s), 0.04)); f = cut(f, lambda p: p[:, 1]); f.size = ((-1.65 * s, 0, -1.2 * s), (1.65 * s, 1.1 * s, 1.2 * s)); return carve(f, 0.1 * s, marble, 0.25)
+S.shape("capitals_ionic", ionic(0.36)); S.shape("capitals", capital_(0.34, marble)); S.shape("bases", base_(0.34, marble))
+for i in range(30): a = r.uniform(0, 6.28); S.put(("capitals_ionic", "capitals", "bases")[i % 3], 7.5 * math.cos(a) * r.uniform(0.85, 1.5), 17 * math.sin(a) * r.uniform(0.6, 1.1), 0.2 if i % 3 < 2 else 0.0, None, r.uniform(0.3, 1.6) if i % 3 < 2 else r.normal(0, 0.2), r.normal(0, 0.3))
+# the works of art, as the sponge divers found them (today in the Bardo): marble kraters and candelabra, bronzes
+kr = lathe([(0, 0), (0.36, 0), (0.36, 0.1), (0.2, 0.16), (0.14, 0.3), (0.2, 0.36), (0.42, 0.52), (0.5, 0.62), (0.47, 0.7), (0.44, 1.1), (0.5, 1.4), (0.68, 1.56), (0.7, 1.62), (0.62, 1.6), (0.42, 1.38), (0.38, 0.8), (0, 0.66)], marble, seg=36); a = np.arctan2(kr.v[:, 2], kr.v[:, 0]); y = kr.v[:, 1]; kr.v[:, [0, 2]] *= (1 + 0.045 * np.cos(a * 18) * ((y > 0.45) & (y < 0.66)))[:, None]; S.shape("kraters", tint(keep([kr] + [limb_.R(0, t, 0) for t in np.linspace(0, 6.283, 10)[:-1] for limb_ in (carve(sized(roman(0.55), roman(0.55, "robed", 3)), 0.045, marble).T(0, 0.72, 0.4),)])))
+cd = lathe([(0, 0), (0.3, 0), (0.26, 0.25), (0.12, 0.34), (0.17, 0.5), (0.09, 0.62), (0.13, 0.9), (0.08, 1.05), (0.15, 1.3), (0.09, 1.45), (0.12, 1.75), (0.32, 1.95), (0.33, 2.02), (0, 1.98)], marble, seg=20); S.shape("candelabra", tint(cd))
+for x, z, k, rx in ((8.8, -3, "kraters", 1.45), (-9.2, 4, "kraters", 0.15), (9.5, 7, "kraters", 1.5), (-10, -8, "candelabra", 1.5), (-8.6, -9, "candelabra", 1.52), (7.8, 12, "candelabra", 1.5)): S.put(k, x, z, 0.35 if rx > 1 and k == "kraters" else 0.1 if rx > 1 else -0.1, None, rx)
+S.add("bronzes", [laid(carve(roman(1.5, "youth", 9), 0.032, bronze, 0.3, 1), 0.7, -8.4, 0.2, 0.2, 0.08), laid(carve(broken(roman(1.6, "robed", 6), 0.95, 2, 0.04, False), 0.032, bronze, 0.3, 2), 2.2, 8.2, 2.4, -0.2, 0.06), keep([box(0.24, 1.05, 0.2, bronze), carve(sized(roman(), face((0, 1.3, 0.02), 0.34, False, "beard")), 0.018, bronze, lo=(-0.24, 0.95, -0.24), hi=(0.24, 1.75, 0.3))]).R(-1.4, 0.8, 0.1).T(-9.0, 0.16, 8.5)])
+# five great anchor stocks of lead, amphorae, tiles of the galley
+S.add("anchors", [stone(0.22, 0.2, l, lead, 90 + i, 0.04, 0.02).R(0, y, 0).T(x, 0, z) for i, (x, z, l, y) in enumerate(((1.5, 22, 2.4, 1.3), (-2, 23.5, 2.2, 1.7), (3.8, 24.5, 2.0, 0.6), (-4.4, 20.8, 1.9, 2.4), (0.4, 26, 2.3, 0.2)))])
+for k in ("greek", "roman"): S.shape("jars_" + k, jar(k), "artefact"); S.shape("sherds_" + k, jar(k, broken_=0.5, seed=4), "artefact")
+for i in range(64): a = r.uniform(0, 6.28); S.put(("jars_" if i % 3 else "sherds_") + ("greek", "roman")[i % 2], 8.5 * math.cos(a) * r.uniform(0.9, 1.5), 18.5 * math.sin(a) * r.uniform(0.7, 1.15), -0.03, None, r.normal(0, 0.15), r.normal(0, 0.2))
+S.write(ROOT / "models" / "item" / "Q3589083" / "model.glb", -38, ground=sand)

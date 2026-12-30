@@ -1,0 +1,27 @@
+{
+ "id": "Q959696",
+ "kind": "item",
+ "name": "MT Haven",
+ "state": "broken",
+ "heading": 0,
+ "depth": -80,
+ "authors": [
+  {
+   "name": "Álvaro C. Chulvi",
+   "url": "https://github.com/Aruvaro-Chulvi"
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "sources": [
+  {
+   "title": "Wikipedia — MT Haven",
+   "url": "https://en.wikipedia.org/wiki/MT_Haven"
+  },
+  {
+   "title": "Cedre — Haven",
+   "url": "https://wwz.cedre.fr/en/Resources/Spills/Spills/Haven"
+  }
+ ],
+ "triangles": 189549,
+ "notes": "Built by code (model_sources/Q959696_mt_haven.py, model_sources/Q959696_ship.py, tools/merchantkit.py, tools/yardkit.py, tools/dresskit.py) with AI assistance. The main section, upright at about 80 m, the deck torn open over the tanks. The bow lies elsewhere, in about 490 m, and is not modelled. Sources give 220 or 250 m for the length of this section: here about 246 m. The openings and holes, the exact place of each piece, the heading (0) and everything inside not named here are approximate or a reconstruction. model_built.glb: the tanker whole. No marine life in the model: Offlined draws the living things itself."
+}

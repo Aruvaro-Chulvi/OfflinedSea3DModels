@@ -1,0 +1,31 @@
+{
+ "id": "L4",
+ "kind": "item",
+ "name": "Boeing 747, Dive Bahrain",
+ "state": "broken",
+ "heading": 0,
+ "depth": -22,
+ "authors": [
+  {
+   "name": "Álvaro C. Chulvi",
+   "url": "https://github.com/Aruvaro-Chulvi"
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "sources": [
+  {
+   "title": "News of Bahrain — the sunken Boeing 747",
+   "url": "https://www.newsofbahrain.com/bahrain/67941.html"
+  },
+  {
+   "title": "Simple Flying — Bahrain's sunken Boeing 747",
+   "url": "https://simpleflying.com/bahrain-sunken-boeing-747/"
+  },
+  {
+   "title": "Divernet — Jumbo sized: the plane in Bahrain",
+   "url": "https://divernet.com/scuba-news/jumbo-sized-the-plane-in-bahrain/"
+  }
+ ],
+ "triangles": 105364,
+ "notes": "Built by code (model_sources/L4_boeing_747.py, model_sources/L4_ship.py, model_sources/aero_ships.py, tools/yardkit.py, tools/dresskit.py) with AI assistance. In three pieces at 20-24 m: that she broke up was said in Bahrain's parliament in 2020; how is not published, and neither is the exact position. The pieces, the damage and the pin are a guess. The openings and holes, the exact place of each piece, the heading (0) and everything inside not named here are approximate or a reconstruction. model_built.glb: the aircraft whole, without its engines' makers or airline marks. No marine life in the model: Offlined draws the living things itself."
+}

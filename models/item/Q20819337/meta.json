@@ -1,0 +1,23 @@
+{
+ "id": "Q20819337",
+ "kind": "item",
+ "name": "Gribshunden",
+ "state": "broken",
+ "heading": 0,
+ "depth": -10,
+ "authors": [
+  {
+   "name": "Álvaro C. Chulvi",
+   "url": "https://github.com/Aruvaro-Chulvi"
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "sources": [
+  {
+   "title": "Lund University — Gribshunden",
+   "url": "https://lunduniversity.lu.se/article/cutting-edge-science-reveals-gribshundens-shipwrecked-secrets"
+  }
+ ],
+ "triangles": 37230,
+ "notes": "Built by code (model_sources/Q20819337_gribshunden.py, model_sources/Q20819337_ship.py, model_sources/old_ships.py, tools/timberkit.py, tools/yardkit.py, tools/dresskit.py) with AI assistance. The starboard side standing among frames and loose timbers at about 10 m. No plans exist: the length (35 m) is an estimate. The pin is moved some hundred metres to where the relief has that depth. The openings and holes, the exact place of each piece, the heading (0) and everything inside not named here are approximate or a reconstruction. model_built.glb: a carvel of the end of the 15th century, a guess after other ships of the time. No marine life in the model: Offlined draws the living things itself."
+}

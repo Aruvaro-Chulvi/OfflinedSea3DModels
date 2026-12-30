@@ -1,0 +1,23 @@
+{
+ "id": "Q2468048",
+ "kind": "item",
+ "name": "USNS General Hoyt S. Vandenberg",
+ "state": "intact",
+ "heading": 0,
+ "depth": -43,
+ "authors": [
+  {
+   "name": "Álvaro C. Chulvi",
+   "url": "https://github.com/Aruvaro-Chulvi"
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "sources": [
+  {
+   "title": "Atlas Obscura — USNS General Hoyt S. Vandenberg",
+   "url": "https://atlasobscura.com/places/usns-general-hoyt-s-vandenberg-shipwreck"
+  }
+ ],
+ "triangles": 116593,
+ "notes": "Built by code (model_sources/Q2468048_vandenberg.py, model_sources/Q2468048_ship.py, tools/merchantkit.py, tools/yardkit.py, tools/dresskit.py) with AI assistance. Upright at about 43 m, square openings in her sides, dishes on her decks, one fallen. The present state of each dish is not known for certain. The pin is moved about 1 km to where the relief has that depth. The openings and holes, the exact place of each piece, the heading (0) and everything inside not named here are approximate or a reconstruction. model_built.glb: the ship in her white. No marine life in the model: Offlined draws the living things itself."
+}

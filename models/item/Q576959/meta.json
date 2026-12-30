@@ -1,35 +1,43 @@
 {
-  "id": "Q576959",
-  "kind": "item",
-  "name": "MS Antilla",
-  "state": "broken",
-  "heading": 0,
-  "depth": -17,
-  "authors": [
-    {
-      "name": "Álvaro C. Chulvi",
-      "url": "https://github.com/Aruvaro-Chulvi"
-    }
-  ],
-  "license": "CC-BY-4.0",
-  "sources": [
-    {
-      "title": "PADI — Antilla wreck: German freighter scuttled on 10 May 1940, lying on her port side, 55 ft maximum",
-      "url": "https://www.padi.com/dive-site/aruba/antilla-wreck/"
-    },
-    {
-      "title": "Duikersgids — Antilla wrak: 121.4 m, 16-18 m, broken in two parts",
-      "url": "https://www.duikersgids.nl/en/antilla-wrak"
-    },
-    {
-      "title": "Aruba.com — Exploring the Antilla shipwreck, Aruba's underwater heritage",
-      "url": "https://www.aruba.com/uk/blog/exploring-antilla-shipwreck---arubas-underwater-heritage"
-    },
-    {
-      "title": "Arubiana — The Antilla (Biblioteca Nacional Aruba, digital collection)",
-      "url": "https://archive.org/download/BNADIGARUBIANA3306II/BNA-DIG-ARUBIANA-3306-II ANTILLA ENGLISH FULL.pdf"
-    }
-  ],
-  "triangles": 38974,
-  "notes": "Built by code (model_sources/Q576959_antilla.py, tools/meshkit.py, tools/dresskit.py) with AI assistance. On her port side in about 17 m, broken in two about amidships (the after part a little twisted and apart), the superstructure crumpled, the funnel and mainmast lying on the sand. Where she broke, the heading (not published: 0), the colours and the layout are approximate. model_built.glb: the freighter as she sailed in 1939-40. No marine life in the model: Offlined draws the living things itself."
+ "id": "Q576959",
+ "kind": "item",
+ "name": "MS Antilla",
+ "state": "broken",
+ "heading": 0,
+ "depth": -17,
+ "authors": [
+  {
+   "name": "Álvaro C. Chulvi",
+   "url": "https://github.com/Aruvaro-Chulvi"
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "sources": [
+  {
+   "title": "PADI — Antilla wreck: German freighter scuttled on 10 May 1940, lying on her port side, 55 ft maximum",
+   "url": "https://www.padi.com/dive-site/aruba/antilla-wreck/"
+  },
+  {
+   "title": "Duikersgids — Antilla wrak: 121.4 m, 16-18 m, broken in two parts",
+   "url": "https://www.duikersgids.nl/en/antilla-wrak"
+  },
+  {
+   "title": "Aruba.com — Exploring the Antilla shipwreck, Aruba's underwater heritage",
+   "url": "https://www.aruba.com/uk/blog/exploring-antilla-shipwreck---arubas-underwater-heritage"
+  },
+  {
+   "title": "Arubiana — The Antilla (Biblioteca Nacional Aruba, digital collection)",
+   "url": "https://archive.org/download/BNADIGARUBIANA3306II/BNA-DIG-ARUBIANA-3306-II ANTILLA ENGLISH FULL.pdf"
+  },
+  {
+   "title": "Rijksdienst voor het Cultureel Erfgoed (MaSS) — ES Antilla: turbo-electric ship of the HAPAG, scuttled on 10 May 1940",
+   "url": "https://mass.cultureelerfgoed.nl/es-antilla"
+  },
+  {
+   "title": "Wikipedia — SS Antilla (1939)",
+   "url": "https://en.wikipedia.org/wiki/SS_Antilla_(1939)"
+  }
+ ],
+ "triangles": 82294,
+ "notes": "Built by code (model_sources/Q576959_antilla.py and Q576959_ship.py, tools/meshkit.py, tools/yardkit.py, tools/warkit.py, tools/dresskit.py) with AI assistance. On her port side in about 17 m, broken in two, her upper side near the surface, the decks fallen in, the masts out over the sand, one propeller blade left. She can be entered through the break, the holds and the gaps in the hull: holds, cabins, the turbo-electric machinery. Shape after a photograph of 1939 and an aerial photograph of the wreck, not drawings; where she broke, how each part lies, the gaps, the inside and the heading (not published: 0) are approximate. model_built.glb: the freighter in 1939. No marine life in the model: Offlined draws the living things itself."
 }

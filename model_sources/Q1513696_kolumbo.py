@@ -1,20 +1,12 @@
-"""Kolumbo (Q1513696) — the hydrothermal field on the crater floor of the submarine volcano off Santorini, built by code.
-
-Author: Álvaro C. Chulvi (with AI assistance). Licence of the resulting model: CC BY 4.0.
-
-The place, after the published descriptions (Wikipedia, Kilias et al. 2013 in Scientific Reports, Carey et al.,
-NOAA Ocean Explorer): Kolumbo, 7 km north-east of Santorini, is the most active submarine volcano of the Aegean; its
-eruption of 1650 killed some seventy people on Santorini with its gases. Its cone is about 3 km wide, with a crater
-about 1.5 km across whose rim rises to about 18 m below the surface and whose flat floor lies at about 500 m. On the
-crater floor, at about 492-505 m, an extensive hydrothermal field — mapped by E/V Nautilus in 2010 and 2011 — vents
-water as hot as 220 °C and has built chimneys of metal sulphides and sulphates up to 4-6 m high (one, «Poet's
-Candle», about 6 m), on orange and grey iron-stained sediment, with bubbling carbon dioxide. Here the central part
-of the field is drawn, about 200 m across; the place and height of each chimney are approximate.
+"""
+Kolumbo (off Santorini): part of the field of vents on the floor of the crater, at about 500 m. Chimneys of sulphides up to 4-6 m high,
+among them one like the Poet's Candle, on low mounds of orange and grey sediment stained by iron and bacteria; carbon dioxide bubbles out
+of them. The place and the shape of each chimney are approximate.
 
     python model_sources/Q1513696_kolumbo.py   -> models/item/Q1513696/model.glb
 """
-from __future__ import annotations
 
+import json
 import math
 import sys
 from pathlib import Path
@@ -23,56 +15,20 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from meshkit import Mesh, merge, box, cyl, lathe, grid, crumple, fbm, sstep  # noqa: E402
-from placekit import (rubble, dress_place)  # noqa: E402
+from stonekit import *  # noqa: E402,F403
+from reliefkit import *  # noqa: E402,F403
 
-rng = np.random.default_rng(1650)
-SULPHIDE = np.array([0.36, 0.3, 0.26])
-RUST = np.array([0.62, 0.36, 0.18])
-GREYS = np.array([0.55, 0.53, 0.5])
+OUT = ROOT / "models" / "item" / "Q1513696"
+def meta(**k): f = OUT / "meta.json"; m = json.loads(f.read_text("utf8")); m.update(k); f.write_bytes(json.dumps(m, ensure_ascii=False, indent=1).encode("utf8"))
 
-
-def chimney(h, r, seed):
-    """A sulphide chimney: a knobbly, tapering spire, rusty orange where it has oxidised, grey-black at the top."""
-    rr = np.random.default_rng(seed)
-    n = max(5, int(h / 0.4))
-    prof = [(max(r * (1 - 0.75 * (k / n) ** 0.8) * rr.uniform(0.85, 1.15), 0.06), h * k / n) for k in range(n + 1)] + [(0.04, h + 0.1)]
-    m = lathe(prof, tuple(SULPHIDE), seg=10)
-    crumple(m, r * 0.2, 1.5 / max(r, 0.3), seed)
-    t = fbm(m.v, 0.8, seed + 3)
-    k = sstep(0.4, 0.8, t)[:, None]
-    m.c = np.clip(SULPHIDE[None] * (1 - k) + RUST[None] * k, 0, 1) * (0.85 + 0.3 * fbm(m.v, 2.0, seed + 4)[:, None])
-    top = m.v[:, 1] > h * 0.85
-    m.c[top] = SULPHIDE * 0.5
-    return m
-
-
-def mound(X, Z):
-    P3 = np.stack([X.ravel(), np.zeros(X.size), Z.ravel()], 1)
-    hills = sum(a * np.exp(-((X - x) ** 2 + (Z - z) ** 2) / (2 * s ** 2)) for x, z, s, a in ((0, 0, 18, 3.0), (-50, 30, 14, 2.0), (45, -35, 12, 1.6), (30, 50, 10, 1.2)))
-    return hills + 0.5 * (fbm(P3, 0.06, 3, 3).reshape(X.shape) - 0.5)
-
-
-ground = grid(-100, 100, -100, 100, 100, 100, mound, tuple(GREYS))
-t = fbm(ground.v, 0.03, 5)
-k = sstep(0.45, 0.7, t)[:, None]
-ground.c = np.clip(GREYS[None] * (1 - k) + RUST[None] * k, 0, 1) * (0.85 + 0.25 * fbm(ground.v, 0.4, 6)[:, None])   # iron-stained patches
-ground.f = ground.f[ground.v[ground.f][:, :, 1].max(axis=1) > 0.05]
-
-
-def ground_y(x, z):
-    return float(mound(np.array([[x]]), np.array([[z]]))[0, 0])
-
-
-C = [chimney(6.0, 0.9, 1).T(0, ground_y(0, 0) - 0.1, 0)]                  # «Poet's Candle»
-for k in range(60):
-    cx, cz, s = [(0, 0, 25), (-50, 30, 18), (45, -35, 15), (30, 50, 12)][k % 4]
-    x, z = cx + rng.normal(0, s), cz + rng.normal(0, s)
-    C.append(chimney(rng.uniform(0.6, 4.5), rng.uniform(0.25, 0.7), 10 + k).T(x, ground_y(x, z) - 0.1, z))
-chimneys = merge(C)
-talus = merge([rubble(30, x, z, 12, 0.8, tuple(SULPHIDE), 200 + j, flat=0.6) for j, (x, z) in enumerate(((0, 0), (-50, 30), (45, -35)))])
-talus.v[:, 1] += np.array([ground_y(x, z) for x, z in talus.v[:, [0, 2]]]) * 0.9
-
-out = ROOT / "models" / "item" / "Q1513696" / "model.glb"
-out.parent.mkdir(parents=True, exist_ok=True)
-dress_place(out, [("chimneys", chimneys, "rock"), ("vent_mounds", ground, "rock"), ("talus", talus, "rock")], [], depth=-500, seed=1650, drift=0.2)
+S = Site(1650); r = S.r; HILLS = ((0, 0, 11, 2.6), (-30, 19, 9, 1.9), (27, -22, 8, 1.6), (17, 32, 7, 1.3), (-24, -30, 7, 1.1), (47, 9, 6, 0.9))
+def hill(x, z): p = np.c_[x, 0 * x, z]; return sum(a * np.exp(-((x - q) ** 2 + (z - w) ** 2) / (2 * s * s)) * (0.8 + 0.5 * fbm(p, 0.3, 5, 3)) for q, w, s, a in HILLS) + 0.5 * (fbm(p, 0.12, 3, 4) - 0.42) * sstep(72, 52, np.hypot(x, z)) - 0.35 * sstep(56, 74, np.hypot(x, z))
+M = mound(hill, 76, 0.75, (0.5, 0.47, 0.42)); S.add("vent_mounds", stained(M, 6, [(0.6, 0.33, 0.13), (0.68, 0.46, 0.2), (0.74, 0.72, 0.66)], 0.06, ((0.42, 0.58), (0.56, 0.68), (0.64, 0.72))), "rock")
+y0 = lambda x, z: float(hill(np.array([float(x)]), np.array([float(z)]))[0]); V = []
+def tall(x, z, h, rr, s, c): m, t = chimney(h, rr, "sulphide", s, c); m.T(x, y0(x, z) - 0.15, z); V.append([round(float(q), 2) for q in t[0] + (x, y0(x, z), z)]); return m
+S.add("main", [tall(0, 0, 6.0, 0.95, 1, 0.075), tall(2.8, 2.2, 3.6, 0.7, 2, 0.07), tall(-2.6, 1.8, 4.3, 0.75, 3, 0.07)], "rock"); S.add("chimneys_east", [tall(-30, 19, 4.6, 0.8, 4, 0.075), tall(27, -22, 4.2, 0.75, 5, 0.075)], "rock")
+for k in range(5): S.shape(f"chimneys_{k}", chimney((3.0, 2.3, 1.7, 1.2, 0.8)[k], (0.52, 0.45, 0.36, 0.3, 0.24)[k], "sulphide", 30 + k, (0.1, 0.085, 0.075, 0.065, 0.055)[k], 4)[0], "rock")
+for k in range(300): q, w, s, a = HILLS[int(r.choice(6, p=(0.3, 0.22, 0.17, 0.13, 0.1, 0.08)))]; x, z = q + r.normal(0, s * 0.8), w + r.normal(0, s * 0.8); f = r.uniform(0.6, 1.25); i = int(r.choice(5, p=(0.12, 0.16, 0.22, 0.25, 0.25))); S.put(f"chimneys_{i}", x, z, y0(x, z) - 0.08, rx=r.normal(0, 0.06), s=f, on=False); (V.append([round(float(x), 2), round(y0(x, z) + (3.0, 2.3, 1.7, 1.2, 0.8)[i] * f, 2), round(float(z), 2)]) if k % 9 == 0 else None)
+for k in range(3): S.shape(f"talus_{k}", block((0.6, 0.35, 0.2)[k], (0.33, 0.24, 0.17), 60 + k, 0.7, (0.12, 0.08, 0.05)[k]), "rock")
+for k in range(420): q, w, s, a = HILLS[r.integers(6)]; x, z = q + r.normal(0, s), w + r.normal(0, s); S.put(f"talus_{r.integers(3)}", x, z, y0(x, z), rx=r.normal(0, 0.4), s=r.uniform(0.6, 1.4), on=False)
+S.write(OUT / "model.glb", -500, sand=False, lighten=0.02); meta(vents={"at": V[:38], "white": True, "scale": 16})

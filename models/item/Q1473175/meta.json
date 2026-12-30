@@ -1,35 +1,39 @@
 {
-  "id": "Q1473175",
-  "kind": "item",
-  "name": "Fujikawa Maru",
-  "state": "intact",
-  "heading": 0,
-  "depth": -34,
-  "authors": [
-    {
-      "name": "Álvaro C. Chulvi",
-      "url": "https://github.com/Aruvaro-Chulvi"
-    }
-  ],
-  "license": "CC-BY-4.0",
-  "sources": [
-    {
-      "title": "Fujikawa Maru — Mitsubishi 1938, 6,938 GRT, aircraft transport; 6-inch bow gun; sunk in Operation Hailstone, 17 February 1944",
-      "url": "https://en.wikipedia.org/wiki/Fujikawa_Maru"
-    },
-    {
-      "title": "Liveaboard.com — Fujikawa Maru: upright on the bottom, from about 5 to 37 m, Zero fighters and aircraft parts in a hold",
-      "url": "https://www.liveaboard.com/diving/micronesia/fujikawa-maru"
-    },
-    {
-      "title": "DAN Alert Diver — 66 Years Down: into hold 2 to see the Zero fighters",
-      "url": "https://dan.org/alert-diver/article/66-years-down/"
-    },
-    {
-      "title": "NPS — War in the Pacific: depths of the Truk Lagoon wrecks (Fujikawa Maru 12-35 m)",
-      "url": "https://www.nps.gov/parkhistory/online_books/npswapa/extContent/wapa/paradise/paradise8.htm"
-    }
-  ],
-  "triangles": 47390,
-  "notes": "Built by code (model_sources/Q1473175_fujikawa_maru.py, tools/meshkit.py, tools/dresskit.py) with AI assistance. Upright at about 34 m; the two masts still standing (tops a few metres under the surface), the bridge and accommodation island, the funnel gone to a stump, the hatches open; the 6-inch gun on the forecastle and another on the poop; Zero fuselages, drop tanks and wing parts in hold 2, drums and crates in the other holds; a torpedo hole on the starboard side aft. Heading (not published: 0), the layout of the holds and superstructure, the place of the cargo and of the hole are approximate. model_built.glb: the ship as she sailed in 1943-44. No marine life in the model: Offlined draws the living things itself."
+ "id": "Q1473175",
+ "kind": "item",
+ "name": "Fujikawa Maru",
+ "state": "intact",
+ "heading": 0,
+ "depth": -34,
+ "authors": [
+  {
+   "name": "Álvaro C. Chulvi",
+   "url": "https://github.com/Aruvaro-Chulvi"
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "sources": [
+  {
+   "title": "Wikipedia — Fujikawa Maru: 133.3 x 17.8 m, 6,938 GRT, Mitsubishi 1938; sunk in Operation Hailstone, February 1944",
+   "url": "https://en.wikipedia.org/wiki/Fujikawa_Maru"
+  },
+  {
+   "title": "Submerged — The Fujikawa Maru: old 6-inch guns at bow and stern, telegraph on the bridge, galley, tiled baths, engine-room catwalks, the torpedo hole just aft of the bridge",
+   "url": "https://www.submerged.co.uk/fujikawa"
+  },
+  {
+   "title": "Pacific Wrecks — Fujikawa Maru: what lies in each hold",
+   "url": "https://pacificwrecks.com/ship/maru/fujikawa.html"
+  },
+  {
+   "title": "Master Liveaboards — Fujikawa Maru: upright, deck at 18 m, top at 9 m, seabed at 34 m; the R2D2 compressor; briefing drawing, silhouette and photographs",
+   "url": "https://masterliveaboards.com/fujikawa-maru-truk-wreck"
+  },
+  {
+   "title": "DAN Alert Diver — 66 Years Down: into hold 2 to see the Zero fighters",
+   "url": "https://dan.org/alert-diver/article/66-years-down/"
+  }
+ ],
+ "triangles": 111725,
+ "notes": "Built by code (model_sources/Q1473175_fujikawa_maru.py and Q1473175_ship.py, tools/yardkit.py, tools/hullkit.py, tools/dresskit.py) with AI assistance. Upright: masts and goalposts standing, the 6-inch guns at both ends, the house stepped with its bridge mostly gone, the torpedo hole on the starboard side just aft of it; ammunition in hold 1, Zero fuselages, wings, engines and propellers in hold 2, drums in others; engine room with its galleries, and the workshop with the compressor that divers call R2D2. The inside can be explored. Reconstruction, not a survey: the plan of the rooms, the motor, the number and place of the aircraft parts and of everything loose, the funnel on the sand. Heading (not published: 0) and colours are approximate. model_built.glb: the ship in wartime camouflage, its pattern invented after a colourised photograph. No visible marine life of its own: Offlined draws the living things."
 }

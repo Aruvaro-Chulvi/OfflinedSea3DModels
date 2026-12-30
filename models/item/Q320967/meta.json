@@ -1,35 +1,35 @@
 {
-  "id": "Q320967",
-  "kind": "item",
-  "name": "Akagi",
-  "state": "intact",
-  "heading": 0,
-  "depth": -5490,
-  "authors": [
-    {
-      "name": "Álvaro C. Chulvi",
-      "url": "https://github.com/Aruvaro-Chulvi"
-    }
-  ],
-  "license": "CC-BY-4.0",
-  "sources": [
-    {
-      "title": "Wikipedia — Japanese aircraft carrier Akagi (scuttled after the Battle of Midway, 5 June 1942)",
-      "url": "https://en.wikipedia.org/wiki/Japanese_aircraft_carrier_Akagi"
-    },
-    {
-      "title": "Nautilus Live — First visual survey of IJN Akagi (10 September 2023)",
-      "url": "https://nautiluslive.org/video/2023/09/17/first-visual-survey-ijn-akagi-chicheng-historic-battle-midway-shipwreck"
-    },
-    {
-      "title": "NOAA Ocean Exploration — Akagi photogrammetry project",
-      "url": "https://oceanexplorer.noaa.gov/photogrammetry/akagi/"
-    },
-    {
-      "title": "Nautilus Live — Exploring iconic shipwrecks of the Battle of Midway provide never-seen details",
-      "url": "https://nautiluslive.org/blog/2023/09/14/exploring-iconic-shipwrecks-battle-midway-provide-never-seen-details"
-    }
-  ],
-  "triangles": 63067,
-  "notes": "Built by code (model_sources/Q320967_akagi.py, tools/meshkit.py, tools/dresskit.py) with AI assistance. Upright at about 5,490 m north-west of Midway: the bow driven deep into the seabed with the chrysanthemum crest, the flight deck and the burnt-out hangar fallen in, the island on the port side, the funnel curving down over the starboard side, the 20 cm casemate guns aft, debris along the port side. A war grave (267 died). The damage and the heading (not published here: 0) are approximate. model_built.glb: the carrier as she was in 1942. No marine life in the model: Offlined draws the living things itself."
+ "id": "Q320967",
+ "kind": "item",
+ "name": "Akagi",
+ "state": "intact",
+ "heading": 0,
+ "depth": -5490,
+ "authors": [
+  {
+   "name": "Álvaro C. Chulvi",
+   "url": "https://github.com/Aruvaro-Chulvi"
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "sources": [
+  {
+   "title": "Wikipedia — Japanese aircraft carrier Akagi (scuttled after the Battle of Midway, 5 June 1942)",
+   "url": "https://en.wikipedia.org/wiki/Japanese_aircraft_carrier_Akagi"
+  },
+  {
+   "title": "Nautilus Live — First visual survey of IJN Akagi (10 September 2023)",
+   "url": "https://nautiluslive.org/video/2023/09/17/first-visual-survey-ijn-akagi-chicheng-historic-battle-midway-shipwreck"
+  },
+  {
+   "title": "NOAA Ocean Exploration — Akagi photogrammetry project",
+   "url": "https://oceanexplorer.noaa.gov/photogrammetry/akagi/"
+  },
+  {
+   "title": "Nautilus Live — Exploring iconic shipwrecks of the Battle of Midway provide never-seen details",
+   "url": "https://nautiluslive.org/blog/2023/09/14/exploring-iconic-shipwrecks-battle-midway-provide-never-seen-details"
+  }
+ ],
+ "triangles": 370306,
+ "notes": "Built by code (model_sources/Q320967_akagi.py and Q320967_ship.py, model_sources/nagumo_carriers.py, tools/carrierkit.py, tools/warkit.py, tools/yardkit.py, tools/dresskit.py) with AI assistance. A war grave (267 died). Upright on her keel at about 5,490 m, sunk in the sediment: the chrysanthemum on the stem, the fore end of the flight deck gone and the bow open, the flight deck sloping down to starboard where the funnel was, a long stretch destroyed abaft amidships, the island standing on the port side, 20 cm guns in their casemates, debris mostly to port. The two hangars can be entered at their broken ends and through the lift well. The openings and holes, the exact place of each piece, the heading (0) and everything inside not named here are approximate or a reconstruction. model_built.glb: the carrier as in June 1942, without unit markings. No marine life in the model: Offlined draws the living things itself."
 }

@@ -1,0 +1,23 @@
+{
+ "id": "Q787851",
+ "kind": "item",
+ "name": "USS Samuel B. Roberts",
+ "state": "broken",
+ "heading": 0,
+ "depth": -6865,
+ "authors": [
+  {
+   "name": "Álvaro C. Chulvi",
+   "url": "https://github.com/Aruvaro-Chulvi"
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "sources": [
+  {
+   "title": "Guinness World Records — the deepest shipwreck, 2022",
+   "url": "https://www.guinnessworldrecords.com/news/2022/7/worlds-deepest-shipwreck-found-almost-7-km-beneath-the-waves-710330"
+  }
+ ],
+ "triangles": 68600,
+ "notes": "Built by code (model_sources/Q787851_uss_samuel_b_roberts.py, model_sources/Q787851_ship.py, tools/dreadkit.py, tools/yardkit.py, tools/dresskit.py) with AI assistance. A war grave. Two pieces some 10 m apart at about 6,865-6,895 m, the stern shattered, the mast fallen. The exact position is not published: the pin is approximate. The openings and holes, the exact place of each piece, the heading (0) and everything inside not named here are approximate or a reconstruction. model_built.glb: the ship as in 1944, without her camouflage pattern. No marine life in the model: Offlined draws the living things itself."
+}

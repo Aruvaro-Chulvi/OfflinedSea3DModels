@@ -1,0 +1,27 @@
+{
+ "id": "Q141667",
+ "kind": "item",
+ "name": "HMS Terror (1813)",
+ "state": "intact",
+ "heading": 0,
+ "depth": -24,
+ "authors": [
+  {
+   "name": "Álvaro C. Chulvi",
+   "url": "https://github.com/Aruvaro-Chulvi"
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "sources": [
+  {
+   "title": "Parks Canada — HMS Terror",
+   "url": "https://parks.canada.ca/lhn-nhs/nu/epaveswrecks/culture/archeologie-archeology/decouvertes-discoveries/terror"
+  },
+  {
+   "title": "Parks Canada — the images of the inside of HMS Terror, 2019",
+   "url": "https://www.canada.ca/en/parks-canada/news/2019/08/government-of-canada-releases-remarkable-images-of-the-wreck-of-hms-terror.html"
+  }
+ ],
+ "triangles": 72223,
+ "notes": "Built by code (model_sources/Q141667_hms_terror.py, model_sources/Q141667_ship.py, model_sources/franklin_ships.py, tools/yardkit.py, tools/dresskit.py) with AI assistance. Upright and almost whole at 24 m in Terror Bay, bowsprit, wheel, cabins, plates and bottles after what Parks Canada published. The exact position is kept secret: the pin is approximate. The openings and holes, the exact place of each piece, the heading (0) and everything inside not named here are approximate or a reconstruction. model_built.glb: the ship as in 1845, under sail. No marine life in the model: Offlined draws the living things itself."
+}

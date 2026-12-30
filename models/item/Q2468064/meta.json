@@ -1,35 +1,47 @@
 {
-  "id": "Q2468064",
-  "kind": "item",
-  "name": "USAT Liberty",
-  "state": "broken",
-  "heading": 270,
-  "depth": -18,
-  "authors": [
-    {
-      "name": "Álvaro C. Chulvi",
-      "url": "https://github.com/Aruvaro-Chulvi"
-    }
-  ],
-  "license": "CC-BY-4.0",
-  "sources": [
-    {
-      "title": "USAT Liberty — cargo ship of 1918, torpedoed in January 1942, beached at Tulamben, pushed off the beach by the 1963 eruption of Mount Agung; the wreck from about 5 to 30 m",
-      "url": "https://en.wikipedia.org/wiki/USAT_Liberty"
-    },
-    {
-      "title": "Dive Concepts — USAT Liberty dive site: lying on her right (starboard) flank, 5-28 m, bow to the west, stern to the east; a gun under its mount at the front in 28 m",
-      "url": "https://diveconcepts.com/bali/spot-usat-liberty.php"
-    },
-    {
-      "title": "Pacific Wrecks — USAT Liberty",
-      "url": "https://pacificwrecks.com/ship/usat/liberty.html"
-    },
-    {
-      "title": "Alert Diver EU — Cult dive: the USAT Liberty (both guns in place, propeller salvaged, corals and sponges)",
-      "url": "https://alertdiver.eu/en_US/articles/cult-dive-the-usat-liberty/?print=pdf"
-    }
-  ],
-  "triangles": 31679,
-  "notes": "Built by code (model_sources/Q2468064_usat_liberty.py, tools/meshkit.py, tools/dresskit.py) with AI assistance. On her starboard side, bow to the west, the middle of the hull broken and collapsed with plating fallen away into the holds, the superstructure crumpled; the bow and stern guns still in place; no propeller (salvaged); funnel and masts lying on the sand. The real wreck lies on a slope from about 5 to 30 m; on Offlined's flat seabed she lies at the mean depth. The degree of collapse, the colours and the layout are approximate. model_built.glb: the ship as she sailed in 1942. No marine life in the model: Offlined draws the living things itself."
+ "id": "Q2468064",
+ "kind": "item",
+ "name": "USAT Liberty",
+ "state": "broken",
+ "heading": 270,
+ "depth": -24,
+ "authors": [
+  {
+   "name": "Álvaro C. Chulvi",
+   "url": "https://github.com/Aruvaro-Chulvi"
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "sources": [
+  {
+   "title": "Tulamben Wreck Divers — map of the wreck",
+   "url": "https://tulambenwreckdivers.com/Liberty-Wreck-Map"
+  },
+  {
+   "title": "NavSource — USS Liberty (ID 3461): 411 ft 6 in x 55 ft, three single-ended boilers, geared turbine, one 6-inch and one 3-inch gun; photographs of 1918, the 1920s and 1941",
+   "url": "https://www.navsource.net/archives/12/173461.htm"
+  },
+  {
+   "title": "Dive Concepts — USAT Liberty dive site: on her right (starboard) flank, 5-28 m, bow to the west",
+   "url": "https://diveconcepts.com/bali/spot-usat-liberty.php"
+  },
+  {
+   "title": "Wikipedia — USAT Liberty: torpedoed in January 1942, beached at Tulamben, pushed off the beach by the 1963 eruption of Mount Agung",
+   "url": "https://en.wikipedia.org/wiki/USAT_Liberty"
+  },
+  {
+   "title": "Pacific Wrecks — USAT Liberty",
+   "url": "https://pacificwrecks.com/ship/usat/liberty.html"
+  },
+  {
+   "title": "Submerged — The Liberty wreck",
+   "url": "https://www.submerged.co.uk/liberty"
+  },
+  {
+   "title": "Alert Diver EU — Cult dive: the USAT Liberty (both guns in place, propeller salvaged)",
+   "url": "https://alertdiver.eu/en_US/articles/cult-dive-the-usat-liberty/?print=pdf"
+  }
+ ],
+ "triangles": 64221,
+ "notes": "Built by code (model_sources/Q2468064_usat_liberty.py and Q2468064_ship.py, tools/yardkit.py, tools/hullkit.py, tools/dresskit.py) with AI assistance. On her starboard side, bow to the west: the hull broken open, the houses, the funnel and the masts fallen on the sand on the deck side; a gun at each end; no propeller (salvaged). Holds, boilers and turbine can be reached through the openings. Reconstruction, not a survey: which gun stood where (6-inch forward, 3-inch aft assumed), the plan of the inside, the degree of collapse, the place of everything loose. The real wreck lies on a slope from about 5 to 28 m; on Offlined's flat seabed all lies at 24 m. Colours are approximate. model_built.glb: the ship in her grey of 1941. No visible marine life of its own: Offlined draws the living things."
 }

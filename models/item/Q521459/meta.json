@@ -1,35 +1,111 @@
 {
-  "id": "Q521459",
-  "kind": "item",
-  "name": "Lost City Hydrothermal Field",
-  "state": "intact",
-  "heading": 0,
-  "depth": -800,
-  "authors": [
-    {
-      "name": "Álvaro C. Chulvi",
-      "url": "https://github.com/Aruvaro-Chulvi"
-    }
+ "id": "Q521459",
+ "kind": "item",
+ "name": "Lost City Hydrothermal Field",
+ "state": "intact",
+ "heading": 0,
+ "depth": -800,
+ "authors": [
+  {
+   "name": "Álvaro C. Chulvi",
+   "url": "https://github.com/Aruvaro-Chulvi"
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "sources": [
+  {
+   "title": "Lost City Hydrothermal Field — on the Atlantis Massif at 750-900 m: carbonate chimneys up to 60 m (Poseidon), alkaline fluids from serpentinisation",
+   "url": "https://en.wikipedia.org/wiki/Lost_City_Hydrothermal_Field"
+  },
+  {
+   "title": "Kelley et al. (2001), An off-axis hydrothermal vent field near the Mid-Atlantic Ridge at 30° N, Nature 412",
+   "url": "https://www.nature.com/articles/35084000"
+  },
+  {
+   "title": "Kelley et al. (2005), A serpentinite-hosted ecosystem: the Lost City hydrothermal field, Science 307",
+   "url": "https://www.science.org/doi/10.1126/science.1102556"
+  },
+  {
+   "title": "NOAA Ocean Explorer — Lost City expeditions (chimneys, flanges, fauna)",
+   "url": "https://oceanexplorer.noaa.gov/explorations/05lostcity/welcome.html"
+  }
+ ],
+ "triangles": 1756900,
+ "notes": "Built by code (model_sources/Q521459_lost_city.py, tools/stonekit.py, tools/reliefkit.py, tools/meshkit.py) with AI assistance. The heart of the field, some 220 m across: Poseidon, about 60 m tall, five more towers and some 190 pinnacles, with flanges, on a terrace of pale crust and dark mantle rock. meta.json \"vents\" gives the plumes, drawn stronger than the real, clear fluid. The pin was moved to where Offlined's sea-floor relief comes closest to the real depth. The layout, the sizes, the heading (0) and the exact place of each piece are approximate or a reconstruction. No model_built.glb. No marine life in the model: Offlined draws the living things itself.",
+ "vents": {
+  "at": [
+   [
+    -6.8,
+    64.6,
+    -3.5
+   ],
+   [
+    -1.3,
+    39.2,
+    -9.4
+   ],
+   [
+    -12.7,
+    47.0,
+    -4.4
+   ],
+   [
+    -6.4,
+    51.7,
+    5.7
+   ],
+   [
+    -47.9,
+    36.3,
+    19.1
+   ],
+   [
+    -44.4,
+    39.5,
+    21.8
+   ],
+   [
+    37.1,
+    28.0,
+    31.9
+   ],
+   [
+    41.3,
+    24.0,
+    34.5
+   ],
+   [
+    28.3,
+    22.6,
+    -38.9
+   ],
+   [
+    34.2,
+    15.1,
+    -40.6
+   ],
+   [
+    -26.0,
+    18.2,
+    -44.5
+   ],
+   [
+    -25.3,
+    15.2,
+    -45.5
+   ],
+   [
+    63.9,
+    15.3,
+    -5.6
+   ],
+   [
+    64.5,
+    13.4,
+    -6.5
+   ]
   ],
-  "license": "CC-BY-4.0",
-  "sources": [
-    {
-      "title": "Lost City Hydrothermal Field — on the Atlantis Massif at 750-900 m: carbonate chimneys up to 60 m (Poseidon), alkaline fluids from serpentinisation",
-      "url": "https://en.wikipedia.org/wiki/Lost_City_Hydrothermal_Field"
-    },
-    {
-      "title": "Kelley et al. (2001), An off-axis hydrothermal vent field near the Mid-Atlantic Ridge at 30° N, Nature 412",
-      "url": "https://www.nature.com/articles/35084000"
-    },
-    {
-      "title": "Kelley et al. (2005), A serpentinite-hosted ecosystem: the Lost City hydrothermal field, Science 307",
-      "url": "https://www.science.org/doi/10.1126/science.1102556"
-    },
-    {
-      "title": "NOAA Ocean Explorer — Lost City expeditions (chimneys, flanges, fauna)",
-      "url": "https://oceanexplorer.noaa.gov/explorations/05lostcity/welcome.html"
-    }
-  ],
-  "triangles": 39951,
-  "notes": "Built by code (model_sources/Q521459_lost_city.py, tools/meshkit.py, tools/scenekit.py) with AI assistance. The terrace on the top of the Atlantis Massif, about 300 m across, with Poseidon (about 60 m, a massive base with several spires) and some thirty other carbonate chimneys, from slender pinnacles a few metres high to towers of 35 m, with flanges growing from their sides; white and cream where active, grey where extinct. The place and shape of each chimney are approximate. No marine life in the model: Offlined draws the living things itself."
+  "white": true,
+  "scale": 30
+ }
 }

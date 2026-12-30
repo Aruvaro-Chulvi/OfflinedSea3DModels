@@ -1,0 +1,23 @@
+{
+ "id": "Q7394233",
+ "kind": "item",
+ "name": "SS President Coolidge",
+ "state": "capsized",
+ "heading": 0,
+ "depth": -70,
+ "authors": [
+  {
+   "name": "Álvaro C. Chulvi",
+   "url": "https://github.com/Aruvaro-Chulvi"
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "sources": [
+  {
+   "title": "Pacific Wrecks — SS President Coolidge",
+   "url": "https://pacificwrecks.com/ship/usn/president_coolidge.html"
+  }
+ ],
+ "triangles": 156342,
+ "notes": "Built by code (model_sources/Q7394233_president_coolidge.py, model_sources/Q7394233_ship.py, tools/merchantkit.py, tools/yardkit.py, tools/dresskit.py) with AI assistance. Whole on her port side. In truth on a slope, bow at about 21 m and stern at about 73 m: here on a level bottom, the pin moved some 3.7 km to where the relief has the middle depth. The openings and holes, the exact place of each piece, the heading (0) and everything inside not named here are approximate or a reconstruction. model_built.glb: the troopship in grey, as in 1942. No marine life in the model: Offlined draws the living things itself."
+}

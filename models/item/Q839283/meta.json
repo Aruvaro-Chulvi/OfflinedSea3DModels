@@ -1,35 +1,35 @@
 {
-  "id": "Q839283",
-  "kind": "item",
-  "name": "HMS Victory (1737)",
-  "state": "scattered",
-  "heading": 0,
-  "depth": -75,
-  "authors": [
-    {
-      "name": "Álvaro C. Chulvi",
-      "url": "https://github.com/Aruvaro-Chulvi"
-    }
-  ],
-  "license": "CC-BY-4.0",
-  "sources": [
-    {
-      "title": "Wikipedia — HMS Victory (1737) (lost on 5 October 1744; site found in 2008)",
-      "url": "https://en.wikipedia.org/wiki/HMS_Victory_(1737)"
-    },
-    {
-      "title": "GOV.UK — HMS Victory 1744: a rare gift to the Foundation (found at a depth of 80 m in the western Channel)",
-      "url": "https://www.gov.uk/government/news/hms-victory-1744-a-rare-gift-to-foundation"
-    },
-    {
-      "title": "Live Science — In photos: the HMS Victory wreck site",
-      "url": "https://www.livescience.com/48492-in-photos-the-hms-victory-wreck-site.html"
-    },
-    {
-      "title": "Academia.edu — monitoring of the HMS Victory (1744) site (74 m; seven areas, all disturbed by fishing and illicit salvage)",
-      "url": "https://www.academia.edu/3597444/"
-    }
-  ],
-  "triangles": 43290,
-  "notes": "Built by code (model_sources/Q839283_hms_victory_1737.py, tools/meshkit.py, tools/sailkit.py, tools/dresskit.py) with AI assistance. At about 75-80 m in the western English Channel: a scatter of bronze guns (the great 42-pounders among them) and two anchors over the low, mostly buried remains of the bottom of the hull, with timbers and shot around; the site has been disturbed by trawling and illicit salvage. Some 1,100 men died. The layout of the guns and remains and the heading (not published here: 0) are approximate. model_built.glb: the first-rate as she was in 1744. No marine life in the model: Offlined draws the living things itself."
+ "id": "Q839283",
+ "kind": "item",
+ "name": "HMS Victory (1737)",
+ "state": "scattered",
+ "heading": 0,
+ "depth": -75,
+ "authors": [
+  {
+   "name": "Álvaro C. Chulvi",
+   "url": "https://github.com/Aruvaro-Chulvi"
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "sources": [
+  {
+   "title": "Wikipedia — HMS Victory (1737) (lost on 5 October 1744; site found in 2008)",
+   "url": "https://en.wikipedia.org/wiki/HMS_Victory_(1737)"
+  },
+  {
+   "title": "GOV.UK — HMS Victory 1744: a rare gift to the Foundation (found at a depth of 80 m in the western Channel)",
+   "url": "https://www.gov.uk/government/news/hms-victory-1744-a-rare-gift-to-foundation"
+  },
+  {
+   "title": "Live Science — In photos: the HMS Victory wreck site",
+   "url": "https://www.livescience.com/48492-in-photos-the-hms-victory-wreck-site.html"
+  },
+  {
+   "title": "Academia.edu — monitoring of the HMS Victory (1744) site (74 m; seven areas, all disturbed by fishing and illicit salvage)",
+   "url": "https://www.academia.edu/3597444/"
+  }
+ ],
+ "triangles": 65203,
+ "notes": "Built by code (model_sources/Q839283_hms_victory_1737.py, model_sources/Q839283_ship.py, tools/timberkit.py, tools/woodkit.py, tools/sailwarkit.py, tools/yardkit.py, tools/dresskit.py) with AI assistance. Pieces of the bottom of the hull, bronze guns, three anchors, the rudder and loose timbers, disturbed by trawls. A grave of some eleven hundred men. The position in Offlined is only where the relief has nearly the published depth. The openings and holes, the exact place of each piece, the heading (0) and everything inside not named here are approximate or a reconstruction. model_built.glb: a first rate of a hundred guns with her published measures and the look of her time, without plans. No marine life in the model: Offlined draws the living things itself."
 }

@@ -1,35 +1,39 @@
 {
-  "id": "Q852981",
-  "kind": "item",
-  "name": "USS Saratoga",
-  "state": "intact",
-  "heading": 0,
-  "depth": -52,
-  "authors": [
-    {
-      "name": "Álvaro C. Chulvi",
-      "url": "https://github.com/Aruvaro-Chulvi"
-    }
-  ],
-  "license": "CC-BY-4.0",
-  "sources": [
-    {
-      "title": "Naval History and Heritage Command — Sinking of the Saratoga (Operation Crossroads, Baker test, 25 July 1946): she rested upright on the bottom of the lagoon",
-      "url": "https://history.navy.mil/our-collections/art/exhibits/conflicts-and-operations/operation-crossroads-bikini-atoll/sinking-of-the-saratoga.html"
-    },
-    {
-      "title": "Master Liveaboards — Diving the Saratoga: bottom about 51 m, main deck at 27 m, shallowest 18 m; the unarmoured flight deck collapsed onto the hangar deck",
-      "url": "https://masterliveaboards.com/diving-the-saratoga/"
-    },
-    {
-      "title": "Scuba Diving — Marshall Islands, USS Saratoga: the flight deck at 90 ft, the bridge to within 40 ft of the surface",
-      "url": "https://www.scubadiving.com/marshall-islands-uss-saratoga"
-    },
-    {
-      "title": "USS Saratoga (CV-3) — Lexington-class carrier, 270.7 m",
-      "url": "https://en.wikipedia.org/wiki/USS_Saratoga_(CV-3)"
-    }
-  ],
-  "triangles": 74068,
-  "notes": "Built by code (model_sources/Q852981_uss_saratoga.py, tools/meshkit.py, tools/dresskit.py) with AI assistance. Upright at about 52 m: the enclosed hangar, the flight deck (its after part collapsed onto the hangar deck), the island and the great flat funnel, the twin 5-inch mounts, the lifts, four screws; Helldiver aircraft left in the hangar; plates on the bottom. The heading (not published: 0), the extent of the collapse, the state of the funnel and the aircraft are approximate. model_built.glb: the carrier as she was in 1946. No marine life in the model: Offlined draws the living things itself."
+ "id": "Q852981",
+ "kind": "item",
+ "name": "USS Saratoga",
+ "state": "intact",
+ "heading": 0,
+ "depth": -52,
+ "authors": [
+  {
+   "name": "Álvaro C. Chulvi",
+   "url": "https://github.com/Aruvaro-Chulvi"
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "sources": [
+  {
+   "title": "Naval History and Heritage Command — Sinking of the Saratoga (Operation Crossroads, Baker test, 25 July 1946): she rested upright on the bottom of the lagoon",
+   "url": "https://history.navy.mil/our-collections/art/exhibits/conflicts-and-operations/operation-crossroads-bikini-atoll/sinking-of-the-saratoga.html"
+  },
+  {
+   "title": "Master Liveaboards — Diving the Saratoga: bottom about 51 m, main deck at 27 m, shallowest 18 m; the unarmoured flight deck collapsed onto the hangar deck",
+   "url": "https://masterliveaboards.com/diving-the-saratoga/"
+  },
+  {
+   "title": "Scuba Diving — Marshall Islands, USS Saratoga: the flight deck at 90 ft, the bridge to within 40 ft of the surface",
+   "url": "https://www.scubadiving.com/marshall-islands-uss-saratoga"
+  },
+  {
+   "title": "USS Saratoga (CV-3) — Lexington-class carrier, 270.7 m",
+   "url": "https://en.wikipedia.org/wiki/USS_Saratoga_(CV-3)"
+  },
+  {
+   "title": "US National Park Service — The Archeology of the Atomic Bomb: submerged cultural resources assessment of the sunken fleet of Operation Crossroads (1991, public domain)",
+   "url": "https://marshall.csu.edu.au/Marshalls/html/SCRU/Bikini.html"
+  }
+ ],
+ "triangles": 275333,
+ "notes": "Built by code (model_sources/Q852981_uss_saratoga.py, model_sources/Q852981_ship.py, tools/carrierkit.py, tools/warkit.py, tools/yardkit.py, tools/dresskit.py) with AI assistance. Upright in Bikini lagoon at about 52 m: the funnel fallen to port, the after part of the flight deck collapsed onto the hangar, the island standing, the 5-inch twin mounts, Helldivers and an Avenger, bombs and torpedoes in the hangar, aircraft on the bottom. The openings and holes, the exact place of each piece, the heading (0) and everything inside not named here are approximate or a reconstruction. model_built.glb: the carrier as in the spring of 1946. No marine life in the model: Offlined draws the living things itself."
 }

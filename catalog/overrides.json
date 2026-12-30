@@ -17,11 +17,11 @@
       "note": "Refloated in 2014 and scrapped in Genoa.",
       "source": "https://en.wikipedia.org/wiki/Costa_Concordia"
     },
-    "Q215010": { "fam": "warship",
+    "Q215010": { "depth": -345, "fam": "warship",
       "note": "Battleship.",
       "source": "https://en.wikipedia.org/wiki/Japanese_battleship_Yamato"
     },
-    "Q521459": { "include": true,
+    "Q521459": { "lon": -42.1158, "lat": 30.13, "include": true,
       "fam": "vent",
       "depth": -800,
       "note": "Hydrothermal field (Wikidata class not under 'hydrothermal vent'). On the top of the Atlantis Massif at 750-900 m; the GEBCO cell gives 1,258 m.",
@@ -45,15 +45,15 @@
       "note": "Bow section of the wreck (stern ~4 km to the NNE, 3,565 m). The Wikidata point is off Cape Finisterre, where the ship got into trouble.",
       "source": "https://bibrepo.uca.es/articuloscientificos/32481810.pdf"
     },
-    "Q20181784": { "depth": -22,
+    "Q20181784": { "depth": -25,
       "note": "On the reef slope of Sha'ab Abu Nuhas, about 10-30 m; the GEBCO cell gives 73 m.",
       "source": "https://www.duikersgids.nl/en/abu-nuhas-giannis-d"
     },
-    "Q1043906": { "depth": -24,
+    "Q1043906": { "depth": -26,
       "note": "On the reef slope of Sha'ab Abu Nuhas, 18-27 m; the GEBCO cell gives 86 m.",
       "source": "https://yachtway.com/places-to-go/ss-carnatic/"
     },
-    "Q3273207": { "depth": -50,
+    "Q3273207": { "lon": -61.7627, "lat": 12.0543, "depth": -50,
       "note": "Upright on her keel at about 50 m off Pink Gin Beach; the GEBCO cell gives 20 m.",
       "source": "https://www.scubadiving.com/history-grenadas-bianca-c-shipwreck"
     },
@@ -61,7 +61,7 @@
       "note": "On her port side at about 42 m off Larnaca; the GEBCO cell gives 12 m.",
       "source": "https://en.wikipedia.org/wiki/MS_Zenobia"
     },
-    "Q596282": { "depth": -52,
+    "Q596282": { "lon": 81.8565, "lat": 7.72, "depth": -52,
       "note": "On her port side at about 40-53 m off Batticaloa; the GEBCO cell gives 3,085 m.",
       "source": "https://nsd.ccf.gov.lk/shipwrecks/slebattm21"
     },
@@ -69,15 +69,15 @@
       "note": "Almost upturned on her starboard side at about 45 m in Scapa Flow; the GEBCO cell gives 35 m.",
       "source": "https://scapaflowwrecks.com/wrecks/markgraf/diving.php"
     },
-    "Q154115": { "depth": -11,
+    "Q154115": { "lon": -56.3011, "lat": -35.0317, "depth": -11,
       "note": "Upright in the mud at about 11 m off Montevideo; the GEBCO cell gives 7 m.",
       "source": "https://en.wikipedia.org/wiki/German_cruiser_Admiral_Graf_Spee"
     },
-    "Q857891": { "depth": -73,
+    "Q857891": { "lon": -75.4063, "lat": 35.0044, "depth": -73,
       "note": "Upside down at about 73 m (240 ft) off Cape Hatteras; the GEBCO cell gives 58 m.",
       "source": "https://www.monitor.noaa.gov/150th/2002.html"
     },
-    "Q6147254": { "depth": -975,
+    "Q6147254": { "lon": 177.3681, "lat": 52.169, "depth": -975,
       "note": "About 3,000-3,200 ft (some 1,000 m) on the slope off Kiska; the GEBCO cell gives 1,484 m.",
       "source": "https://www.sciencedaily.com/releases/2008/10/081003193648.htm"
     },
@@ -91,7 +91,7 @@
       "note": "The tyre field lies in 60-70 ft (18-21 m) about 1.3 miles off Fort Lauderdale; at the Wikidata point the GEBCO cells (some 450 m wide, on the steep edge of the shelf) give 96 m, so the pin is moved 1.7 km west, to where they give 20 m.",
       "source": "https://nova.edu/publications/horizons/horizons_fall_2007/32"
     },
-    "Q2136142": { "depth": -24,
+    "Q2136142": { "lon": -74.716, "lat": 38.6743, "depth": -24,
       "note": "The reef lies in about 80 ft (24 m); the GEBCO cell gives 52 m.",
       "source": "https://en.wikipedia.org/wiki/Redbird_Reef"
     },
@@ -127,11 +127,11 @@
       "note": "Almost upside down in about 30-33 m in Scapa Bay (Canmore: 33 m); the GEBCO cell gives 26 m.",
       "source": "https://canmore.org.uk/site/102373/hms-royal-oak-scapa-bay-scapa-flow-orkney"
     },
-    "Q161346": { "depth": -90,
+    "Q161346": { "lon": 10.5842, "lat": 59.715, "depth": -90,
       "note": "Upside down at about 90 m in the Drøbak Sound; the GEBCO cell gives 44 m.",
       "source": "https://xray-mag.com/content/blucher-wreck-wwii-german-cruiser-norway"
     },
-    "Q155014": { "depth": -46,
+    "Q155014": { "lon": 17.4073, "lat": 55.0929, "depth": -46,
       "note": "In 45-47 m north of Łeba; the GEBCO cell gives 36 m.",
       "source": "https://dailymare.com/news/80-years-after-the-wilhelm-gustloff-tragedy-the-deadliest-maritime-disaster-in-history,828"
     },
@@ -143,19 +143,19 @@
       "note": "At 26 m east of Hulterstad (Kalmar läns museum); the GEBCO cell gives 22 m.",
       "source": "https://guide.kalmarlansmuseum.se/en/the-crown/the-wreck-site/"
     },
-    "Q3589083": { "depth": -38,
+    "Q3589083": { "lon": 11.1484, "lat": 35.5439, "depth": -38,
       "note": "At about 36-39 m off Mahdia; the GEBCO cell gives 27 m.",
       "source": "https://en.wikipedia.org/wiki/Mahdia_shipwreck"
     },
-    "Q683174": { "depth": -1500,
+    "Q683174": { "lon": 34.3053, "lat": 44.25, "depth": -1500,
       "note": "At about 1,500 m off Yalta (Russian Geographical Society, 2020); the GEBCO cell gives 1,386 m.",
       "source": "https://rgo.ru/en/activity/redaction/news/scarier-than-titanic-armenia-ship-found-79-years-after-the-wreck/"
     },
-    "Q1255918": { "depth": -35,
+    "Q1255918": { "lon": 73.5296, "lat": 4.1814, "depth": -35,
       "note": "Upright in about 35 m off Hulhulé.",
       "source": "https://dive.site/explore/site/maldive-victory-wreck-2vmj"
     },
-    "Q2279126": { "depth": -38,
+    "Q2279126": { "lon": 151.779, "lat": 7.4215, "depth": -38,
       "note": "Upright at about 38 m in Chuuk Lagoon; the GEBCO cell gives 27 m.",
       "source": "https://www.tracesofwar.com/sights/9272/Ship-Wreck-Shinkoku-Maru.htm"
     },
@@ -171,7 +171,7 @@
       "note": "At about 5,400 m (R/V Petrel, 2019).",
       "source": "https://news.usni.org/2019/10/18/video-wreck-discovered-of-wwii-japanese-carrier-key-to-pearl-harbor-attack"
     },
-    "Q600180": { "depth": -5500,
+    "Q600180": { "lon": 134.35, "lat": 11.9833, "depth": -5500,
       "note": "At about 5,500 m (R/V Petrel, 2017); the GEBCO cell at the Wikidata point gives 3,608 m (the location is confidential).",
       "source": "https://history.navy.mil/news-and-events/news/2017/august/USSIndianapolisLocated.html"
     },
@@ -179,7 +179,7 @@
       "note": "The forward part at 6,456 m (Vescovo, 2021).",
       "source": "https://history.navy.mil/news-and-events/news/2021/wreckage-confirmed-as-heroic-uss-johnston--dd-557-.html"
     },
-    "Q627265": { "depth": -26,
+    "Q627265": { "lon": 173.9324, "lat": -34.9748, "depth": -26,
       "note": "On the sand at about 26-27 m; the GEBCO cell gives 17 m.",
       "source": "https://divernet.com/world-dives/the-magnificent-rainbow-warrior/"
     },
@@ -193,7 +193,7 @@
       "note": "Upright in about 40 m off Key Largo.",
       "source": "https://fla-keys.com/diving/spiegel-grove"
     },
-    "Q32804": { "depth": -35,
+    "Q32804": { "depth": -34,
       "note": "In about 35 m (115 ft) south of Cape Lookout; the GEBCO cell gives 31 m.",
       "source": "https://en.wikipedia.org/wiki/German_submarine_U-352"
     },
@@ -233,15 +233,15 @@
       "note": "Upright at about 150-160 m some 120 miles west of Fastnet. Wikidata's point has a typo in the longitude (19°46′W for 10°46′W) that puts her in 3,900 m.",
       "source": "https://www.britannica.com/topic/Carpathia"
     },
-    "Q701654": { "depth": -25,
+    "Q701654": { "lon": -2.3568, "lat": 47.1419, "depth": -25,
       "note": "Wreck at 24-26 m, 17 km south of Saint-Nazaire; Offlined's GEBCO terrain at the Wikidata point gives 11 m.",
       "source": "https://www.cirkwi.com/en/point-interet/671428-sur-les-traces-du-lancastria"
     },
-    "Q703586": { "depth": -70,
+    "Q703586": { "lon": 16.29, "lat": 55.0633, "depth": -70,
       "note": "On her port side at about 70 m, the hull rising to 50 m; Offlined's GEBCO terrain at the Wikidata point gives 22 m.",
       "source": "https://en.wikipedia.org/wiki/SS_General_von_Steuben"
     },
-    "Q1041233": { "depth": -4700,
+    "Q1041233": { "lon": -14.4, "lat": 49.0, "depth": -4700,
       "note": "Found by Odyssey at nearly 4,700 m (exact position not published); Offlined's GEBCO terrain at the Wikidata point gives 3,764 m.",
       "source": "https://en.wikipedia.org/wiki/SS_Gairsoppa"
     },
@@ -255,11 +255,11 @@
       "note": "On a sandy plateau at about 30 m off Angel City; the GEBCO cell at the Wikidata point is off the drop-off (130 m): the pin is moved about 1 km inshore, where Offlined's terrain gives 34 m.",
       "source": "https://infobonaire.com/?p=10541"
     },
-    "Q686392": { "depth": -2059,
+    "Q686392": { "lon": 154.001, "lat": -27.299, "depth": -2059,
       "note": "Found by David Mearns at 2,059 m; Offlined's GEBCO terrain at the Wikidata point gives 1,920 m.",
       "source": "https://awm.gov.au/encyclopedia/centaur"
     },
-    "Q1502183": { "depth": -145,
+    "Q1502183": { "lon": 35.7958, "lat": 34.5396, "depth": -145,
       "note": "Standing on end, the bow buried in the bottom at about 140-150 m, the stern at about 75 m; Offlined's GEBCO terrain at the Wikidata point gives 74 m.",
       "source": "https://divingalmanac.com/most-vertical-wreck"
     },
@@ -295,7 +295,7 @@
       "note": "On her port side at about 130 m (430 ft) off Lunga Point; the GEBCO cell at the Wikidata point gives 248 m: the pin is moved 1.6 km to where Offlined's terrain gives 147 m.",
       "source": "https://img.pacificwrecks.com/ship/usn/CL-51.html"
     },
-    "Q839283": { "depth": -75,
+    "Q839283": { "lon": -3.585, "lat": 49.6883, "depth": -75,
       "note": "Site at 74-80 m in the western Channel (figures published up to 100 m); Offlined's GEBCO terrain at the Wikidata point gives 71 m.",
       "source": "https://www.gov.uk/government/news/hms-victory-1744-a-rare-gift-to-foundation"
     },
@@ -303,7 +303,7 @@
       "note": "About 30 m (100 ft) off Bodie Island; Offlined's GEBCO terrain at the Wikidata point gives 26 m.",
       "source": "https://monitor.noaa.gov/shipwrecks/u-85.html"
     },
-    "Q966038": { "include": true,
+    "Q966038": { "lon": 22.9903, "lat": 36.5161, "include": true,
       "fam": "site",
       "depth": -4,
       "note": "Bronze Age town in 3-4 m of water off Pounta, Laconia.",
@@ -317,19 +317,19 @@
       "note": "The submerged part of Roman Baiae (Parco Archeologico Sommerso di Baia), 2-16 m; the Wikidata point is on land: the pin is moved 0.9 km into the bay, where Offlined's terrain gives 4 m.",
       "source": "https://parcosommersobaia.beniculturali.it/en/introduzione"
     },
-    "Q1607758": { "include": true,
+    "Q1607758": { "lon": 30.0856, "lat": 31.3342, "include": true,
       "fam": "site",
       "depth": -10,
       "note": "Sunken city in Aboukir Bay under about 10 m of water (IEASM, Franck Goddio).",
       "source": "https://en.wikipedia.org/wiki/Heracleion"
     },
-    "Q1145180": { "include": true,
+    "Q1145180": { "lon": 30.1083, "lat": 31.3, "include": true,
       "fam": "site",
       "depth": -6,
       "note": "Sunken remains of Canopus in Aboukir Bay, shallow water (IEASM); depth approximate.",
       "source": "https://en.wikipedia.org/wiki/Canopus,_Egypt"
     },
-    "Q583052": { "include": true,
+    "Q583052": { "lon": 29.8994, "lat": 31.2075, "include": true,
       "fam": "site",
       "depth": -6,
       "note": "Submerged island of the Portus Magnus, Alexandria (IEASM); depth approximate.",
@@ -339,11 +339,11 @@
       "fam": "site",
       "lat": 31.2135,
       "lon": 29.887,
-      "depth": -8,
+      "depth": -11,
       "note": "The underwater remains of the lighthouse and of other monuments east of Fort Qaitbay (CEAlex); the Wikidata point is the fort, on land: the pin is moved just offshore.",
       "source": "https://archeologie.culture.gouv.fr/archeo-sous-marine/en/alexandria-egypt"
     },
-    "Q685357": { "include": true,
+    "Q685357": { "lon": -76.8372, "lat": 17.9333, "include": true,
       "fam": "site",
       "depth": -6,
       "note": "The part of the town sunk in the 1692 earthquake, an underwater archaeological preserve; depth approximate.",
@@ -355,7 +355,7 @@
       "note": "Submerged Neolithic village 200-400 m offshore at 8-11 m.",
       "source": "https://en.wikipedia.org/wiki/Atlit_Yam"
     },
-    "Q4949619": { "include": true,
+    "Q4949619": { "lon": -1.4701, "lat": 50.7178, "include": true,
       "fam": "site",
       "depth": -11,
       "note": "Submerged Mesolithic site 1 km east of Yarmouth, now 11 m under water.",
@@ -367,7 +367,7 @@
       "note": "Undersea laboratory beside Conch Reef, the sand under it at 18-19 m.",
       "source": "https://environment.fiu.edu/aquarius/working-with-aquarius/_assets/arb_factsheet_2019.pdf"
     },
-    "Q3408831": { "include": true,
+    "Q3408831": { "lon": 37.4042, "lat": 19.941, "include": true,
       "fam": "site",
       "depth": -10,
       "note": "Cousteau's 1963 habitat at Sha'ab Rumi, about 10-12 m.",
@@ -381,8 +381,8 @@
     },
     "Q1181185": { "include": true,
       "fam": "site",
-      "lat": 23.10909,
-      "lon": -75.00861,
+      "lat": 23.1117,
+      "lon": -75.0076,
       "depth": -3,
       "note": "Blue hole in a shallow bay west of Clarence Town, 202 m deep; the Wikidata point falls on land in GEBCO: the pin is moved 300 m into the bay.",
       "source": "https://en.wikipedia.org/wiki/Dean%27s_Blue_Hole"
@@ -395,7 +395,7 @@
       "note": "Blue hole in the reef north of Dahab, the saddle at 6-7 m, more than 100 m deep; the Wikidata point falls on land in GEBCO: the pin is moved 400 m offshore.",
       "source": "https://en.wikipedia.org/wiki/Blue_Hole_(Red_Sea)"
     },
-    "Q1513696": { "include": true,
+    "Q1513696": { "lon": 25.485, "lat": 36.5235, "include": true,
       "fam": "vent",
       "depth": -500,
       "note": "Submarine volcano: crater 1.5 km wide, its floor and hydrothermal field at about 500 m; GEBCO gives 285 m at the point.",
@@ -403,11 +403,32 @@
     },
     "Q1740807": { "include": true,
       "fam": "vent",
-      "lat": 12.3,
-      "lon": -61.61418,
+      "lat": 12.2958,
+      "lon": -61.6183,
       "depth": -185,
       "note": "Active submarine volcano, summit crater about 330 m wide at about 185 m; the pin is moved to the cone's top in GEBCO (2.8 km east of the Wikidata point, where GEBCO gives 579 m).",
       "source": "https://en.wikipedia.org/wiki/Kick_%27em_Jenny"
-    }
+    },
+    "Q141667": {"include": true, "fam": "sail", "lat": 68.8392, "lon": -98.9638, "depth": -24, "length": 31.1, "beam": 8.2, "built": 1813, "note": "Upright and almost whole at 24 m in Terror Bay, bowsprit, wheel, cabins, plates and bottles after what Parks Canada published. The exact position is kept secret: the pin is approximate.", "source": "https://parks.canada.ca/lhn-nhs/nu/epaveswrecks/culture/archeologie-archeology/decouvertes-discoveries/terror"},
+    "Q512615": {"include": true, "fam": "sail", "lat": 68.2512, "lon": -98.851, "depth": -11, "length": 32.0, "beam": 8.8, "built": 1826, "note": "At about 11 m, much of the stern gone, the deck fallen in over the great cabin. The exact position is not published: the pin is approximate. Her state after 2021 is not known here: storms keep changing the wreck.", "source": "https://parks.canada.ca/lhn-nhs/nu/epaveswrecks/culture/archeologie-archeology/decouvertes-discoveries/erebus"},
+    "Q20819337": {"include": true, "fam": "sail", "lat": 56.1376, "lon": 15.2242, "depth": -10, "length": 35.0, "built": 1485, "sunk": 1495, "note": "The starboard side standing among frames and loose timbers at about 10 m. No plans exist: the length (35 m) is an estimate. The pin is moved some hundred metres to where the relief has that depth.", "source": "https://lunduniversity.lu.se/article/cutting-edge-science-reveals-gribshundens-shipwrecked-secrets"},
+    "Q9295685": {"include": true, "fam": "submarine", "lat": 21.2432, "lon": -158.1304, "depth": -700, "length": 122.0, "beam": 12.0, "built": 1944, "sunk": 1946, "note": "The hull upright, the hangar and the conning tower torn off. Neither the exact position nor a plan of the site has been published: where those pieces lie is a guess.", "source": "https://www.soest.hawaii.edu/HURL/I-400.php"},
+    "Q787851": {"include": true, "fam": "warship", "lat": 11.6892, "lon": 126.402, "depth": -6865, "length": 93.0, "beam": 11.2, "built": 1944, "sunk": 1944, "note": "A war grave. Two pieces some 10 m apart at about 6,865-6,895 m, the stern shattered, the mast fallen. The exact position is not published: the pin is approximate.", "source": "https://www.guinnessworldrecords.com/news/2022/7/worlds-deepest-shipwreck-found-almost-7-km-beneath-the-waves-710330"},
+    "Q156962": {"include": true, "fam": "carrier", "lat": 55.5175, "lon": 18.28583, "depth": -87, "note": "Leaning to starboard at about 87 m, whole but holed, part of the island gone. No emblem of the time is drawn.", "source": "https://mdpi.com/2072-4292/12/24/4076"},
+    "Q2468048": {"include": true, "fam": "ship", "lat": 24.4482, "lon": -81.7214, "depth": -43, "sunk": 2009, "note": "Upright at about 43 m, square openings in her sides, dishes on her decks, one fallen. The present state of each dish is not known for certain. The pin is moved about 1 km to where the relief has that depth.", "source": "https://atlasobscura.com/places/usns-general-hoyt-s-vandenberg-shipwreck"},
+    "Q959696": {"include": true, "fam": "tanker", "lat": 44.36675, "lon": 8.70003, "depth": -80, "sunk": 1991, "note": "The main section, upright at about 80 m, the deck torn open over the tanks. The bow lies elsewhere, in about 490 m, and is not modelled. Sources give 220 or 250 m for the length of this section: here about 246 m.", "source": "https://en.wikipedia.org/wiki/MT_Haven"},
+    "Q7394233": {"include": true, "fam": "liner", "lat": -15.54, "lon": 167.2656, "depth": -70, "length": 199.0, "beam": 25.0, "built": 1931, "sunk": 1942, "note": "Whole on her port side. In truth on a slope, bow at about 21 m and stern at about 73 m: here on a level bottom, the pin moved some 3.7 km to where the relief has the middle depth.", "source": "https://pacificwrecks.com/ship/usn/president_coolidge.html"},
+    "Q31357": {"depth": -75, "note": "Position or depth used in Offlined with the improved model.", "source": "https://www.wikidata.org/wiki/Q31357"},
+    "Q150857": {"depth": -4791, "note": "Position or depth used in Offlined with the improved model.", "source": "https://www.wikidata.org/wiki/Q150857"},
+    "Q215692": {"depth": -122, "note": "Position or depth used in Offlined with the improved model.", "source": "https://www.wikidata.org/wiki/Q215692"},
+    "Q493798": {"depth": -73, "note": "Position or depth used in Offlined with the improved model.", "source": "https://www.wikidata.org/wiki/Q493798"},
+    "Q686128": {"depth": -44, "lat": 44.9375, "lon": 13.5733, "note": "Position or depth used in Offlined with the improved model.", "source": "https://www.wikidata.org/wiki/Q686128"},
+    "Q838148": {"depth": -3000, "note": "Position or depth used in Offlined with the improved model.", "source": "https://www.wikidata.org/wiki/Q838148"},
+    "Q852981": {"depth": -52, "note": "Position or depth used in Offlined with the improved model.", "source": "https://www.wikidata.org/wiki/Q852981"},
+    "Q911858": {"depth": -3008, "note": "Position or depth used in Offlined with the improved model.", "source": "https://www.wikidata.org/wiki/Q911858"},
+    "Q1127368": {"depth": -1000, "note": "Position or depth used in Offlined with the improved model.", "source": "https://www.wikidata.org/wiki/Q1127368"},
+    "Q1339472": {"depth": -40, "note": "Position or depth used in Offlined with the improved model.", "source": "https://www.wikidata.org/wiki/Q1339472"},
+    "Q1473175": {"depth": -34, "note": "Position or depth used in Offlined with the improved model.", "source": "https://www.wikidata.org/wiki/Q1473175"},
+    "Q2468064": {"depth": -24, "note": "Position or depth used in Offlined with the improved model.", "source": "https://www.wikidata.org/wiki/Q2468064"}
   }
 }

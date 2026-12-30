@@ -20,6 +20,7 @@ And for the ship as built: planked decks, clean plating and baked light.
 from __future__ import annotations
 
 import math
+import os
 
 import numpy as np
 
@@ -173,7 +174,7 @@ def _runs_on_wall(m, p, nn, ln, tol=0.035):
     return ok
 
 
-def dress_site(steel, muds, plain, zone, seed, kind, memorial=False, parent=None, wood=False, life="normal", drift=1.0):
+def dress_site(steel, muds, plain, zone, seed, kind, memorial=False, parent=None, wood=False, life="normal", drift=1.0, rust=1.0):
     """One site (the main wreck, or a piece lying apart): returns (wreck parts, extra parts, instanced, ground objects).
     steel: [(node name, Mesh)] or (node name, Mesh, "loose") for scattered small things (sand drifts less against them)."""
     D = Dresser(zone, seed)
@@ -234,7 +235,7 @@ def dress_site(steel, muds, plain, zone, seed, kind, memorial=False, parent=None
     area = sum(_area(m) for m in steel_m)
     A = area / 1000.0                                         # thousands of m² of wreck surface
     # ── rust: rusticles and runs (deep wrecks are hung with them; shallow ones hardly) ──
-    dens = {"abyssal": 1.0, "bathyal": 0.5, "shelf": 0.06}[zone] * (0 if wood else 1)
+    dens = {"abyssal": 1.0, "bathyal": 0.5, "shelf": 0.06}[zone] * (0 if wood else rust)
     ice = [abyss.rusticle(1.0, 0.1, seed + 50 + k) for k in range(4)]
     flows = [abyss.rust_flow(1.0, 0.1, seed + 60 + k) for k in range(4)]
     for m in (steel_m if dens else []):
@@ -461,7 +462,7 @@ def dress_site(steel, muds, plain, zone, seed, kind, memorial=False, parent=None
         stones.v[:, 1] += hAt(stones.v[:, 0], stones.v[:, 2])
     for _, m, _ in plain:
         m.v[:, 1] += hAt(m.v[:, 0], m.v[:, 2]) * (m.v[:, 1] < 0.5)
-    if plain:                                 # small finds laid on the sediment: down onto it (or onto the wreck)
+    if plain and os.environ.get("SEA3D_NO_FIX") != "1":   # small finds laid on the sediment: down onto it (or onto the wreck)
         from fixkit import fix_meshes
         fix_meshes([m for _, m, k in plain if k not in DROP_KEYS], [sediment] + steel_m + ([stones] if len(stones.f) else []), settle=True)
     # ── light: ambient occlusion of the big pieces, and the sediment open and flat = as bright as the seabed ──
@@ -476,7 +477,7 @@ def dress_site(steel, muds, plain, zone, seed, kind, memorial=False, parent=None
 def _materials(wood=False):
     return {
         "steel": (material(rough=0.65, metal=0.2, tex=steel_textures(1024, 3.0, 23, wear=0.3), uv=("tri", 3.0), normal_scale=0.5) if wood == "alu"
-                  else material(rough=0.9, tex=planks_textures(1024, 4.0, 21, plank=0.3, length=7.0, along_u=True, wear=1.0), uv=("tri", 4.0), normal_scale=1.4)
+                  else material(rough=0.9, tex=planks_textures(1024, 4.0, 21, plank=0.3, length=7.0, along_u=True, wear=0.6), uv=("tri", 4.0), normal_scale=0.8)
                   if wood else material(rough=0.8, metal=0.05, tex=steel_textures(), uv=("tri", 7.2))),
         "rust": material(rough=0.95, tex=rust_textures(), uv=("tri", 1.5), normal_scale=1.6),
         "rock": material(rough=0.9, tex=rust_textures(512, 2.5, 11), uv=("tri", 2.5)),
@@ -490,24 +491,30 @@ def _materials(wood=False):
     }
 
 
-def dress_wreck(out, sites, depth, kind, seed, memorial=False, wood=False, life="normal", drift=1.0):
+def dress_wreck(out, sites, depth, kind, seed, memorial=False, wood=False, life="normal", drift=1.0, atlas=None, lighten=0.0, rust=1.0, scraps=2.2):
     """sites: [{"steel": [(node name, Mesh)], "mud": [Mesh], "plain": [(node name, Mesh, material key)],
     "piece": None | (node name, {"translation", "rotation"})}] — the first is the main wreck; a piece lying apart
     (more than 1 km, meta.json "pieces") is written as one node with its transform, its own sediment and life inside.
     wood: True for a wooden ship, "alu" for an aircraft (no rust either), False for steel.
-    drift: how much sediment piles against the wreck (1 = the usual for its depth; less where the hull lies exposed)."""
+    drift: how much sediment piles against the wreck (1 = the usual for its depth; less where the hull lies exposed).
+    lighten: metres the steel may move to do without triangles it does not need (tools/simplify.py), and coarser steps.
+    rust: how many hanging rusticles and runs (1 = the usual for its depth, 0 = none).
+    scraps: torn pieces smaller than this many metres that touch nothing at the end are taken away (tools/cleankit.py)."""
     zone = zone_of(depth)
     parts, INS = [], []
     from fixkit import fix_meshes
-    for s in sites:                           # first nothing floats: rust, sediment and growth then go where things lie
+    for s in (sites if os.environ.get("SEA3D_NO_FIX") != "1" else []):   # (SEA3D_NO_FIX=1: a quick look while modelling)
+        # first nothing floats: rust, sediment and growth then go where things lie
         # (the "mud" meshes only shape the sediment, they are not written: no support)
         fix_meshes([e[1] for e in s["steel"]] + [m for _, m, k in s.get("plain", []) if k not in DROP_KEYS], [],
                    settle=True, log=print)
     for k, s in enumerate(sites):
         piece = s.get("piece")
         sediment, stones, ins = dress_site(s["steel"], s.get("mud", []), s.get("plain", []), zone, seed + 1000 * k, kind,
-                                           memorial=memorial and k == 0, parent=piece[0] if piece else None, wood=wood, life=life, drift=drift)
+                                           memorial=memorial and k == 0, parent=piece[0] if piece else None, wood=wood, life=life, drift=drift, rust=rust)
         INS += ins
+        INS += [(n_, m_, "cargo", i_) for n_, m_, i_ in s.get("cargo", [])]          # props with baked detail, repeated (tools/cargokit.py)
+        INS += s.get("copies", [])                                                   # pieces repeated, with their own material (tools/woodkit.py)
         if piece:
             items = [(e[1], "steel") for e in s["steel"]] + [(m, key) for _, m, key in s.get("plain", [])]
             if len(stones.f):
@@ -520,18 +527,37 @@ def dress_wreck(out, sites, depth, kind, seed, memorial=False, wood=False, life=
             if len(stones.f):
                 parts.append(("stones", stones, "rock"))
             parts.append(("sediment", sediment, "sediment"))
-    tris, size = write_model(out, parts, _materials(wood), instanced=INS, fix=False)
+    mats = _materials(wood)
+    if atlas:
+        mats["cargo"] = material(rough=0.85, tex=dict(atlas, uvq=16384), normal_scale=1.0)
+    if lighten:
+        from simplify import simplify
+        parts = [(p[0], simplify(p[1], lighten if p[2] == "steel" else 0.05, 0.4), p[2]) if p[2] in ("steel", "sediment") else p for p in parts]
+    if wood:                                                         # its material is called what it is: Offlined paints rust on "steel"
+        nm = "wood" if wood is True else "alloy"; mats[nm] = mats.pop("steel"); W_ = lambda k: nm if k == "steel" else k
+        named = lambda: [(p[0], [(it[0], W_(it[1])) + tuple(it[2:]) for it in p[1]]) + tuple(p[2:]) if isinstance(p[1], list) else (p[0], p[1], W_(p[2])) + tuple(p[3:]) for p in parts]
+        INS = [(e[0], e[1], W_(e[2])) + tuple(e[3:]) for e in INS]
+        write = lambda: write_model(out, named(), mats, instanced=INS, fix=False, coarse=bool(lighten))
+    else:
+        write = lambda: write_model(out, parts, mats, instanced=INS, fix=False, coarse=bool(lighten))
+    tris, size = write()
+    if lighten and os.environ.get("SEA3D_NO_FIX") != "1":
+        from cleankit import clean
+        clean(out, parts, write, small=scraps, instanced=INS); size = out.stat().st_size
     print(f"{out}: {tris:,} triangles drawn ({len(INS)} instanced shapes), {size / 2**20:.2f} MB, zone {zone}")
     return tris, size
 
 
-def dress_built(out, parts, deck_colors=(), seed=12):
+def dress_built(out, parts, deck_colors=(), seed=12, instanced=(), atlas=None):
     """The ship as built: planked decks (faces of a deck colour that look up), clean plating, baked light.
     parts: [(node name, Mesh)] painted steel, or [(node name, Mesh, key)] with key "paint", "wood" (a planked hull),
-    "cloth" (sails), "rope" or "metal" (guns, fittings)."""
+    "cloth" (sails), "rope" or "metal" (guns, fittings). instanced, atlas: the fittings of tools/outfitkit.py."""
     parts = [p if len(p) == 3 else (p[0], p[1], "paint") for p in parts]
-    allm = [m for _, m, k in parts if k != "rope"]
+    allm = [m for _, m, k in parts if k not in ("rope", "cloth", "lamp")]
+    lit = [(m, m.c.copy()) for _, m, k in parts if k == "dry"]           # rooms with their lamps on: only a soft shade
     bake_ao(allm, occluders=[m for _, m, k in parts if k not in ("rope", "cloth")], ground=None, cell=0.5, rays=20, reach=10, strength=0.75)
+    for m, c in lit:
+        q = m.c.mean(1) / np.maximum(c.mean(1), 1e-3); m.c = c * (0.6 + 0.4 * np.clip(q / max(1e-3, np.percentile(q, 92)), 0, 1))[:, None]
     out_parts = []
     dc = [np.array(c) for c in deck_colors]
     for name, m, key in parts:
@@ -541,16 +567,20 @@ def dress_built(out, parts, deck_colors=(), seed=12):
             isdeck = np.zeros(len(m.f), bool)
             for c in dc:
                 rel = fc / np.maximum(fc.mean(1, keepdims=True), 1e-3) - c / max(c.mean(), 1e-3)    # same hue, any brightness (AO)
-                isdeck |= (np.abs(rel).max(1) < 0.12) & (fc.mean(1) > c.mean() * 0.4) & (fn[:, 1] > 0.7)
+                isdeck |= (np.abs(rel).max(1) < 0.12) & (fc.mean(1) > c.mean() * (0.12 if atlas else 0.4)) & (fn[:, 1] > 0.7)
             items = [(Mesh(m.v, m.f[~isdeck], m.c), key)]
             if isdeck.any():
                 items.append((Mesh(m.v, m.f[isdeck], m.c), "deck"))
             out_parts.append((name, items))
         else:
             out_parts.append((name, m, key))
-    keys = {k for _, _, k in parts}
+    keys = {k for _, _, k in parts} | {e[2] for e in instanced}
     mats = {"paint": material(rough=0.6, metal=0.05, tex=steel_textures(1024, 7.2, seed, wear=0.15), uv=("tri", 7.2), normal_scale=0.6),
             "deck": material(rough=0.75, tex=planks_textures(), uv=("xz", 4.0))}
+    if "lamp" in keys:                                                   # lamps that are on (the viewer makes them shine)
+        mats["lamp"] = material(rough=0.4)
+    if "dry" in keys:
+        mats["dry"] = material(rough=0.6)
     if "wood" in keys:
         mats["wood"] = material(rough=0.7, tex=planks_textures(1024, 4.0, seed + 3, plank=0.28, length=7.0, along_u=True), uv=("tri", 4.0), normal_scale=1.2)
     if "cloth" in keys:
@@ -559,6 +589,8 @@ def dress_built(out, parts, deck_colors=(), seed=12):
         mats["rope"] = material(rough=0.95)
     if "metal" in keys:
         mats["metal"] = material(rough=0.4, metal=0.6)
-    tris, size = write_model(out, out_parts, mats)
+    if atlas:
+        mats["cargo"] = material(rough=0.7, tex=dict(atlas, uvq=16384), normal_scale=1.0)
+    tris, size = write_model(out, out_parts, mats, instanced=instanced)
     print(f"{out}: {tris:,} triangles, {size / 2**20:.2f} MB")
     return tris, size

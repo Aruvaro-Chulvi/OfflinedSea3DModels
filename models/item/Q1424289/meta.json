@@ -1,31 +1,39 @@
 {
-  "id": "Q1424289",
-  "kind": "item",
-  "name": "SS Yongala",
-  "state": "intact",
-  "heading": 347,
-  "depth": -29,
-  "authors": [
-    {
-      "name": "Álvaro C. Chulvi",
-      "url": "https://github.com/Aruvaro-Chulvi"
-    }
-  ],
-  "license": "CC-BY-4.0",
-  "sources": [
-    {
-      "title": "SS Yongala — Armstrong Whitworth 1903: length 106.7 m, beam 13.8 m, depth 8.3 m, single screw; the wreck on her starboard side listing 60-70°, bow on 347°, seabed about 30 m, upper parts at 16 m; superstructure intact, ventilators and railings collapsed, sand scoured from the starboard side",
-      "url": "https://en.wikipedia.org/wiki/SS_Yongala"
-    },
-    {
-      "title": "Yongala Dive — history of the wreck: on her starboard side, 14 m on top, 28 m on the sand, 109 m long, coral encrusted",
-      "url": "https://www.yongaladive.com.au/ss-yongala-history"
-    },
-    {
-      "title": "Yongala Dive — marine life on the wreck (Queensland groper at the bow, giant trevally, Maori wrasse, rays, turtles, sea snakes)",
-      "url": "https://www.yongaladive.com.au/marine-life"
-    }
-  ],
-  "triangles": 37304,
-  "notes": "Built by code (model_sources/Q1424289_yongala.py, tools/meshkit.py, tools/dresskit.py) with AI assistance. The hull whole, on her starboard side at 65° (published: 60-70°), bow on 347°; the saloon and boat-deck houses, bridge and davits still in place, the hatches open with general cargo (crates, casks, bales); the ventilators and railings collapsed onto the sand with some crates; single propeller and rudder. The funnel and the masts are not described in the sources: here they have fallen and lie on the sand. She is a protected site and the grave of 122 people. Colours and the exact layout of the superstructure are approximate. model_built.glb: the ship as she sailed (1903-1911). No marine life in the model: Offlined draws the living things itself."
+ "id": "Q1424289",
+ "kind": "item",
+ "name": "SS Yongala",
+ "state": "intact",
+ "heading": 347,
+ "depth": -30,
+ "authors": [
+  {
+   "name": "Álvaro C. Chulvi",
+   "url": "https://github.com/Aruvaro-Chulvi"
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "sources": [
+  {
+   "title": "Wikipedia — SS Yongala: 106.7 x 13.8 x 8.3 m, 1903, triple-expansion engine, five boilers, one screw; on her starboard side at 60-70°, bow on 347°, upper parts at 16 m, seabed about 30 m; 122 dead; penetration prohibited",
+   "url": "https://en.wikipedia.org/wiki/SS_Yongala"
+  },
+  {
+   "title": "Queensland Museum — SS Yongala: the superstructure long gone, the effects of cyclone Yasi (2011)",
+   "url": "https://museum.qld.gov.au/learn-and-discover/online-exhibitions/ss-yongala"
+  },
+  {
+   "title": "Queensland Museum on Google Arts & Culture — SS Yongala, a tale of two cyclones: the bow twisted and laid flat, the plates over the engine torn away, cylinder heads exposed, rudder and shaft visible without the propeller",
+   "url": "https://artsandculture.google.com/story/ss-yongala-a-tale-of-two-cyclones/AAJCp2iv30yYIg"
+  },
+  {
+   "title": "Divernet — SS Yongala, from wreckage to marine wonderland",
+   "url": "https://divernet.com/world-dives/ss-yongala-from-wreckage-to-marine-wonderland/"
+  },
+  {
+   "title": "Yongala Dive — history of the wreck: 14 m on top, 28 m on the sand",
+   "url": "https://www.yongaladive.com.au/ss-yongala-history"
+  }
+ ],
+ "triangles": 63040,
+ "notes": "Built by code (model_sources/Q1424289_yongala.py and Q1424289_ship.py, tools/yardkit.py, tools/hullkit.py, tools/dresskit.py) with AI assistance. She is a protected site and the grave of 122 people: divers may not go in, and nothing of those aboard is shown. The hull whole on her starboard side at 65°, bow on 347°, the bow twisted over, the houses gone to stumps, the plates over the engine torn away and the cylinder heads in the open; rudder and shaft without the propeller. Reconstruction, not a survey: everything inside, the foremast still reaching out, the funnel and after mast on the sand (the sources only say the funnel is lost), the extent of the damage and the place of everything loose. Colours are approximate. model_built.glb: the ship after photographs in port (1903-1911). No visible marine life of its own: Offlined draws the living things."
 }

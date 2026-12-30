@@ -227,6 +227,10 @@ def fix_meshes(objects, ground=(), settle=True, log=None, reach=None):
                 if DEBUG and level:
                     print("  decal subdivided", level, "x:", len(fl), "->", len(faces), "faces at", np.round(V[np.unique(F[faces])].mean(0), 1))
                 break
+            far = dm[np.arange(len(P)), j]; far = float(np.where(np.isfinite(far), far, d.min(1)).max())    # the next points lie
+            e = V[F[faces]]; e = float(np.linalg.norm(e - np.roll(e, 1, 1), axis=-1).max())                  # inside these faces:
+            k = d.min(0) <= 3.5 * far + 1.25 * e + 0.1                                                       # what is too far to be
+            cand, facing, A_, B_, C_ = cand[k], facing[k], A_[k], B_[k], C_[k]                               # their nearest is out
             badf = faces[bad]
             V, F, C, vm, newf = _subdivide(V, F, C, vm, badf)
             fm = np.concatenate([fm, np.repeat(fm[badf], 4)])
@@ -292,13 +296,19 @@ def fix_meshes(objects, ground=(), settle=True, log=None, reach=None):
                 lo, hi = P.min(0), P.max(0)
                 if lo[1] <= 0.02 and settle is True:
                     continue                                    # on (or in) the seabed
+                own = np.zeros(len(F), bool); own[fl] = True
+                close = grid.query(lo - 0.15, hi + 0.15)            # first a short look: most pieces already touch something
+                if close is not None:
+                    close = close[~own[close] & ~gone_m[close]]
+                    close = close[np.all((T[close].max(1) >= lo - 0.15) & (T[close].min(1) <= hi + 0.15), axis=1)]
+                    if len(close) and piece_gap(V, F, T, fl, close, rng, quick=True)[0] <= TOUCH:
+                        continue
                 cand = grid.query(lo - near_reach, hi + near_reach)
                 if cand is None:
                     continue
-                own = np.zeros(len(F), bool); own[fl] = True
                 cand = np.union1d(cand, moved)
                 cand = cand[~own[cand] & ~gone_m[cand]]
-                gap, _ = piece_gap(V, F, T, fl, cand, rng)
+                gap, _ = piece_gap(V, F, T, fl, cand, rng, quick=True)
                 if WATCH is not None and np.linalg.norm(P.mean(0) - WATCH) < 3:
                     print("  WATCH-settle pass", pass_, np.round(P.mean(0), 2), np.round(np.ptp(P, 0), 2), "gap", gap, "faces", len(fl))
                 if gap <= TOUCH:

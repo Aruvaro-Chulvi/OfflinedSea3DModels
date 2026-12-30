@@ -1,40 +1,44 @@
 {
-  "id": "Q596282",
-  "kind": "item",
-  "name": "HMS Hermes",
-  "state": "intact",
-  "heading": 0,
-  "position": {
-    "lat": 7.583,
-    "lon": 82.083,
-    "source": "https://nsd.ccf.gov.lk/shipwrecks/slebattm21"
+ "id": "Q596282",
+ "kind": "item",
+ "name": "HMS Hermes",
+ "state": "intact",
+ "heading": 0,
+ "position": {
+  "lat": 7.72,
+  "lon": 81.8565,
+  "source": "https://shipwrecks.navy.lk/view-journal.php?id=19"
+ },
+ "depth": -52,
+ "authors": [
+  {
+   "name": "Álvaro C. Chulvi",
+   "url": "https://github.com/Aruvaro-Chulvi"
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "sources": [
+  {
+   "title": "HMS Hermes (95) — the first purpose-built aircraft carrier, 1924, 182.9 m; sunk by Japanese aircraft on 9 April 1942 off Batticaloa",
+   "url": "https://en.wikipedia.org/wiki/HMS_Hermes_(95)"
   },
-  "depth": -52,
-  "authors": [
-    {
-      "name": "Álvaro C. Chulvi",
-      "url": "https://github.com/Aruvaro-Chulvi"
-    }
-  ],
-  "license": "CC-BY-4.0",
-  "sources": [
-    {
-      "title": "HMS Hermes (95) — the first purpose-built aircraft carrier, 1924, 182.9 m; sunk by Japanese aircraft on 9 April 1942 off Batticaloa",
-      "url": "https://en.wikipedia.org/wiki/HMS_Hermes_(95)"
-    },
-    {
-      "title": "Sri Lanka national shipwreck register — HMS Hermes: 40-53 m, technical diving",
-      "url": "https://nsd.ccf.gov.lk/shipwrecks/slebattm21"
-    },
-    {
-      "title": "PADI Pros blog — HMS Hermes: on her port side at about 52 m, the control tower nearly intact",
-      "url": "https://pros-blog.padi.com/?p=137745"
-    },
-    {
-      "title": "Sri Lanka Navy — tribute to HMS Hermes: about 55 m, some 8 nautical miles off Batticaloa, largely intact",
-      "url": "https://shipwrecks.navy.lk/view-journal.php?id=19"
-    }
-  ],
-  "triangles": 44113,
-  "notes": "Built by code (model_sources/Q596282_hms_hermes.py, tools/meshkit.py, tools/dresskit.py) with AI assistance. On her port side at about 52 m, largely intact: the enclosed bow, the hangar, the flight deck torn and holed by the bombs, the island with its tripod and funnel, the 5.5-inch guns in their sponsons, twin screws; plates from the flight deck on the bottom. A war grave (307 men). The list, the heading (not published: 0), the bomb damage in detail and the colours are approximate. model_built.glb: the carrier as she sailed in 1942. No marine life in the model: Offlined draws the living things itself."
+  {
+   "title": "Sri Lanka national shipwreck register — HMS Hermes: 40-53 m, technical diving",
+   "url": "https://nsd.ccf.gov.lk/shipwrecks/slebattm21"
+  },
+  {
+   "title": "PADI Pros blog — HMS Hermes: on her port side at about 52 m, the control tower nearly intact",
+   "url": "https://pros-blog.padi.com/?p=137745"
+  },
+  {
+   "title": "Sri Lanka Navy — tribute to HMS Hermes: about 55 m, some 8 nautical miles off Batticaloa, largely intact",
+   "url": "https://shipwrecks.navy.lk/view-journal.php?id=19"
+  },
+  {
+   "title": "Wikimedia Commons — HMS Hermes (95), photographs",
+   "url": "https://commons.wikimedia.org/wiki/Category:HMS_Hermes_(95)"
+  }
+ ],
+ "triangles": 115190,
+ "notes": "Built by code (model_sources/Q596282_hms_hermes.py, model_sources/Q596282_ship.py, tools/carrierkit.py, tools/warkit.py, tools/yardkit.py, tools/dresskit.py) with AI assistance. A war grave (307 died). On her port side off Batticaloa at about 52 m: the flight deck and hangar fallen in, bomb holes in the upper (starboard) side, the island with its tripod and foretop broken off on the sand, 5.5-inch guns in their casemates, the starboard screw at the stern and a spare one on the sand. The position is approximate: some 8 nautical miles off Batticaloa, where the bottom is as deep as reported. Accounts of how she lies do not fully agree. The openings and holes, the exact place of each piece, the heading (0) and everything inside not named here are approximate or a reconstruction. model_built.glb: the carrier as in 1940. No marine life in the model: Offlined draws the living things itself."
 }

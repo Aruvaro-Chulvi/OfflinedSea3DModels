@@ -1,35 +1,39 @@
 {
-  "id": "Q20181784",
-  "kind": "item",
-  "name": "Giannis D",
-  "state": "broken",
-  "heading": 0,
-  "depth": -22,
-  "authors": [
-    {
-      "name": "Álvaro C. Chulvi",
-      "url": "https://github.com/Aruvaro-Chulvi"
-    }
-  ],
-  "license": "CC-BY-4.0",
-  "sources": [
-    {
-      "title": "Duikersgids — Abu Nuhas (Giannis D): the bow in about 10 m, the stern down to about 25 m",
-      "url": "https://www.duikersgids.nl/en/abu-nuhas-giannis-d"
-    },
-    {
-      "title": "Wrecks and Reefs — Giannis D: three sections (bow, amidships, stern) more or less parallel to the reef; the stern on its port side",
-      "url": "https://wrecksandreefs.com/giannisd.htm"
-    },
-    {
-      "title": "Yumping — The Giannis D: loaded with timber, ran onto the north-west corner of Sha'ab Abu Nuhas on 19 April 1983",
-      "url": "https://www.yumping.com/en/adventure-sports-news/the-giannis-d--c372"
-    },
-    {
-      "title": "Dive Site Directory — Giannis D: the propeller on the seabed near 30 m",
-      "url": "https://divesitedirectory.co.uk/dive_site_red_sea_north_hurghada_wreck_giannis_d.html"
-    }
-  ],
-  "triangles": 36944,
-  "notes": "Built by code (model_sources/Q20181784_giannis_d.py, tools/meshkit.py, tools/dresskit.py) with AI assistance. Three sections lying roughly in line: the bow (a little over to port, a derrick post standing), the middle broken down and flattened with her timber cargo strewn about, the stern section on its port side with the accommodation, the funnel with its D, the propeller and rudder. The real pieces lie from about 10 to 30 m on the reef slope; on Offlined's flat seabed they lie at the mean depth. Heading (not published: 0), the angles of the pieces and the colours are approximate. model_built.glb: the ship as she sailed in 1983. No marine life in the model: Offlined draws the living things itself."
+ "id": "Q20181784",
+ "kind": "item",
+ "name": "Giannis D",
+ "state": "broken",
+ "heading": 0,
+ "depth": -25,
+ "authors": [
+  {
+   "name": "Álvaro C. Chulvi",
+   "url": "https://github.com/Aruvaro-Chulvi"
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "sources": [
+  {
+   "title": "CDWS — Giannis D: 99.5 x 16 m, 2,932 t, 1969; three pieces; the stern leaning about 45° to port in 24 m, the A-frame before the bridge, the funnel and the engine-room skylight, the bow on its port side with the mast parallel to the seabed",
+   "url": "https://cdws.travel/wreck-diving/giannis-d"
+  },
+  {
+   "title": "Deep Blue Diver — The wrecks of Sha'ab Abu Nuhas: the ship at sea about 1980, the wreck over the years, bridge, engine room, winches (photographs); the H-post fallen by June 2021",
+   "url": "https://deepbluediver.uk/the-wrecks-of-shaab-abu-nuhas/"
+  },
+  {
+   "title": "Grafas Diving — M/V Giannis D: two holds forward, bridge and engine room aft; the large D on the funnel",
+   "url": "https://www.grafasdiving.gr/en/shipwrecks/mv-giannis-d/"
+  },
+  {
+   "title": "Tecline — Dive safari guide: Giannis D (engine room, workshop, the way in and out)",
+   "url": "https://teclinediving.eu/?p=5653"
+  },
+  {
+   "title": "Wrecks and Reefs — Giannis D: three sections more or less parallel to the reef; the stern on its port side",
+   "url": "https://wrecksandreefs.com/giannisd.htm"
+  }
+ ],
+ "triangles": 67360,
+ "notes": "Built by code (model_sources/Q20181784_giannis_d.py and Q20181784_ship.py, tools/hullkit.py, tools/dresskit.py) with AI assistance; fittings with their detail baked in Blender for the Zenobia (tools/blender/zenobia_props.py). Three pieces: the bow on its port side, its mast stretched out parallel to the sand; amidships fallen open, the sides laid out, the thick mast and its house across the bottom, her cargo of sawn timber about; the stern leaning 46° to port, with the goalpost, the bridge, the funnel with its D, screw and rudder. The bridge, the accommodation and the engine room can be explored. After published photographs and descriptions. Reconstruction, not a survey: the heights of the decks, the plan of the rooms, the engine and its platforms, where the hull parted, the distance between the pieces and the place of everything loose. The goalpost is shown standing and shortened, as before it fell (about 2021). The real pieces lie on a slope from about 10 m (bow) to 24-28 m (stern); on Offlined's flat seabed all lie at 25 m. Heading (not published: 0) and colours are approximate. model_built.glb: the ship as she sailed about 1980. No visible marine life of its own: Offlined draws the living things."
 }

@@ -1,35 +1,39 @@
 {
-  "id": "Q3273207",
-  "kind": "item",
-  "name": "MV Bianca C",
-  "state": "broken",
-  "heading": 0,
-  "depth": -50,
-  "authors": [
-    {
-      "name": "Álvaro C. Chulvi",
-      "url": "https://github.com/Aruvaro-Chulvi"
-    }
-  ],
-  "license": "CC-BY-4.0",
-  "sources": [
-    {
-      "title": "Scuba Diving — History of Grenada's Bianca C shipwreck: upright off Pink Gin Beach, about 50 m to the bottom, the pools at about 130 ft",
-      "url": "https://www.scubadiving.com/history-grenadas-bianca-c-shipwreck"
-    },
-    {
-      "title": "Divernet — Mark Evans, Grenada's 'Titanic of the Caribbean': most of the starboard side collapsed onto the seabed, the masts toppled, the superstructure partly fallen in",
-      "url": "https://divernet.com/world-dives/mark-evans-grenadas-titanic-of-the-caribbean-the-bianca-c/"
-    },
-    {
-      "title": "Advanced Diver Magazine — the Bianca C: on her keel at 167 ft, the fantail broken away, superstructure plates scattered",
-      "url": "https://advanceddivermagazine.com/articles/biancac/biancac.html"
-    },
-    {
-      "title": "NUMA — Unlucky lady of Grenada",
-      "url": "https://numa.net/?p=1801"
-    }
-  ],
-  "triangles": 61680,
-  "notes": "Built by code (model_sources/Q3273207_bianca_c.py, tools/meshkit.py, tools/dresskit.py) with AI assistance. Upright on her keel at about 50 m: the bow and the fire-gutted superstructure, partly fallen in, the funnel with the Costa C, the two pools on the after decks; most of the starboard side collapsed outwards onto the seabed; the fantail broken away and lying a little apart; the masts toppled; plates from the superstructure strewn about. Heading (not published: 0), the colours and the extent of the collapse are approximate. model_built.glb: the liner as she sailed in 1961. No marine life in the model: Offlined draws the living things itself."
+ "id": "Q3273207",
+ "kind": "item",
+ "name": "MV Bianca C",
+ "state": "broken",
+ "heading": 0,
+ "depth": -50,
+ "authors": [
+  {
+   "name": "Álvaro C. Chulvi",
+   "url": "https://github.com/Aruvaro-Chulvi"
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "sources": [
+  {
+   "title": "Scuba Diving — History of Grenada's Bianca C shipwreck: upright off Pink Gin Beach, about 50 m to the bottom, the pools at about 130 ft",
+   "url": "https://www.scubadiving.com/history-grenadas-bianca-c-shipwreck"
+  },
+  {
+   "title": "Divernet — Mark Evans, Grenada's 'Titanic of the Caribbean': most of the starboard side collapsed onto the seabed, the masts toppled, the superstructure partly fallen in",
+   "url": "https://divernet.com/world-dives/mark-evans-grenadas-titanic-of-the-caribbean-the-bianca-c/"
+  },
+  {
+   "title": "Advanced Diver Magazine — the Bianca C: on her keel at 167 ft, the fantail broken away, superstructure plates scattered",
+   "url": "https://advanceddivermagazine.com/articles/biancac/biancac.html"
+  },
+  {
+   "title": "NUMA — Unlucky lady of Grenada",
+   "url": "https://numa.net/?p=1801"
+  },
+  {
+   "title": "Dive Magazine / Divernet — Bianca C",
+   "url": "https://divernet.com/world-dives/bianca-c-at-grenada-dive-fest/"
+  }
+ ],
+ "triangles": 143124,
+ "notes": "Built by code (model_sources/Q3273207_bianca_c.py, model_sources/Q3273207_ship.py, tools/merchantkit.py, tools/warkit.py, tools/yardkit.py, tools/dresskit.py) with AI assistance. On her keel in some 50 m, the after third torn away in 1992 and lying apart; most of the starboard side fallen onto the bottom, masts and funnel down, the decks open and giving way, the pools aft, the screws salvaged in the 1970s. One man died in the fire. The position in Offlined is moved some 400 m to where the relief has that depth. The openings and holes, the exact place of each piece, the heading (0) and everything inside not named here are approximate or a reconstruction. model_built.glb: the liner in 1961 No marine life in the model: Offlined draws the living things itself."
 }

@@ -178,10 +178,14 @@ def check_folder(d: Path, catalog: dict, errors: list, warnings: list):
                 if "heading" in pc and not (isinstance(pc["heading"], (int, float)) and 0 <= pc["heading"] < 360):
                     err(f"pieces.{nm}.heading must be 0-359")
     if "hole" in m:
-        h = m["hole"]
-        if not (isinstance(h, dict) and isinstance(h.get("r"), (int, float)) and h["r"] > 0
-                and isinstance(h.get("floor"), (int, float)) and h["floor"] < 0):
-            err("hole: {r: radius in m (> 0), floor: depth of the floor below the origin in m (< 0)}")
+        for h in m["hole"] if isinstance(m["hole"], list) else [m["hole"]]:
+            if not (isinstance(h, dict) and isinstance(h.get("r"), (int, float)) and h["r"] > 0
+                    and isinstance(h.get("floor"), (int, float)) and h["floor"] < 0):
+                err("hole: {r: radius in m (> 0), floor: depth of the floor below the origin in m (< 0), x, z: its centre (0, 0)}, or a list of them")
+    if "vents" in m:
+        v = m["vents"]
+        if not (isinstance(v, dict) and isinstance(v.get("at"), list) and 0 < len(v["at"]) <= 40 and all(len(p) == 3 for p in v["at"])):
+            err("vents: {at: [[x, y, z] in m, up to 40], white: bool, scale: size of the plume in m}")
     for f in ("model.glb", "model_built.glb"):
         if (d / f).exists():
             info = check_glb(d / f, kind, err, warn)

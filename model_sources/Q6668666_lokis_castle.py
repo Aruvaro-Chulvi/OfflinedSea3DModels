@@ -1,20 +1,12 @@
 """
-Loki's Castle (Q6668666) — the black-smoker vent field on the Arctic Mid-Ocean Ridge, built by code.
-
-Author: Álvaro C. Chulvi (with AI assistance). Licence of the resulting model: CC BY 4.0.
-
-The place, after the published descriptions (Pedersen et al. 2010, Nature Communications, and later work): found
-in July 2008 at about 73°30' N, 8° E, where the Mohns and Knipovich ridges meet, at about 2,350 m. Two large mounds
-of sulphide (western and eastern), 150-250 m across at the base, carry four active black-smoker chimneys up to
-13 m tall in two vent sites about 150 m apart, venting fluid at 310-320 °C. The mound is crusted with dense fields
-of thin siboglinid tubeworms (Sclerolinum contortum), with crusts of tube-dwelling polychaetes at the diffuse
-vents and white bacterial mats on the chimneys. Named for its castle-like shape and for the trickster god.
-Here one mound is drawn, about 200 m across; the shape of the mound and of each chimney is approximate.
+Loki's Castle (Arctic mid-ocean ridge): one of its two mounds of sulphides, some 180 m across and 25 m high, with four black smokers up to
+13 m tall in full flow, dead and fallen chimneys, crusts of rust and pale mats, and low chimneys of barite on its flank. The shape of the
+mound and of each chimney is approximate.
 
     python model_sources/Q6668666_lokis_castle.py   -> models/item/Q6668666/model.glb
 """
-from __future__ import annotations
 
+import json
 import math
 import sys
 from pathlib import Path
@@ -23,98 +15,20 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from meshkit import Mesh, merge, cyl, lathe, grid, crumple, sstep, fbm  # noqa: E402
-from scenekit import material, rust_textures, seabed_textures, bake_ao, instances, write_model  # noqa: E402
-import abyss  # noqa: E402
+from stonekit import *  # noqa: E402,F403
+from reliefkit import *  # noqa: E402,F403
 
-rng = np.random.default_rng(2008)
-WHITE, CREAM, GREY = np.array([0.82, 0.8, 0.74]), np.array([0.2, 0.17, 0.15]), np.array([0.32, 0.25, 0.2])   # bacterial white, sulphide black, rust-brown
+OUT = ROOT / "models" / "item" / "Q6668666"
+def meta(**k): f = OUT / "meta.json"; m = json.loads(f.read_text("utf8")); m.update(k); f.write_bytes(json.dumps(m, ensure_ascii=False, indent=1).encode("utf8"))
 
-
-def chimney(h, r, seed, active=True, spires=0):
-    """A sulphide chimney: a knobbly black column with beehive ledges, dusted white by bacteria near the top."""
-    rr = np.random.default_rng(seed)
-    n = max(6, int(h / 1.5))
-    prof = []
-    for k in range(n + 1):
-        t = k / n
-        rad = r * (1 - 0.82 * t ** 0.8) * (0.85 + 0.3 * rr.random())
-        prof.append((max(rad, 0.15), h * t))
-    prof.append((0.05, h + 0.3))
-    m = lathe(prof, WHITE, seg=14)
-    crumple(m, r * 0.18, 0.4 / max(r, 0.5), seed)
-    P = [m]
-    for k in range(int(h / 6)):                                               # flanges: ledges growing out of the sides
-        y = rr.uniform(0.15, 0.85) * h
-        ro = r * (1 - 0.8 * (y / h) ** 0.8)
-        fl = cyl(ro + rr.uniform(0.6, 2.2), ro * 0.9, 0.35, WHITE, seg=12).T(0, y, 0)
-        crumple(fl, 0.25, 0.8, seed + 50 + k)
-        P.append(fl.T(rr.normal(0, 0.3), 0, rr.normal(0, 0.3)))
-    for k in range(spires):                                                   # spires on a big base
-        a = rr.uniform(0, 6.28); d = r * rr.uniform(0.3, 0.6)
-        P.append(chimney(h * rr.uniform(0.35, 0.6), r * 0.35, seed + 100 + k, active).T(math.cos(a) * d, h * rr.uniform(0.25, 0.45), math.sin(a) * d))
-    out = merge(P)
-    tone = fbm(out.v, 0.25, seed + 7)
-    base = (CREAM if active else GREY)
-    out.c = np.clip(base[None] * (0.8 + 0.4 * tone[:, None]) + (WHITE - base)[None] * (sstep(0.6, 0.85, fbm(out.v, 0.6, seed + 9)) * 0.7)[:, None], 0, 1)
-    return out
-
-
-def terrace():
-    """The sulphide mound: a broad hill about 200 m across and some 25 m high, flat-topped, its flanks rubbly."""
-    def h(X, Z):
-        P3 = np.stack([X.ravel(), np.zeros(X.size), Z.ravel()], 1)
-        d = np.hypot(X, Z * 1.15)
-        dome = 25.0 * sstep(105, 40, d)
-        return dome + 3.0 * (fbm(P3, 0.03, 3, 4).reshape(X.shape) - 0.5) + 1.2 * (fbm(P3, 0.15, 4, 3).reshape(X.shape) - 0.5) - 0.4
-    g = grid(-130, 130, -130, 130, 110, 110, h, (0.3, 0.26, 0.22))
-    t = fbm(g.v, 0.05, 9)
-    rusty = sstep(0.5, 0.75, fbm(g.v, 0.03, 10))
-    g.c = np.clip(np.array([0.25, 0.22, 0.19])[None] * (0.8 + 0.4 * t[:, None]) * (1 - rusty[:, None]) + np.array([0.45, 0.28, 0.15])[None] * rusty[:, None], 0, 1)
-    g.f = g.f[g.v[g.f][:, :, 1].max(axis=1) > -0.2]
-    return g
-
-
-ground = terrace()
-
-
-def ground_y(x, z):
-    d = math.hypot(x, z * 1.15)
-    return 25.0 * float(sstep(105, 40, d)) - 0.8
-
-
-towers = []
-for site, (cx, cz) in enumerate(((-30.0, -20.0), (40.0, 25.0))):            # two vent sites about 150 m apart... here on one mound
-    for k in range(2):                                                        # two big active black smokers at each
-        x, z = cx + rng.normal(0, 6), cz + rng.normal(0, 6)
-        towers.append(chimney(rng.uniform(9, 13), rng.uniform(1.6, 2.4), 10 * site + k, True, spires=2).T(x, ground_y(x, z), z))
-    for k in range(10):                                                       # and smaller, extinct or diffuse ones about them
-        x, z = cx + rng.normal(0, 18), cz + rng.normal(0, 18)
-        towers.append(chimney(rng.uniform(1.5, 6), rng.uniform(0.4, 1.0), 100 + 20 * site + k, rng.random() < 0.4).T(x, ground_y(x, z), z))
-rock = merge(towers)
-bake_ao([rock, ground], occluders=[rock, ground], ground=None, cell=1.0, rays=18, reach=12, strength=0.7)
-
-# life: snails and amphipods on the active white surfaces, bacterial films, a few fish
-r = np.random.default_rng(7)
-INS = []
-tuft = merge([cyl(0.006, 0.004, 0.25 + 0.05 * k, (0.75, 0.68, 0.55), seg=3, caps=False).R(0.15 * math.cos(k), 0, 0.15 * math.sin(k)).T(0.03 * math.cos(2 * k), 0, 0.03 * math.sin(2 * k)) for k in range(9)])
-pts = abyss.sample_surface(ground, 2500, lambda fn: fn[:, 1] > 0.6, r)
-pts = [p for p in pts if p[0][1] > 15.0]                                    # the tubeworm fields on top of the mound
-if pts:
-    INS.append(("tubeworms", tuft, "life", instances(np.array([p for p, _ in pts]), np.array([n for _, n in pts]), scale=r.uniform(0.8, 1.8, len(pts)))))
-mat = abyss.blob(1.0, (0.9, 0.88, 0.8), 5, sub=1, amp=0.2)
-mat.v[:, 1] *= 0.04
-pts = abyss.sample_surface(ground, 3000, lambda fn: fn[:, 1] > 0.6, r)
-pts = [p for p in pts if min(math.hypot(p[0][0] + 30, p[0][2] + 20), math.hypot(p[0][0] - 40, p[0][2] - 25)) < 22][:140]   # mats about the vents
-if pts:
-    INS.append(("bacterial_mats", mat, "life", instances(np.array([p for p, _ in pts]) + [0, 0.02, 0], np.array([n for _, n in pts]), scale=r.uniform(0.6, 2.2, len(pts)))))
-fish = abyss.fish(0.5, (0.45, 0.3, 0.25))
-fp = np.c_[r.normal(0, 60, 6), r.uniform(28, 40, 6), r.normal(0, 60, 6)]
-INS.append(("fish", fish, "life", instances(fp, yaw=r.uniform(0, 6.28, 6), scale=r.uniform(0.8, 1.4, 6))))
-
-out = ROOT / "models" / "item" / "Q6668666" / "model.glb"
-out.parent.mkdir(parents=True, exist_ok=True)
-mats = {"rock": material(rough=0.95),
-        "ground": material(rough=1.0), "life": material(rough=0.6)}
-tris, size = write_model(out, [("chimneys", rock, "rock"), ("mound", ground, "ground")], mats, instanced=INS)
-print(f"{out}: {tris:,} triangles, {size / 2**20:.2f} MB")
+S = Site(6668); r = S.r
+def hill(x, z): p = np.c_[x, 0 * x, z]; R = np.hypot(x * 0.9, z * 1.08); return 23 * np.exp(-(R / 37) ** 2.2) + 5 * np.exp(-((x + 40) ** 2 + (z - 24) ** 2) / 320) + (5.0 * (fbm(p, 0.045, 5, 4) - 0.45) + 1.4 * (0.5 - np.abs(noise3(p, 0.13, 6) * 2 - 1))) * sstep(94, 62, R) - 0.5 * sstep(78, 98, R)
+M = mound(hill, 104, 1.25, (0.27, 0.23, 0.2)); S.add("mound", stained(M, 7, [(0.42, 0.26, 0.14), (0.55, 0.4, 0.2), (0.72, 0.71, 0.66)], 0.05, ((0.45, 0.6), (0.6, 0.7), (0.66, 0.73))), "rock")
+y0 = lambda x, z: float(hill(np.array([float(x)]), np.array([float(z)]))[0]); V = []; T = ((2, 0, 13.0, 1.7, 7), (-7.5, 6, 9.5, 1.4, 6), (9, 8.5, 8.0, 1.2, 5), (-3, -11, 11.0, 1.5, 6))
+for i, (x, z, h, R, n) in enumerate(T): m, t = chimney(h, R, "sulphide", 11 + i, h / 88, n, 0.045); b = y0(x, z) - 0.35; m.T(x, b, z); S.add("main" if i == 0 else f"smoker_{i}", m, "rock"); V += [[round(float(q), 2) for q in p + (x, b, z)] for p in t[:3 if i == 0 else 2]]
+for k in range(4): S.shape(f"chimneys_{k}", chimney((5.0, 3.4, 2.2, 1.3)[k], (0.75, 0.6, 0.45, 0.32)[k], "sulphide", 30 + k, (0.15, 0.11, 0.085, 0.06)[k], 4, 0.08)[0], "rock")
+for k in range(3): m = chimney((0.9, 0.65, 0.4)[k], (0.16, 0.13, 0.1)[k], "carbonate", 50 + k, (0.03, 0.025, 0.018)[k], 3, 0.08)[0]; m.c = m.c * (1.0, 0.96, 0.86); S.shape(f"barite_chimneys_{k}", m, "rock"); S.shape(f"sulphide_blocks_{k}", block((1.5, 0.8, 0.45)[k], (0.3, 0.22, 0.16), 60 + k, 0.75), "rock")
+for k in range(130): a, R = r.uniform(0, 6.283), abs(r.normal(0, 21)) + 4; x, z = R * math.sin(a), R * math.cos(a); down = r.random() < 0.28; S.put(f"chimneys_{int(r.choice(4, p=(0.16, 0.24, 0.3, 0.3)))}", x, z, y0(x, z) + (0.35 if down else -0.12), rx=1.45 if down else r.normal(0, 0.06), s=r.uniform(0.6, 1.3), on=False)
+for k in range(110): x, z = 52 + r.normal(0, 7), -14 + r.normal(0, 7); S.put(f"barite_chimneys_{r.integers(3)}", x, z, y0(x, z) - 0.03, s=r.uniform(0.7, 1.4), on=False)
+for k in range(520): a, R = r.uniform(0, 6.283), 84 * math.sqrt(r.random()); x, z = R * math.sin(a), R * math.cos(a); S.put(f"sulphide_blocks_{int(r.choice(3, p=(0.2, 0.35, 0.45)))}", x, z, y0(x, z), rx=r.normal(0, 0.4), s=r.uniform(0.5, 1.5), on=False)
+S.write(OUT / "model.glb", -2350, sand=False, lighten=0.04); meta(vents={"at": V, "white": False, "scale": 55})

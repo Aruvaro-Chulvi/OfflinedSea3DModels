@@ -1,31 +1,227 @@
 {
-  "id": "Q1513696",
-  "kind": "item",
-  "name": "Kolumbo hydrothermal field",
-  "state": "intact",
-  "heading": 0,
-  "depth": -500,
-  "authors": [
-    {
-      "name": "Álvaro C. Chulvi",
-      "url": "https://github.com/Aruvaro-Chulvi"
-    }
+ "id": "Q1513696",
+ "kind": "item",
+ "name": "Kolumbo hydrothermal field",
+ "state": "intact",
+ "heading": 0,
+ "depth": -500,
+ "authors": [
+  {
+   "name": "Álvaro C. Chulvi",
+   "url": "https://github.com/Aruvaro-Chulvi"
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "sources": [
+  {
+   "title": "Wikipedia — Kolumbo (crater 1.5 km wide, floor at about 500 m; the 1650 eruption)",
+   "url": "https://en.wikipedia.org/wiki/Kolumbo"
+  },
+  {
+   "title": "Kilias et al. 2013, Scientific Reports — New insights into hydrothermal vent processes in the unique shallow-submarine arc-volcano, Kolumbo",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3741630"
+  },
+  {
+   "title": "NOAA Ocean Explorer — Hydrothermal vents in the Kolumbo crater",
+   "url": "https://oceanexplorer.noaa.gov/explorations/06blacksea/logs/summary_thera/media/hydrothermal.html"
+  }
+ ],
+ "triangles": 1094446,
+ "notes": "Built by code (model_sources/Q1513696_kolumbo.py, tools/stonekit.py, tools/reliefkit.py, tools/meshkit.py) with AI assistance. Part of the field of vents, some 150 m across: low mounds stained by iron and some 300 chimneys up to 6 m high. meta.json \"vents\" gives the plumes of gas. The pin was moved to where Offlined's sea-floor relief comes closest to the real depth. The relief is about 360 m deep there, the real floor about 500 m. The layout, the sizes, the heading (0) and the exact place of each piece are approximate or a reconstruction. No model_built.glb. No marine life in the model: Offlined draws the living things itself.",
+ "vents": {
+  "at": [
+   [
+    0.33,
+    8.53,
+    0.34
+   ],
+   [
+    2.55,
+    5.92,
+    2.44
+   ],
+   [
+    -2.84,
+    7.02,
+    1.8
+   ],
+   [
+    -30.03,
+    6.6,
+    18.58
+   ],
+   [
+    26.83,
+    5.98,
+    -21.76
+   ],
+   [
+    -22.13,
+    3.71,
+    22.48
+   ],
+   [
+    15.29,
+    3.11,
+    -26.97
+   ],
+   [
+    -22.4,
+    4.65,
+    -30.01
+   ],
+   [
+    -17.93,
+    3.14,
+    3.96
+   ],
+   [
+    -35.38,
+    1.4,
+    -26.15
+   ],
+   [
+    47.93,
+    1.5,
+    9.57
+   ],
+   [
+    27.78,
+    2.81,
+    -23.59
+   ],
+   [
+    19.99,
+    3.36,
+    -33.73
+   ],
+   [
+    -20.97,
+    2.77,
+    20.3
+   ],
+   [
+    10.91,
+    3.88,
+    3.78
+   ],
+   [
+    20.36,
+    2.64,
+    30.9
+   ],
+   [
+    -11.35,
+    2.77,
+    3.3
+   ],
+   [
+    35.96,
+    1.67,
+    -26.02
+   ],
+   [
+    -34.06,
+    2.27,
+    14.18
+   ],
+   [
+    55.38,
+    3.12,
+    15.74
+   ],
+   [
+    -0.86,
+    4.48,
+    -5.38
+   ],
+   [
+    12.86,
+    4.8,
+    35.47
+   ],
+   [
+    11.32,
+    1.89,
+    36.28
+   ],
+   [
+    -29.74,
+    2.39,
+    25.03
+   ],
+   [
+    -38.01,
+    5.18,
+    19.77
+   ],
+   [
+    12.95,
+    2.52,
+    36.7
+   ],
+   [
+    44.13,
+    1.73,
+    16.06
+   ],
+   [
+    -33.09,
+    3.07,
+    14.97
+   ],
+   [
+    -1.54,
+    3.35,
+    2.89
+   ],
+   [
+    -6.53,
+    3.04,
+    2.03
+   ],
+   [
+    31.41,
+    4.79,
+    -13.83
+   ],
+   [
+    10.1,
+    4.31,
+    -2.04
+   ],
+   [
+    40.02,
+    1.89,
+    15.25
+   ],
+   [
+    27.86,
+    2.48,
+    -23.9
+   ],
+   [
+    -28.84,
+    2.63,
+    -18.99
+   ],
+   [
+    13.75,
+    4.42,
+    39.81
+   ],
+   [
+    -4.09,
+    3.05,
+    -12.07
+   ],
+   [
+    14.12,
+    2.92,
+    -7.07
+   ]
   ],
-  "license": "CC-BY-4.0",
-  "sources": [
-    {
-      "title": "Wikipedia — Kolumbo (crater 1.5 km wide, floor at about 500 m; the 1650 eruption)",
-      "url": "https://en.wikipedia.org/wiki/Kolumbo"
-    },
-    {
-      "title": "Kilias et al. 2013, Scientific Reports — New insights into hydrothermal vent processes in the unique shallow-submarine arc-volcano, Kolumbo",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3741630"
-    },
-    {
-      "title": "NOAA Ocean Explorer — Hydrothermal vents in the Kolumbo crater",
-      "url": "https://oceanexplorer.noaa.gov/explorations/06blacksea/logs/summary_thera/media/hydrothermal.html"
-    }
-  ],
-  "triangles": 91709,
-  "notes": "Built by code (model_sources/Q1513696_kolumbo.py, tools/meshkit.py, tools/placekit.py) with AI assistance. On the floor of Kolumbo's crater, about 500 m down, 7 km north-east of Santorini: the central part of the hydrothermal field, some 200 m across — low mounds of vent deposits, sulphide chimneys up to 4-6 m high (the tallest, «Poet's Candle», about 6 m), rusty orange where they have oxidised, on grey and orange iron-stained sediment. The place and height of each chimney are approximate. No marine life in the model (the bacterial mats are Offlined's to draw)."
+  "white": true,
+  "scale": 16
+ }
 }

@@ -68,6 +68,20 @@ def closest(P, A, B, C):
     return best, Q
 
 
+def mindist(P, T):
+    """The least distance from the points P to the triangles T (n, 3, 3), the same as closest(...)[0].min(), sooner: nearest triangles
+    first (by their middle and radius), until none left can be nearer. Stops at the first contact (then only: <= TOUCH)."""
+    cen = T.mean(1); rad = np.sqrt(((T - cen[:, None]) ** 2).sum(-1).max(1)); o = P.mean(0); best = np.inf
+    p, c = P - o, cen - o; l = np.sqrt(np.maximum((p * p).sum(1)[:, None] + (c * c).sum(1)[None] - 2 * p @ c.T, 0)) - rad - 1e-6
+    lf, lp = l.min(0), l.min(1); order = np.argsort(lf, kind="stable"); s = 0
+    while s < len(order) and lf[order[s]] <= best and best > TOUCH:
+        j = order[s:s + 96]; s += 96; i = lp <= best
+        if not i.any():
+            break
+        best = min(best, float(closest(P[i], T[j, 0], T[j, 1], T[j, 2])[0].min()))
+    return best
+
+
 def seg_hits(P0, P1, A, B, C):
     if not len(P0) or not len(A):
         return False
@@ -135,10 +149,12 @@ class Grid:
             ext = (V.max(0) - V.min(0)).max() if len(V) else 1.0
             cell = max(0.25, float(ext) / 400)
         self.c = cell
+        self.nf = len(F)
         if not len(F):
             self.k = np.zeros(0, np.int64); self.t = np.zeros(0, np.int64); self.big = np.zeros(0, np.int64); return
         lo = np.floor(T.min(1) / cell).astype(np.int64); hi = np.floor(T.max(1) / cell).astype(np.int64)
         span = hi - lo + 1
+        self.lo, self.hi = lo, hi
         n = span.prod(1)
         cap = n > 4000
         self.big = np.nonzero(cap)[0]
@@ -162,17 +178,27 @@ class Grid:
         n = np.prod(b - a + 1)
         if n > 60000:
             return None
+        if n > 200:                              # many cells: quicker to look at the box of every face
+            hit = np.all((self.lo <= b) & (self.hi >= a), axis=1)
+            hit[self.big] = True
+            return np.nonzero(hit)[0]
         X, Y, Z = np.meshgrid(*[np.arange(a[i], b[i] + 1) for i in range(3)], indexing="ij")
         keys = self._key(X, Y, Z).ravel()
         i0 = np.searchsorted(self.k, keys, "left"); i1 = np.searchsorted(self.k, keys, "right")
-        parts = [self.t[i:j] for i, j in zip(i0, i1) if j > i]
-        parts.append(self.big)
-        return np.unique(np.concatenate(parts))
+        n = i1 - i0
+        ok = n > 0
+        i0, n = i0[ok], n[ok]
+        idx = np.repeat(i0 - np.r_[0, np.cumsum(n)[:-1]] if len(n) else i0, n) + np.arange(int(n.sum()))
+        seen = np.zeros(self.nf, bool)
+        seen[self.t[idx]] = True
+        seen[self.big] = True
+        return np.nonzero(seen)[0]
 
 
-def piece_gap(V, F, T, fl, cand, rng, marg=0.35):
+def piece_gap(V, F, T, fl, cand, rng, marg=0.35, quick=False):
     """Distance between the faces fl and the faces cand (0 if they touch or cross); np.inf if none is within marg.
-    Also returns the per-vertex distances of the piece (for decals: how far it stands off its surface)."""
+    Also returns the per-vertex distances of the piece (for decals: how far it stands off its surface);
+    quick: only the gap matters (d then holds nothing of use)."""
     pts = V[np.unique(F[fl])]
     lo, hi = pts.min(0), pts.max(0)
     if len(pts) > 300:
@@ -184,6 +210,11 @@ def piece_gap(V, F, T, fl, cand, rng, marg=0.35):
         cand = cand[ok]
     for s in range(0, len(cand), 3000):
         cc = cand[s:s + 3000]
+        if quick:
+            d[0] = min(d[0], mindist(pts, T[cc]))
+            if d[0] <= TOUCH:
+                break
+            continue
         d = np.minimum(d, closest(pts, T[cc, 0], T[cc, 1], T[cc, 2])[0].min(1))
     gap = float(d.min()) if len(d) else np.inf
     if gap > TOUCH and len(cand):
@@ -195,7 +226,7 @@ def piece_gap(V, F, T, fl, cand, rng, marg=0.35):
             own = fl if len(fl) <= 4000 else fl[rng.choice(len(fl), 4000, replace=False)]
             for s in range(0, len(own), 2000):
                 oo = own[s:s + 2000]
-                gap = min(gap, float(closest(Cv, T[oo, 0], T[oo, 1], T[oo, 2])[0].min()))
+                gap = min(gap, mindist(Cv, T[oo]))
                 if gap <= TOUCH:
                     break
     if gap > TOUCH and len(cand):

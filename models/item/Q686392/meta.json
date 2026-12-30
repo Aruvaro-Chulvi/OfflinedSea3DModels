@@ -1,39 +1,39 @@
 {
-  "id": "Q686392",
-  "kind": "item",
-  "name": "AHS Centaur",
-  "state": "broken",
-  "heading": 0,
-  "depth": -2059,
-  "authors": [
-    {
-      "name": "Álvaro C. Chulvi",
-      "url": "https://github.com/Aruvaro-Chulvi"
-    }
-  ],
-  "license": "CC-BY-4.0",
-  "sources": [
-    {
-      "title": "Wikipedia — AHS Centaur (sunk by I-177 on 14 May 1943; wreck found in 2009)",
-      "url": "https://en.wikipedia.org/wiki/AHS_Centaur"
-    },
-    {
-      "title": "Australian War Memorial — Centaur (Hospital ship)",
-      "url": "https://awm.gov.au/encyclopedia/centaur"
-    },
-    {
-      "title": "Australian War Memorial — The sinking of the Centaur (the wreck in one piece, the hull broken in one or two places)",
-      "url": "https://www.awm.gov.au/articles/blog/the-sinking-of-the-centaur"
-    },
-    {
-      "title": "State Library of Queensland — Discovery of the Centaur",
-      "url": "https://www.slq.qld.gov.au/blog/discovery-centaur"
-    },
-    {
-      "title": "Science Illustrated — Wreck-hunters find sunken hospital ship (red crosses and the number 47 still visible)",
-      "url": "https://scienceillustrated.com.au/blog/technology/wreck-hunters-find-sunken-hospital-ship/"
-    }
-  ],
-  "triangles": 38273,
-  "notes": "Built by code (model_sources/Q686392_centaur.py, tools/meshkit.py, tools/dresskit.py) with AI assistance. At 2,059 m some 30 nautical miles east of Moreton Island: very badly damaged, the hull broken through forward where the torpedo struck but in one piece, the houses fallen in, the masts and funnel gone, the green band, the red crosses and the number 47 still on her sides. The published sources do not describe how she lies: attitude, damage and heading (not published here: 0) are approximate. A war grave (268 died). model_built.glb: the hospital ship as she was in 1943. No marine life in the model: Offlined draws the living things itself."
+ "id": "Q686392",
+ "kind": "item",
+ "name": "AHS Centaur",
+ "state": "broken",
+ "heading": 0,
+ "depth": -2059,
+ "authors": [
+  {
+   "name": "Álvaro C. Chulvi",
+   "url": "https://github.com/Aruvaro-Chulvi"
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "sources": [
+  {
+   "title": "Wikipedia — AHS Centaur (sunk by I-177 on 14 May 1943; wreck found in 2009)",
+   "url": "https://en.wikipedia.org/wiki/AHS_Centaur"
+  },
+  {
+   "title": "Australian War Memorial — Centaur (Hospital ship)",
+   "url": "https://awm.gov.au/encyclopedia/centaur"
+  },
+  {
+   "title": "Australian War Memorial — The sinking of the Centaur (the wreck in one piece, the hull broken in one or two places)",
+   "url": "https://www.awm.gov.au/articles/blog/the-sinking-of-the-centaur"
+  },
+  {
+   "title": "State Library of Queensland — Discovery of the Centaur",
+   "url": "https://www.slq.qld.gov.au/blog/discovery-centaur"
+  },
+  {
+   "title": "Science Illustrated — Wreck-hunters find sunken hospital ship (red crosses and the number 47 still visible)",
+   "url": "https://scienceillustrated.com.au/blog/technology/wreck-hunters-find-sunken-hospital-ship/"
+  }
+ ],
+ "triangles": 65189,
+ "notes": "Built by code (model_sources/Q686392_centaur.py, model_sources/Q686392_ship.py, tools/merchantkit.py, tools/warkit.py, tools/yardkit.py, tools/dresskit.py) with AI assistance. Leaning some 25 degrees to port at 2,059 m, the bow almost severed at the torpedo hole; the red crosses and the number 47 still to be seen. The funnel and the foremast down, the shape of the break and the inside are approximate; the step along the sides of a turret-deck ship is not drawn. A grave of 268 people. The position in Offlined is moved some 2 km to where the relief has that depth. The openings and holes, the exact place of each piece, the heading (0) and everything inside not named here are approximate or a reconstruction. model_built.glb: the hospital ship in 1943 No marine life in the model: Offlined draws the living things itself."
 }

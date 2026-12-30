@@ -1,0 +1,23 @@
+{
+ "id": "L5",
+ "kind": "item",
+ "name": "Ancient Greek ship, Black Sea",
+ "state": "intact",
+ "heading": 0,
+ "depth": -2100,
+ "authors": [
+  {
+   "name": "Álvaro C. Chulvi",
+   "url": "https://github.com/Aruvaro-Chulvi"
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "sources": [
+  {
+   "title": "University of Southampton — the oldest intact shipwreck",
+   "url": "https://www.southampton.ac.uk/news/2018/10/oldest-intact-shipwreck-found.page"
+  }
+ ],
+ "triangles": 19813,
+ "notes": "Built by code (model_sources/L5_greek_ship.py, model_sources/L5_ship.py, model_sources/old_ships.py, tools/timberkit.py, tools/yardkit.py, tools/dresskit.py) with AI assistance. A Greek trader of about 400 BC, 23 m long, almost whole more than 2 km down. The position is not published: the pin is approximate. What she carried is not known. The openings and holes, the exact place of each piece, the heading (0) and everything inside not named here are approximate or a reconstruction. model_built.glb: the ship under sail. No marine life in the model: Offlined draws the living things itself."
+}

@@ -28,8 +28,16 @@
     {
       "title": "Blue Force Fleet — the Umbria wreck: from about 5 to 33 m, starboard propeller at about 18 m, corals, sponges and fish",
       "url": "https://www.blueforcefleet.com/blog/umbria-wreck/"
+    },
+    {
+      "title": "PADI — Umbria wreck: the bombs, the Fiat cars, what can be visited inside",
+      "url": "https://www.padi.com/dive-site/sudan/umbria-wreck/"
+    },
+    {
+      "title": "Alert Diver (DAN) — The Last Voyage: the scuttling and the wreck",
+      "url": "https://dan.org/alert-diver/article/the-last-voyage/"
     }
   ],
-  "triangles": 151365,
-  "notes": "Built by code (model_sources/Q2478173_umbria.py, tools/meshkit.py, tools/dresskit.py) with AI assistance. The hull whole, lying on her port side (about 75°, approximate) with the holds open: tyres and wire coils in hold 1, cement, wine and bombs in hold 2, the three Fiat 1100 'Lunga' cars on the starboard side of the 'tween deck of hold 3 with building material, bombs tier upon tier in holds 4 and 5; the passenger decks, bridge and davits on the central island; the funnel fallen and lying on the sand, the masts broken off and lying beside her, two lifeboats on the bottom near the stern, the port anchor chain out, bombs, crates and bottles spilt from the holds; twin propellers (the port one half buried) and the rudder. The real wreck rests on the slope of Wingate Reef (about 30-38 m at the deep side, the starboard side a few metres under the surface); on a flat seabed she stands lower. Heading (not published: 0), colours, the stowage of the cargo and the place of the masts and boats are approximate. model_built.glb: the ship as she sailed as Umbria, before 1940. No marine life in the model: Offlined draws the living things itself."
+  "triangles": 325183,
+  "notes": "Built by code (model_sources/Q2478173_umbria.py and Q2478173_wreck.py, tools/hullkit.py, tools/dresskit.py) with AI assistance; cargo and fittings with their detail baked in Blender (tools/blender/umbria_props.py, liner_props.py). The hull whole, lying on her port side (about 75°, approximate), her davits and ventilators standing, the funnel and masts fallen on the sand, two lifeboats near the stern, the port anchor chain out, bombs and sacks spilt from the holds; twin propellers and the rudder. She can be explored inside. After published descriptions and dive guides: the five open holds, with tyres, cable and bombs in hold 1, cement (set hard), wine and bombs in hold 2, the three Fiat 1100 'Lunga' cars on the starboard side of the 'tween deck of hold 3, bombs tier upon tier in holds 4 and 5; the engine room, the bread ovens and a bath-tub. Reconstruction, not a survey: the plan of the cabins, saloon, galley, bridge and boiler room, the machinery, the furniture (what was loose lies on the port wall), the stowage and the exact place of everything. The real wreck rests on the slope of Wingate Reef (about 30-38 m at the deep side, the starboard side a few metres under the surface); on a flat seabed she stands lower. Heading (not published: 0) and colours are approximate. model_built.glb: the ship as she sailed as Umbria, before 1940. No visible marine life of its own: Offlined draws the living things. The model as built carries its own fittings (boats, davits, winches, windows, doors, railings), baked in Blender too (tools/blender/deck_props.py, tools/outfitkit.py); their exact places are approximate."
 }

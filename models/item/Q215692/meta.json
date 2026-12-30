@@ -1,43 +1,51 @@
 {
-  "id": "Q215692",
-  "kind": "item",
-  "name": "HMHS Britannic",
-  "state": "intact",
-  "heading": 0,
-  "depth": -120,
-  "authors": [
-    {
-      "name": "Álvaro C. Chulvi",
-      "url": "https://github.com/Aruvaro-Chulvi"
-    }
-  ],
-  "license": "CC-BY-4.0",
-  "sources": [
-    {
-      "title": "HMHS Britannic — the third Olympic-class ship, length 269 m, beam 28.65 m; hospital ship; sunk by a mine on 21 November 1916 in the Kea Channel; the wreck on her starboard side at about 120 m",
-      "url": "https://en.wikipedia.org/wiki/HMHS_Britannic"
-    },
-    {
-      "title": "Britannica — Britannic: the wreck at some 119 m, intact except for a large hole in its bow",
-      "url": "https://www.britannica.com/topic/Britannic"
-    },
-    {
-      "title": "Hydro International (2008) — Ghostly images of HMHS Britannic: side-scan sonar of the wreck and of the funnels away from it, the nearest about 50 m off",
-      "url": "https://www.hydro-international.com/content/article/ghostly-images-of-hmhs-britannic"
-    },
-    {
-      "title": "Advanced Diver Magazine — HMHS Britannic, Titanic's sister: the huge hole beneath the forward well deck; the gantry davits; the port ones standing, the starboard ones partly crushed",
-      "url": "https://advanceddivermagazine.com/britannic.html"
-    },
-    {
-      "title": "Divernet — The truth about the Britannic wreck: the bow damaged when it hit the seabed, the ship being longer than the water was deep",
-      "url": "https://divernet.com/scuba-news/wrecks/britannic-wreck-truth/"
-    },
-    {
-      "title": "RMS Titanic — the sister ship whose hull and superstructure the model shares",
-      "url": "https://en.wikipedia.org/wiki/Titanic"
-    }
-  ],
-  "triangles": 126540,
-  "notes": "Built by code (model_sources/Q215692_britannic.py, which shares the Olympic-class hull and superstructure with Q25173_titanic.py; tools/meshkit.py, tools/dresskit.py) with AI assistance. The wreck lies on her starboard side, nearly whole: the bow crumpled, shortened and bent where it hit the bottom first, a large hole beneath the forward well deck, the four funnels torn off and lying flattened 50–90 m from the hull, the gantry davits standing on the port side (uppermost) and partly crushed on the starboard side, torn funnel bases on the boat deck. Dressed with tools/dresskit.py: its own sediment (painted by Offlined with the seabed colour), rust, plates and bottles, textures and baked light. model_built.glb: His Majesty's Hospital Ship as she sailed in 1916 — white hull with a green band and three red crosses a side, buff funnels with black tops, the gantry davits. Approximate: the heading, the exact places of the funnels and of the debris, the number and places of the gantry davits, the internal differences from the Titanic (not modelled). No marine life in the model: Offlined draws the living things itself."
+ "id": "Q215692",
+ "kind": "item",
+ "name": "HMHS Britannic",
+ "state": "intact",
+ "heading": 0,
+ "depth": -122,
+ "authors": [
+  {
+   "name": "Álvaro C. Chulvi",
+   "url": "https://github.com/Aruvaro-Chulvi"
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "sources": [
+  {
+   "title": "Wikipedia — HMHS Britannic: 269.1 x 28.7 m; on her starboard side in about 122 m, the bow heavily deformed and attached only by some pieces of C deck, the hole beneath the forward well deck; funnels off the wreck; 30 dead",
+   "url": "https://en.wikipedia.org/wiki/HMHS_Britannic"
+  },
+  {
+   "title": "Wikimedia Commons — Britannic leaving Moudros, 1916: white hull with the green band and the crosses, plain funnels, gantry davits",
+   "url": "https://commons.wikimedia.org/wiki/File:Hmhs_britannic_departing_from_moudros_to_great_britain.jpg"
+  },
+  {
+   "title": "Divernet — Project Britannic: bow to the south, 116-120 m, telemotors on the bridge",
+   "url": "https://divernet.com/scuba-diving/general-wrecks/project-britannic/"
+  },
+  {
+   "title": "Divernet (2025) — footage of the inside: promenade, grand staircase, firemen's tunnel, boiler room",
+   "url": "https://divernet.com/scuba-news/wrecks/never-before-seen-britannic-dive-footage-released/"
+  },
+  {
+   "title": "Titanic Connections — the five sets of gantry davits fitted",
+   "url": "https://www.titanicconnections.com/?p=1628"
+  },
+  {
+   "title": "Advanced Diver Magazine — Britannic",
+   "url": "https://advanceddivermagazine.com/britannic.html"
+  },
+  {
+   "title": "DAN Alert Diver — Back to Britannic",
+   "url": "https://dan.org/alert-diver/article/back-to-britannic/"
+  },
+  {
+   "title": "The Past — Exploring the wreck of HMHS Britannic",
+   "url": "https://the-past.com/news/exploring-the-wreck-of-hmhs-britannic/"
+  }
+ ],
+ "triangles": 220541,
+ "notes": "Built by code (model_sources/Q215692_britannic.py and Q215692_ship.py, tools/yardkit.py, tools/hullkit.py, tools/dresskit.py) with AI assistance. Whole on her starboard side; the bow bent and all but torn away at the great hole; the gantry davits, the promenades, the bridge with its telegraphs; the first funnel by the boat deck, the others beyond the stern. Boiler rooms, engine room, firemen's tunnel and the shaft of the staircase can be reached. Thirty people died: nothing of theirs is shown. Reconstruction, not a survey: everything inside, how far the bow is bent, the small holes, the place of the funnels and of everything loose, the colours. model_built.glb: the hospital ship of 1916. No marine life in the model: Offlined draws the living things itself."
 }

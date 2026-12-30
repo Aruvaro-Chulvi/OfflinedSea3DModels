@@ -166,7 +166,7 @@ def year(t: dict | None):
         return None
     try:
         y = int(t["time"][:5].replace("+", ""))
-        return y if t["time"][0] == "+" else -y
+        return y                                          # negative: before our era
     except (KeyError, ValueError):
         return None
 

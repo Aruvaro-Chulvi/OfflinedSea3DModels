@@ -29,8 +29,8 @@
       "q": "L2",
       "name": "Aqaba Underwater Military Museum",
       "fam": "museum",
-      "lat": 29.44619,
-      "lon": 34.9748,
+      "lat": 29.4441,
+      "lon": 34.9727,
       "pos": "own",
       "depth": -22,
       "built": 2019,
@@ -65,6 +65,46 @@
         }
       ],
       "note": "PADI's point is on the steep slope where the GEBCO grid gives some 195 m: the pin is moved 0.8 km east, inshore, to where Offlined's terrain gives about 22 m."
+    },
+    {
+      "q": "L3",
+      "name": "Jake seaplane, Palau",
+      "fam": "aircraft",
+      "lat": 7.3628,
+      "lon": 134.4419,
+      "pos": "own",
+      "depth": -14,
+      "titles": {"en": "Jake seaplane", "es": "Hidroavión Jake", "de": "Wasserflugzeug Jake", "fr": "Hydravion Jake", "it": "Idrovolante Jake", "pt": "Hidroavião Jake", "ru": "Гидросамолёт «Джейк»", "zh": "“杰克”水上飞机", "ar": "الطائرة المائية «جيك»", "hi": "जेक समुद्री विमान"},
+      "length": 11.3,
+      "text": {"en": "An Aichi E13A1, the reconnaissance seaplane that the Allies called Jake, lies in the lagoon of Palau, near Koror, at 12 to 15 m. It is 11.3 m long and has a span of 14.5 m. It is thought to have been lost on take-off during the Second World War, and divers found it in 1994. It rests on a coral head, with one wing bent and the engine fallen.", "es": "Un Aichi E13A1, el hidroavión de reconocimiento que los aliados llamaban Jake, está en la laguna de Palaos, cerca de Koror, a entre 12 y 15 m de hondo. Mide 11,3 m de largo y 14,5 de ala a ala. Se cree que se perdió al despegar durante la Segunda Guerra Mundial, y unos buceadores lo encontraron en 1994. Descansa sobre un coral, con un ala doblada y el motor caído."},
+      "sources": [{"title": "Pacific Wrecks — E13A Jake, Koror", "url": "https://pacificwrecks.com/aircraft/e13a/koror.html"}, {"title": "Fish 'n Fins — Jake Seaplane", "url": "https://fishnfins.com/index.php/dive-palau/dive-sites-palau/wreck-dives/147-jake-seaplane"}]
+    },
+    {
+      "q": "L4",
+      "name": "Boeing 747, Dive Bahrain",
+      "fam": "aircraft",
+      "lat": 26.7092,
+      "lon": 50.8387,
+      "pos": "own",
+      "depth": -22,
+      "titles": {"en": "Boeing 747 of Dive Bahrain", "es": "Boeing 747 de Baréin", "de": "Boeing 747 von Bahrain", "fr": "Boeing 747 de Bahreïn", "it": "Boeing 747 del Bahrein", "pt": "Boeing 747 do Barém", "ru": "Boeing 747 в Бахрейне", "zh": "巴林波音747", "ar": "بوينغ 747 في البحرين", "hi": "बहरीन का बोइंग 747"},
+      "length": 70.6,
+      "sunk": 2019,
+      "text": {"en": "In June 2019 Bahrain sank a retired Boeing 747 of some 70 m as the centrepiece of an underwater park for divers, at 20 to 24 m, some 30 km north of the Amwaj Islands. The engines, the landing gear and what could pollute had been taken out. In November 2020 members of parliament said that it had broken into pieces. Its exact position and its state today are not known here.", "es": "En junio de 2019 Baréin hundió un Boeing 747 retirado, de unos 70 m, como pieza principal de un parque submarino para buceadores, a entre 20 y 24 m de hondo y unos 30 km al norte de las islas Amwaj. Antes le quitaron los motores, el tren de aterrizaje y lo que podía contaminar. En noviembre de 2020 varios diputados dijeron que se había roto en pedazos. No conocemos su posición exacta ni su estado actual."},
+      "sources": [{"title": "News of Bahrain — the sunken Boeing 747", "url": "https://www.newsofbahrain.com/bahrain/67941.html"}, {"title": "Simple Flying — Bahrain's sunken Boeing 747", "url": "https://simpleflying.com/bahrain-sunken-boeing-747/"}, {"title": "Divernet — Jumbo sized: the plane in Bahrain", "url": "https://divernet.com/scuba-news/jumbo-sized-the-plane-in-bahrain/"}]
+    },
+    {
+      "q": "L5",
+      "name": "Ancient Greek ship, Black Sea",
+      "fam": "sail",
+      "lat": 42.9,
+      "lon": 29.2,
+      "pos": "own",
+      "depth": -2100,
+      "titles": {"en": "Ancient Greek ship of the Black Sea", "es": "Barco griego antiguo del mar Negro", "de": "Antikes griechisches Schiff im Schwarzen Meer", "fr": "Navire grec antique de la mer Noire", "it": "Antica nave greca del mar Nero", "pt": "Navio grego antigo do mar Negro", "ru": "Древнегреческое судно в Чёрном море", "zh": "黑海古希腊沉船", "ar": "السفينة اليونانية القديمة في البحر الأسود", "hi": "काले सागर का प्राचीन यूनानी जहाज़"},
+      "length": 23.0,
+      "text": {"en": "In 2018 the Black Sea Maritime Archaeology Project presented a Greek trading ship of about 400 BC, some 23 m long, lying more than 2 km down off Bulgaria. There is no oxygen in the water at that depth, so the ship is almost whole, with its rudder and rowing benches. It is the oldest shipwreck found in that state. Its exact position and what it carried are not published.", "es": "En 2018 el Proyecto de Arqueología Marítima del Mar Negro presentó un barco mercante griego de hacia el año 400 antes de Cristo, de unos 23 m, a más de 2 km de hondo frente a Bulgaria. A esa profundidad el agua no tiene oxígeno, y por eso el barco está casi entero, con su timón y los bancos de los remeros. Es el barco hundido más antiguo hallado en ese estado. No se ha publicado su posición exacta ni qué llevaba."},
+      "sources": [{"title": "University of Southampton — the oldest intact shipwreck", "url": "https://www.southampton.ac.uk/news/2018/10/oldest-intact-shipwreck-found.page"}]
     }
   ]
 }

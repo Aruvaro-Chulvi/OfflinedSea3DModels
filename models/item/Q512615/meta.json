@@ -1,0 +1,27 @@
+{
+ "id": "Q512615",
+ "kind": "item",
+ "name": "HMS Erebus (1826)",
+ "state": "broken",
+ "heading": 0,
+ "depth": -11,
+ "authors": [
+  {
+   "name": "Álvaro C. Chulvi",
+   "url": "https://github.com/Aruvaro-Chulvi"
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "sources": [
+  {
+   "title": "Parks Canada — HMS Erebus",
+   "url": "https://parks.canada.ca/lhn-nhs/nu/epaveswrecks/culture/archeologie-archeology/decouvertes-discoveries/erebus"
+  },
+  {
+   "title": "John Franklin forum — the condition of HMS Erebus",
+   "url": "https://johnfranklinforum.com/start/topic/condition-of-hms-erebus/"
+  }
+ ],
+ "triangles": 88556,
+ "notes": "Built by code (model_sources/Q512615_hms_erebus.py, model_sources/Q512615_ship.py, model_sources/franklin_ships.py, tools/yardkit.py, tools/dresskit.py) with AI assistance. At about 11 m, much of the stern gone, the deck fallen in over the great cabin. The exact position is not published: the pin is approximate. Her state after 2021 is not known here: storms keep changing the wreck. The openings and holes, the exact place of each piece, the heading (0) and everything inside not named here are approximate or a reconstruction. model_built.glb: the ship as in 1845, under sail. No marine life in the model: Offlined draws the living things itself."
+}

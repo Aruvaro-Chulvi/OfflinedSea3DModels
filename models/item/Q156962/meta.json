@@ -1,0 +1,23 @@
+{
+ "id": "Q156962",
+ "kind": "item",
+ "name": "German aircraft carrier Graf Zeppelin",
+ "state": "intact",
+ "heading": 0,
+ "depth": -87,
+ "authors": [
+  {
+   "name": "Álvaro C. Chulvi",
+   "url": "https://github.com/Aruvaro-Chulvi"
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "sources": [
+  {
+   "title": "Remote Sensing 2020 — wrecks of the Baltic, Graf Zeppelin",
+   "url": "https://mdpi.com/2072-4292/12/24/4076"
+  }
+ ],
+ "triangles": 160329,
+ "notes": "Built by code (model_sources/Q156962_graf_zeppelin.py, model_sources/Q156962_ship.py, tools/carrierkit.py, tools/yardkit.py, tools/dresskit.py) with AI assistance. Leaning to starboard at about 87 m, whole but holed, part of the island gone. No emblem of the time is drawn. The openings and holes, the exact place of each piece, the heading (0) and everything inside not named here are approximate or a reconstruction. model_built.glb: the ship unfinished, as about 1940. No marine life in the model: Offlined draws the living things itself."
+}

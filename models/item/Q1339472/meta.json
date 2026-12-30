@@ -1,35 +1,39 @@
 {
-  "id": "Q1339472",
-  "kind": "item",
-  "name": "RMS Empress of Ireland",
-  "state": "intact",
-  "heading": 0,
-  "depth": -40,
-  "authors": [
-    {
-      "name": "Álvaro C. Chulvi",
-      "url": "https://github.com/Aruvaro-Chulvi"
-    }
-  ],
-  "license": "CC-BY-4.0",
-  "sources": [
-    {
-      "title": "RMS Empress of Ireland — Fairfield 1906 for Canadian Pacific, about 173 m; sank 29 May 1914 off Pointe-au-Père after the collision with the Storstad; 1,012 dead",
-      "url": "https://en.wikipedia.org/wiki/RMS_Empress_of_Ireland"
-    },
-    {
-      "title": "PBS Lost Liners — Empress of Ireland: 130 ft (40 m) down; listed sharply to starboard as she sank",
-      "url": "https://www.pbs.org/lostliners/empress.html"
-    },
-    {
-      "title": "ShipwreckWorld — RMS Empress of Ireland: currents, salvage and deterioration; the twin funnels and superstructure rusted away; the passage cut into the hull still open",
-      "url": "https://www.shipwreckworld.com/maps/rms-empress-of-ireland"
-    },
-    {
-      "title": "Fisheries and Oceans Canada — the Empress of Ireland, subject of evolving hydrographic technologies",
-      "url": "https://www.qc.dfo-mpo.gc.ca/en/infocean/empress-ireland-subject-evolving-hydrographic-technologies"
-    }
-  ],
-  "triangles": 49917,
-  "notes": "Built by code (model_sources/Q1339472_empress_of_ireland.py, tools/meshkit.py, tools/dresskit.py) with AI assistance. The hull whole on her starboard side in about 40 m, the decks sagging and broken, the superstructure rusted down to low remains, the funnels and masts fallen and lying broken on the bottom, the 1914 salvage passage in the port side amidships, twin screws. A national historic site and the grave of 1,012 people. The list (here 70°), the heading (not published: 0), the extent of the collapse and the colours are approximate. model_built.glb: the liner as she sailed in 1914. No marine life in the model: Offlined draws the living things itself."
+ "id": "Q1339472",
+ "kind": "item",
+ "name": "RMS Empress of Ireland",
+ "state": "intact",
+ "heading": 0,
+ "depth": -40,
+ "authors": [
+  {
+   "name": "Álvaro C. Chulvi",
+   "url": "https://github.com/Aruvaro-Chulvi"
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "sources": [
+  {
+   "title": "Wikipedia — RMS Empress of Ireland: Fairfield, 1906, 173.7 x 20 m, two quadruple-expansion engines, twin screws; sank on 29 May 1914 after the collision with the Storstad; 1,012 dead; protected in Quebec (1999) and as a National Historic Site (2009)",
+   "url": "https://en.wikipedia.org/wiki/RMS_Empress_of_Ireland"
+  },
+  {
+   "title": "Wikimedia Commons — photograph of the ship under way",
+   "url": "https://commons.wikimedia.org/wiki/File:RMS_Empress_of_Ireland_Colored_Picture.png"
+  },
+  {
+   "title": "ShipwreckWorld — RMS Empress of Ireland: on her starboard side, the upper side at 85 ft; funnels and superstructure gone; the passage cut into the hull still open",
+   "url": "https://www.shipwreckworld.com/maps/rms-empress-of-ireland"
+  },
+  {
+   "title": "ScubaBoard — divers on the wreck: the salvage hole, the way to the mail and baggage rooms, silt, hanging cables, tables fixed to the floor",
+   "url": "https://scubaboard.com/community/threads/empress-of-ireland.11285/"
+  },
+  {
+   "title": "PBS Lost Liners — Empress of Ireland: 130 ft (40 m) down",
+   "url": "https://www.pbs.org/lostliners/empress.html"
+  }
+ ],
+ "triangles": 119625,
+ "notes": "Built by code (model_sources/Q1339472_empress_of_ireland.py and Q1339472_ship.py, tools/yardkit.py, tools/hullkit.py, tools/dresskit.py) with AI assistance. Whole on her starboard side in about 40 m, her upper side some 26 m down; the superstructure gone, the letters of her name on the bow, the opening of the salvors of 1914 in the port side, one screw left. The saloon, the way to the mail and baggage rooms, cabins, boiler and engine rooms can be reached; silt up to half of the rooms. The grave of 1,012 people and a National Historic Site: nothing of theirs is shown and nothing may be taken. Reconstruction, not a survey: the list (76 degrees), the heading (not published: 0), the smaller holes, the plan of the rooms and machinery, what lies about her, the colours. The wound of the collision is on the side underneath. model_built.glb: the liner in 1914. No marine life in the model: Offlined draws the living things itself."
 }

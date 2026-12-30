@@ -1,22 +1,12 @@
 """
-Lost City Hydrothermal Field (Q521459) — the white carbonate towers on the Atlantis Massif, built by code.
-
-Author: Álvaro C. Chulvi (with AI assistance). Licence of the resulting model: CC BY 4.0.
-
-The place, after the published descriptions (Kelley et al. 2001, 2005, and the expeditions since): on the top of
-the Atlantis Massif, a mountain of mantle rock beside the Mid-Atlantic Ridge, at about 750-900 m. Unlike black
-smokers, its vents are driven by the reaction of sea water with the mantle rock (serpentinisation): warm (40-90 °C),
-alkaline fluids rich in hydrogen and methane build chimneys of white carbonate and brucite. Some thirty large
-chimneys and many small ones stand on a terrace about 400 m across; the largest, "Poseidon", rises about 60 m
-from a massive base with several spires; others are slender pinnacles; delicate flanges grow out from their sides,
-with shimmering warm fluid pooling under them. The towers are white to cream where active, grey where extinct.
-Life: snails, amphipods, polychaetes and crabs, and a few fish; bacterial films on the active surfaces. Here the
-field is drawn about 300 m across; the place of each tower is approximate.
+Lost City (Atlantis Massif, mid-Atlantic): the heart of the field of white carbonate towers, with Poseidon, about 60 m tall, its spires
+and its flanges, under which warm water gathers. Slender pinnacles stand round it on a terrace of pale crust and dark mantle rock. The place
+and the shape of each tower are approximate.
 
     python model_sources/Q521459_lost_city.py   -> models/item/Q521459/model.glb
 """
-from __future__ import annotations
 
+import json
 import math
 import sys
 from pathlib import Path
@@ -25,92 +15,23 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from meshkit import Mesh, merge, cyl, lathe, grid, crumple, sstep, fbm  # noqa: E402
-from scenekit import material, rust_textures, seabed_textures, bake_ao, instances, write_model  # noqa: E402
-import abyss  # noqa: E402
+from stonekit import *  # noqa: E402,F403
+from reliefkit import *  # noqa: E402,F403
 
-rng = np.random.default_rng(2000)
-WHITE, CREAM, GREY = np.array([0.9, 0.89, 0.84]), np.array([0.84, 0.8, 0.68]), np.array([0.52, 0.52, 0.5])
+OUT = ROOT / "models" / "item" / "Q521459"
+def meta(**k): f = OUT / "meta.json"; m = json.loads(f.read_text("utf8")); m.update(k); f.write_bytes(json.dumps(m, ensure_ascii=False, indent=1).encode("utf8"))
 
-
-def chimney(h, r, seed, active=True, spires=0):
-    """A carbonate chimney: a knobbly tapering column with flanges, white where active."""
-    rr = np.random.default_rng(seed)
-    n = max(6, int(h / 1.5))
-    prof = []
-    for k in range(n + 1):
-        t = k / n
-        rad = r * (1 - 0.82 * t ** 0.8) * (0.85 + 0.3 * rr.random())
-        prof.append((max(rad, 0.15), h * t))
-    prof.append((0.05, h + 0.3))
-    m = lathe(prof, WHITE, seg=14)
-    crumple(m, r * 0.18, 0.4 / max(r, 0.5), seed)
-    P = [m]
-    for k in range(int(h / 6)):                                               # flanges: ledges growing out of the sides
-        y = rr.uniform(0.15, 0.85) * h
-        ro = r * (1 - 0.8 * (y / h) ** 0.8)
-        fl = cyl(ro + rr.uniform(0.6, 2.2), ro * 0.9, 0.35, WHITE, seg=12).T(0, y, 0)
-        crumple(fl, 0.25, 0.8, seed + 50 + k)
-        P.append(fl.T(rr.normal(0, 0.3), 0, rr.normal(0, 0.3)))
-    for k in range(spires):                                                   # spires on a big base
-        a = rr.uniform(0, 6.28); d = r * rr.uniform(0.3, 0.6)
-        P.append(chimney(h * rr.uniform(0.35, 0.6), r * 0.35, seed + 100 + k, active).T(math.cos(a) * d, h * rr.uniform(0.25, 0.45), math.sin(a) * d))
-    out = merge(P)
-    tone = fbm(out.v, 0.25, seed + 7)
-    base = (CREAM if active else GREY)
-    out.c = np.clip(base[None] * (0.85 + 0.3 * tone[:, None]) + (WHITE - base)[None] * sstep(0.5, 0.9, out.v[:, 1] / max(h, 1))[:, None] * (1 if active else 0), 0, 1)
-    return out
-
-
-def terrace():
-    def h(X, Z):
-        P3 = np.stack([X.ravel(), np.zeros(X.size), Z.ravel()], 1)
-        dome = 6.0 * np.exp(-(X ** 2 + Z ** 2) / (2 * 70.0 ** 2))
-        return (dome + 2.5 * (fbm(P3, 0.02, 3, 4).reshape(X.shape) - 0.5) + 0.8 * (fbm(P3, 0.12, 4, 3).reshape(X.shape) - 0.5)) * sstep(170, 120, np.hypot(X, Z)) - 0.4
-    g = grid(-170, 170, -170, 170, 120, 120, h, (0.62, 0.6, 0.55))
-    t = fbm(g.v, 0.05, 9)
-    g.c = np.clip(np.array([0.6, 0.58, 0.53])[None] * (0.85 + 0.25 * t[:, None]), 0, 1)
-    g.f = g.f[g.v[g.f][:, :, 1].max(axis=1) > -0.2]
-    return g
-
-
-ground = terrace()
-
-
-def ground_y(x, z):
-    d = np.hypot(x, z)
-    return 6.0 * math.exp(-(x * x + z * z) / (2 * 70.0 ** 2)) * float(sstep(170, 120, d)) - 0.6
-
-
-towers = [chimney(60.0, 9.0, 1, True, spires=5).T(0, ground_y(0, 0), 0)]           # Poseidon
-for k in range(34):
-    a, d = rng.uniform(0, 6.28), 20 + 120 * math.sqrt(rng.random())
-    x, z = math.cos(a) * d, math.sin(a) * d
-    big = rng.random() < 0.3
-    h = rng.uniform(15, 35) if big else rng.uniform(3, 14)
-    towers.append(chimney(h, h * rng.uniform(0.12, 0.2), 10 + k, rng.random() < 0.6, spires=2 if big else 0).T(x, ground_y(x, z), z))
-rock = merge(towers)
-bake_ao([rock, ground], occluders=[rock, ground], ground=None, cell=1.0, rays=18, reach=12, strength=0.7)
-
-# life: snails and amphipods on the active white surfaces, bacterial films, a few fish
-r = np.random.default_rng(7)
-INS = []
-snail = abyss.blob(0.05, (0.55, 0.5, 0.42), 3, sub=1, amp=0.3)
-pts = abyss.sample_surface(rock, 900, lambda fn: fn[:, 1] > -0.4, r)
-if pts:
-    INS.append(("snails", snail, "life", instances(np.array([p for p, _ in pts]), np.array([n for _, n in pts]), scale=r.uniform(0.6, 1.6, len(pts)))))
-mat = abyss.blob(1.0, (0.9, 0.88, 0.8), 5, sub=1, amp=0.2)
-mat.v[:, 1] *= 0.04
-pts = abyss.sample_surface(ground, 120, lambda fn: fn[:, 1] > 0.8, r)
-if pts:
-    INS.append(("bacterial_mats", mat, "life", instances(np.array([p for p, _ in pts]) + [0, 0.02, 0], scale=r.uniform(0.8, 3.0, len(pts)))))
-fish = abyss.fish(0.5, (0.45, 0.3, 0.25))
-fp = np.c_[r.normal(0, 70, 25), r.uniform(4, 30, 25), r.normal(0, 70, 25)]
-INS.append(("fish", fish, "life", instances(fp, yaw=r.uniform(0, 6.28, 25), scale=r.uniform(0.8, 1.6, 25))))
-
-out = ROOT / "models" / "item" / "Q521459" / "model.glb"
-out.parent.mkdir(parents=True, exist_ok=True)
-mats = {"rock": material(rough=0.95),
-        "ground": material(rough=1.0), "life": material(rough=0.6)}
-tris, size = write_model(out, [("chimneys", rock, "rock"), ("terrace", ground, "ground")], mats, instanced=INS)
-print(f"{out}: {tris:,} triangles, {size / 2**20:.2f} MB")
+S = Site(521); r = S.r; TW = ((0, 0, 60, 8.6, 30), (-46, 22, 31, 4.3, 16), (38, 34, 25, 3.5, 13), (30, -40, 19, 3.0, 9), (-28, -44, 15, 2.6, 4), (64, -6, 12, 2.0, 4))
+def terrace(x, z): p = np.c_[x, 0 * x, z]; R = np.hypot(x, z); return (1.2 + 5.5 * np.exp(-(R / 34) ** 2) + sum(0.11 * h * np.exp(-((x - q) ** 2 + (z - w) ** 2) / (2 * (0.32 * h) ** 2)) for q, w, h, _, _ in TW[1:]) + 4.0 * (fbm(p, 0.035, 5, 4) - 0.5) + 1.3 * (0.5 - np.abs(noise3(p, 0.12, 6) * 2 - 1))) * sstep(118, 80, R) - 0.4 * sstep(100, 122, R)
+M = mound(terrace, 124, 1.5, (0.42, 0.41, 0.36)); S.add("terrace", stained(M, 7, [(0.68, 0.67, 0.6), (0.25, 0.27, 0.23), (0.78, 0.77, 0.7)], 0.035, ((0.4, 0.55), (0.6, 0.7), (0.66, 0.74))), "rock")
+y0 = lambda x, z: float(terrace(np.array([float(x)]), np.array([float(z)]))[0]); V = []
+for i, (x, z, h, R, n) in enumerate(TW):
+    m, t = chimney(h, R, "carbonate", 40 + i, h / (92 if i == 0 else 57), n, 0.035); m.T(x, y0(x, z) - 0.03 * h, z); S.add("main" if i == 0 else f"tower_{i}", m, "carbonate"); V += [[round(float(q), 1) for q in p + (x, y0(x, z) - 0.03 * h, z)] for p in t[:4 if i == 0 else 2]]
+for k in range(4): S.shape(f"pinnacles_{k}", chimney((8.0, 5.5, 3.6, 2.2)[k], (0.95, 0.75, 0.55, 0.42)[k], "carbonate", 60 + k, (0.17, 0.13, 0.095, 0.07)[k], 5, 0.06)[0], "carbonate")
+for k in range(190):
+    c = TW[int(r.choice(6, p=(0.34, 0.2, 0.16, 0.12, 0.1, 0.08)))]; a = r.uniform(0, 6.283); d = c[3] * 1.5 + abs(r.normal(0, 11)); x, z = c[0] + d * math.sin(a), c[1] + d * math.cos(a); i = int(r.choice(4, p=(0.14, 0.22, 0.3, 0.34)))
+    if math.hypot(x, z) < 104: S.put(f"pinnacles_{i}", x, z, y0(x, z) - 0.15, rx=r.normal(0, 0.04), s=r.uniform(0.6, 1.3), on=False)
+for k in range(3): S.shape(f"mantle_rocks_{k}", block((2.6, 1.5, 0.8)[k], (0.24, 0.27, 0.23), 80 + k, 0.8), "rock"); S.shape(f"fallen_carbonate_{k}", block((1.4, 0.8, 0.4)[k], (0.7, 0.68, 0.61), 90 + k, 0.6), "carbonate")
+for k in range(330): a, R = r.uniform(0, 6.283), 108 * math.sqrt(r.random()); x, z = R * math.sin(a), R * math.cos(a); S.put((f"mantle_rocks_{r.integers(3)}" if R > 45 and r.random() < 0.7 else f"fallen_carbonate_{r.integers(3)}"), x, z, y0(x, z), rx=r.normal(0, 0.35), s=r.uniform(0.5, 1.5), on=False)
+from scenekit import material  # noqa: E402
+S.write(OUT / "model.glb", -870, sand=False, lighten=0.05, mats={"carbonate": material(rough=0.95)}); meta(vents={"at": V, "white": True, "scale": 30})

@@ -1,0 +1,23 @@
+{
+ "id": "Q9295685",
+ "kind": "item",
+ "name": "Japanese submarine I-400",
+ "state": "broken",
+ "heading": 0,
+ "depth": -700,
+ "authors": [
+  {
+   "name": "Álvaro C. Chulvi",
+   "url": "https://github.com/Aruvaro-Chulvi"
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "sources": [
+  {
+   "title": "Hawai'i Undersea Research Laboratory — I-400",
+   "url": "https://www.soest.hawaii.edu/HURL/I-400.php"
+  }
+ ],
+ "triangles": 132670,
+ "notes": "Built by code (model_sources/Q9295685_i400.py, model_sources/Q9295685_ship.py, model_sources/nuke.py, model_sources/uboat.py, tools/subkit.py, tools/yardkit.py, tools/dresskit.py) with AI assistance. The hull upright, the hangar and the conning tower torn off. Neither the exact position nor a plan of the site has been published: where those pieces lie is a guess. The openings and holes, the exact place of each piece, the heading (0) and everything inside not named here are approximate or a reconstruction. model_built.glb: the submarine as in 1945 with a seaplane on the catapult. No marine life in the model: Offlined draws the living things itself."
+}

@@ -1,31 +1,35 @@
 {
-  "id": "Q31357",
-  "kind": "item",
-  "name": "Mars",
-  "state": "broken",
-  "heading": 0,
-  "depth": -75,
-  "authors": [
-    {
-      "name": "Álvaro C. Chulvi",
-      "url": "https://github.com/Aruvaro-Chulvi"
-    }
-  ],
-  "license": "CC-BY-4.0",
-  "sources": [
-    {
-      "title": "Mars (ship) — Swedish warship of 1564, about 48 m long and 13.7 m in the beam, over a hundred guns; blew up in the first battle of Öland on 31 May 1564; the wreck found in 2011 at about 75 m",
-      "url": "https://en.wikipedia.org/wiki/Swedish_warship_Mars"
-    },
-    {
-      "title": "National Geographic (2014) — the Mars wreck in the Baltic: the hull broken by the explosion, bronze guns lying about, the wood kept by the brackish water",
-      "url": "https://www.nationalgeographic.com/adventure/article/140707-mars-shipwreck-warship-baltic-sea-archaeology-science"
-    },
-    {
-      "title": "ScienceNordic — Researchers get to the bottom of the ship: the Mars wreck studied and mapped",
-      "url": "https://sciencenordic.com/researchers-get-bottom-ship"
-    }
-  ],
-  "triangles": 66086,
-  "notes": "Built by code (model_sources/Q31357_mars.py; tools/sailkit.py, tools/meshkit.py, tools/dresskit.py) with AI assistance. The wreck: the after part of the hull heeled over to starboard and half buried, with its lower hull, the starboard side, the stern and the stumps of the main and mizzen masts; the port side fallen away outwards and lying flat beside it, its ribs uppermost; the fore part blown apart, except a piece of the lower bow lying on its side ahead of the break; bronze and iron guns, gun carriages, planks, broken ribs, a mast and two anchors all about. Dressed with tools/dresskit.py: its own sediment (painted by Offlined with the seabed colour), the darkened wood, round shot and pots, textures and baked light. model_built.glb: the ship as she sailed in 1564, with her castles, three masts with their sails, the spritsail and the guns at the ports. Approximate: no plans of the ship survive, so the hull lines, the castles, the rig and the number of ports follow the illustrations of the period and the reconstructions of the wreck; the heading and the places of the pieces. No marine life in the model: Offlined draws the living things itself."
+ "id": "Q31357",
+ "kind": "item",
+ "name": "Mars",
+ "state": "broken",
+ "heading": 0,
+ "depth": -75,
+ "authors": [
+  {
+   "name": "Álvaro C. Chulvi",
+   "url": "https://github.com/Aruvaro-Chulvi"
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "sources": [
+  {
+   "title": "Mars (ship) — Swedish warship of 1564, about 48 m long and 13.7 m in the beam, over a hundred guns; blew up in the first battle of Öland on 31 May 1564; the wreck found in 2011 at about 75 m",
+   "url": "https://en.wikipedia.org/wiki/Swedish_warship_Mars"
+  },
+  {
+   "title": "National Geographic (2014) — the Mars wreck in the Baltic: the hull broken by the explosion, bronze guns lying about, the wood kept by the brackish water",
+   "url": "https://www.nationalgeographic.com/adventure/article/140707-mars-shipwreck-warship-baltic-sea-archaeology-science"
+  },
+  {
+   "title": "ScienceNordic — Researchers get to the bottom of the ship: the Mars wreck studied and mapped",
+   "url": "https://sciencenordic.com/researchers-get-bottom-ship"
+  },
+  {
+   "title": "Ocean Discovery — Mars",
+   "url": "https://oceandiscovery.org/en/projekt/mars/"
+  }
+ ],
+ "triangles": 74958,
+ "notes": "Built by code (model_sources/Q31357_mars.py and Q31357_ship.py, tools/meshkit.py, tools/yardkit.py, tools/woodkit.py, tools/sailwarkit.py, tools/dresskit.py) with AI assistance. A grave: some 900 people died. At about 75 m: a great piece of the side, some 35 m long, with its wales and square gunports, its outside upwards, resting over the lower hull and the other side; between them a space one can swim through; beside it a heap of hundreds of timbers, bronze guns and carriages, thinning out all round; ballast stones and a piece of the lower bow ahead; a mast, spars, two anchors. After the published photomosaic and descriptions; no plans of the ship survive. How the pieces lie on one another, the space between them, the piece of the bow and the heading (0) are approximate. model_built.glb: the ship under sail in 1564, a free reconstruction. No marine life in the model: Offlined draws the living things itself."
 }

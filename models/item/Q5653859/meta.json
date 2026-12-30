@@ -1,35 +1,43 @@
 {
-  "id": "Q5653859",
-  "kind": "item",
-  "name": "ARA San Juan",
-  "state": "broken",
-  "heading": 0,
-  "depth": -907,
-  "authors": [
-    {
-      "name": "Álvaro C. Chulvi",
-      "url": "https://github.com/Aruvaro-Chulvi"
-    }
-  ],
-  "license": "CC-BY-4.0",
-  "sources": [
-    {
-      "title": "Wikipedia — ARA San Juan (S-42) (lost on 15 November 2017; wreck found on 16 November 2018)",
-      "url": "https://en.wikipedia.org/wiki/ARA_San_Juan_(S-42)"
-    },
-    {
-      "title": "Ocean Infinity — Ocean Infinity locates the missing Argentinian submarine ARA San Juan (920 m, in a ravine)",
-      "url": "https://oceaninfinity.com/news/ocean-infinity-locates-the-missing-argentinian-submarine-ara-san-juan/"
-    },
-    {
-      "title": "The Maritime Executive — Argentina's submarine San Juan found",
-      "url": "https://maritime-executive.com/article/argentina-s-submarine-san-juan-found"
-    },
-    {
-      "title": "Baird Maritime — Missing Argentine submarine found after one-year search (collapsed hull, debris over 70 m)",
-      "url": "https://www.bairdmaritime.com/?p=66458"
-    }
-  ],
-  "triangles": 39860,
-  "notes": "Built by code (model_sources/Q5653859_ara_san_juan.py, tools/meshkit.py, tools/sailkit.py, tools/dresskit.py) with AI assistance. At about 907-920 m in a ravine some 460 km off the Valdés peninsula: the pressure hull in one larger piece, imploded, the stern crushed and telescoped, the plating split, debris spread over some 70 m. A memorial: 44 died. The damage, the layout and the heading (not published here: 0) are approximate. model_built.glb: the submarine as she was in 2017. No marine life in the model: Offlined draws the living things itself."
+ "id": "Q5653859",
+ "kind": "item",
+ "name": "ARA San Juan",
+ "state": "scattered",
+ "heading": 0,
+ "depth": -907,
+ "authors": [
+  {
+   "name": "Álvaro C. Chulvi",
+   "url": "https://github.com/Aruvaro-Chulvi"
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "sources": [
+  {
+   "title": "Wikipedia — ARA San Juan (S-42) (lost on 15 November 2017; wreck found on 16 November 2018)",
+   "url": "https://en.wikipedia.org/wiki/ARA_San_Juan_(S-42)"
+  },
+  {
+   "title": "Ocean Infinity — Ocean Infinity locates the missing Argentinian submarine ARA San Juan (920 m, in a ravine)",
+   "url": "https://oceaninfinity.com/news/ocean-infinity-locates-the-missing-argentinian-submarine-ara-san-juan/"
+  },
+  {
+   "title": "The Maritime Executive — Argentina's submarine San Juan found",
+   "url": "https://maritime-executive.com/article/argentina-s-submarine-san-juan-found"
+  },
+  {
+   "title": "Baird Maritime — Missing Argentine submarine found after one-year search (collapsed hull, debris over 70 m)",
+   "url": "https://www.bairdmaritime.com/?p=66458"
+  },
+  {
+   "title": "La Capital (2018) — the hull found deformed and imploded",
+   "url": "https://www.lacapitalmdp.com/el-casco-del-ara-san-juan-fue-hallado-totalmente-deformado-e-implosionado/"
+  },
+  {
+   "title": "RT en Español (2018) — the photographs of the wreck",
+   "url": "https://actualidad.rt.com/actualidad/296053-miren-nuevas-fotos-submarino-san-juan-argentina"
+  }
+ ],
+ "triangles": 54447,
+ "notes": "Built by code (model_sources/Q5653859_ara_san_juan.py, model_sources/Q5653859_ship.py, tools/subkit.py, model_sources/nuke.py, tools/yardkit.py, tools/dresskit.py) with AI assistance. Burst inwards by the pressure some 907 m down: the bow in one piece some 25 m long, dished in, without the outer doors of its tubes; the after part of the pressure hull; the stern cone with its shaft and propeller, half buried; the sail torn off. A grave: 44 died. The openings and holes, the exact place of each piece, the heading (0) and everything inside not named here are approximate or a reconstruction. model_built.glb: the submarine in 2017 No marine life in the model: Offlined draws the living things itself."
 }
